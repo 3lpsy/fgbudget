@@ -1,0 +1,45 @@
+//! SeaORM entities for `server.db` and the shared connection type.
+
+pub mod account_kind;
+pub mod activity_entry;
+pub mod api_key;
+pub mod assistant_conversation;
+pub mod assistant_message;
+pub mod bank_account_link;
+pub mod bank_connection;
+pub mod bank_request;
+pub mod bank_setup_attempt;
+pub mod bank_token_claim;
+mod connection;
+pub mod declared_notice;
+pub mod declared_row;
+pub mod distinct_transaction;
+pub mod file;
+pub mod file_access;
+pub mod ignored_transaction;
+pub mod inbox_item;
+pub mod live_copy;
+pub mod mail_attachment;
+pub mod mail_content;
+pub mod mail_message;
+pub mod mail_rule;
+pub mod mail_setting;
+pub mod mcp_credential;
+pub mod mcp_grant;
+pub mod notice;
+pub mod pending_openid_request;
+pub mod proposal;
+pub mod receipt;
+pub mod recurring_item;
+pub mod recurring_suggestion;
+pub mod reference_document;
+pub mod reference_job;
+pub mod savings_goal;
+pub mod session;
+pub mod sync_merkle;
+pub mod sync_message;
+pub mod transaction_detail;
+pub mod transaction_merge;
+pub mod user;
+
+pub use connection::{DbConnection, begin_write};

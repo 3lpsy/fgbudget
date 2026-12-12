@@ -1,0 +1,26 @@
+# Dual-target: wasm for the fixture bundle, host build so its tests run.
+[package]
+name = "fgbudget-webui-model-fixture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# An explicit path lets Cargo load this crate when ci.toml's web target leaves its source out.
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-money = { workspace = true }
+fgbudget-pseudo-category = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-wire = { workspace = true }
+async-trait = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gloo-timers = { workspace = true }
+
+[lints]
+workspace = true

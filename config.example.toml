@@ -1,0 +1,589 @@
+# fgbudget configuration. Precedence: defaults, this file, FGBUDGET_* environment variables (the
+# process's, then a .env file's in the working directory), then flags. Unknown keys are errors.
+# A variable is the key in capitals, with its section: FGBUDGET_LISTEN, FGBUDGET_LOG_LEVEL.
+
+# The Actual protocol, the API and the web UI, plain HTTP. Put a TLS front before it; keep it on
+# loopback. 5006 is the port Actual's own server uses.
+listen = "127.0.0.1:5006"
+
+# Where the server database and the budget files are kept. Back this directory up.
+data_dir = "data"
+
+# The Actual release GET /info advertises. Clients compare it to the release they track, so set
+# it to the upstream release your clients run; it is not fgbudget's own version.
+actual_version = "26.10.0"
+
+# Serve the web UI from a directory instead of the bundle built into the binary.
+# ui_dir = "dist"
+
+# The origin clients reach the server at. The OpenID redirect URI is <public_url>/openid/callback,
+# and a sign-in may only return to this host or to localhost. Required with [openid].
+# The web UI's session cookie is Secure only when this is https, and the UI's writes must come
+# from this origin, so it must be the address people open.
+# public_url = "https://budget.example.com"
+
+# The header a front on loopback writes the client's address into. The sign-in and API key rate
+# limits count by it; unset, every client behind the front counts as one address. It is read
+# only from a loopback peer.
+# client_address_header = "X-Real-IP"
+
+# The budget file fgbudget's own API and web UI address when a request names none: a file id, as
+# GET /api/v1/budgets lists them. Unset, a person with exactly one budget gets that one.
+# default_budget = "invented-budget-1a2b3c4"
+
+# The IANA zone "today" is taken in when the server itself dates a change: a starting balance, a
+# reconciliation, the months a budget keeps.
+timezone = "UTC"
+
+# A development server: lets `fgbudget-server dev-key` mint an API key without a sign-in. Only
+# this file can set it (no flag, no variable), and only with a loopback listen address.
+# dev_mode = true
+
+# Budgets declared in files: every *.toml in this directory is one budget (its people, sharing,
+# accounts, category groups and categories), created at start. Additive: nothing a person made
+# is deleted, and what a person changes in a declared row is kept until the file changes that
+# value. examples/declared/household.toml shows the format.
+# declared_dir = "/etc/fgbudget/declared"
+# This month's amounts for those budgets, as [budget key] tables of category key = minor units.
+# Kept apart so the budgets can live in Git and the amounts in a secret store. Needs declared_dir.
+# declared_amounts_file = "/run/secrets/fgbudget-declared-amounts.toml"
+# The owner, members and users of those budgets, as [budget key] tables, for a budget file that
+# leaves them out. Kept apart because names are private; no log line or error repeats one. Needs
+# declared_dir. examples/declared-people.toml shows the format.
+# declared_people_file = "/run/secrets/fgbudget-declared-people.toml"
+
+[log]
+# How a line on standard error is written: "json" for a log collector, or "text". Text is
+# colored only when standard error is a terminal.
+format = "json"
+# The least level logged: "trace", "debug", "info", "warn" or "error".
+level = "info"
+# A request slower than this many milliseconds is warned about, with its route and no more.
+# 0 never warns.
+slow_request_ms = 1000
+# The same for one database statement. The warning never holds the statement.
+slow_query_ms = 200
+# The same for one call to another service: the OpenID provider, the bank bridge, the mail
+# bucket or the model. The warning names the host, never a credential or a query.
+slow_outbound_ms = 30000
+# The recent log records kept in memory for the web UI's Logs page (admins only): at most this
+# many, in at most this many bytes, oldest out first. 0 events keeps none. Fields named like a
+# credential (token, secret, password, authorization, key, access_url) are dropped before a
+# record is printed or kept.
+buffer_events = 2000
+buffer_bytes = 1048576
+# Also keep the log in logs.db in the data directory, so the Logs page reaches back past a
+# restart and searches all of it. Records are written after the same redaction, in batches off
+# the request path; a record older than store_days goes, and the oldest go while the file is
+# over store_bytes.
+store_enabled = false
+store_days = 14
+store_bytes = 268435456
+
+# The notices feed: what went wrong in the background (a bank sync, received mail, a declared
+# budget), kept in server.db for the web UI. A notice goes when it was last seen more than
+# max_age_days ago, or when more than max_count newer ones exist.
+[notices]
+max_age_days = 30
+max_count = 1000
+# Seconds between two prunes of the feed to those bounds, 60 to 86400.
+# retention_interval_secs = 3600
+
+# How money and dates read when a budget does not say: an Actual client's Format settings win
+# for their budget, except the currency. The web UI is told through GET /api/v1/about and
+# /locale, and the server words its own amounts with them. The defaults are an Actual client's.
+[locale]
+# The ISO 4217 code of the household's currency, and the mark written before an amount.
+# currency = "USD"
+# currency_symbol = "$"
+# Digits of an amount that are its fraction, 0 to 4: minor units are 10 to this power.
+# decimal_places = 2
+# "comma-dot" (1,000.33), "dot-comma" (1.000,33), "space-comma" (1 000,33),
+# "apostrophe-dot" (1'000.33) or "comma-dot-in" (1,00,000.33).
+# number_format = "comma-dot"
+# The day a week starts on: 0 is Sunday, 6 is Saturday.
+# first_day_of_week = 0
+# "MM/dd/yyyy", "dd/MM/yyyy", "yyyy-MM-dd", "MM.dd.yyyy", "dd.MM.yyyy" or "dd-MM-yyyy".
+# date_format = "MM/dd/yyyy"
+
+# How far the budget and the reports of fgbudget's own API reach.
+[views]
+# Months past today's a budget month can be asked for or changed, 1 to 120.
+# months_ahead = 24
+# Earlier months a category's average spending is taken over, 1 to 24.
+# average_months = 6
+# The most months one spending report covers, 1 to 120.
+# report_max_months = 24
+
+# How the API pages its lists (docs/internal/API.md, "Pagination"). A request that names no
+# size gets default_page_size rows; one that asks for more than max_page_size (at most 5000) is
+# refused with 400, so no request reads more rows than that by cursor.
+# The web UI reads up to 500 transactions in one request: keep max_page_size at 500 or more.
+[api]
+default_page_size = 50
+max_page_size = 500
+
+# How answers are delivered and how long a request may take.
+[http]
+# gzip and brotli for JSON answers and the web UI's files, for a client that accepts them. A
+# budget file download and a sync answer are never compressed.
+compression = true
+# An answer smaller than this many bytes is sent as it is, 0 to 65535.
+compression_min_bytes = 1024
+# A request that takes longer is answered 503, 1 to 3600 seconds. The routes that carry a
+# budget file or a batch of sync messages get long_request_timeout_secs, never the smaller one.
+request_timeout_secs = 60
+long_request_timeout_secs = 300
+# The largest JSON body, 1024 to 67108864. A sync request (20 MiB) and a budget upload (50 MiB)
+# keep their own limits.
+max_json_body_bytes = 1048576
+# Requests answered at once, 1 to 65536; one more waits for a place.
+max_concurrent_requests = 256
+# A new connection that has not sent its first request's headers in this many seconds is
+# closed, 1 to 600: a client that sends nothing, or a byte at a time, gives up its place.
+header_read_timeout_secs = 30
+# An answered connection whose next request's headers have not arrived in this many seconds
+# is closed, 1 to 3600. Keep it above the idle time of a front's pooled upstream connections.
+keep_alive_timeout_secs = 75
+# Connections open at once, 1 to 65536; one more is accepted when one closes.
+max_connections = 1024
+
+# How the SQLite files are opened: the server database and each budget's live copy.
+[storage]
+# Flush to disk at every commit (SQLite synchronous=FULL). false is synchronous=NORMAL: faster
+# writes on slow disks, and a power cut can lose the last commits or leave a live copy that
+# is rebuilt from the stored budget file.
+sync_every_commit = true
+# Page cache of each connection, 1 to 1024 MiB. A budget of five years fits in the default.
+cache_mib = 8
+# How much of each file is read through a memory map, 0 (none) to 4096 MiB.
+mmap_mib = 0
+# How long a statement waits for another writer before it fails, 100 to 60000.
+busy_timeout_ms = 5000
+# Budgets kept open between requests, 1 to 1024; one more closes the least recently used.
+open_budgets = 16
+# A budget nobody used for this many seconds is closed, up to 86400; 0 keeps it open.
+idle_close_secs = 900
+
+# Export of traces to an OTLP/HTTP collector. Off by default: nothing is sent, no thread is
+# started and headers_file is never opened. A span carries its name, timing, route template,
+# status, the actor's and the budget's id, the job and the model's name; never a token, a
+# body, a payee or an amount.
+[telemetry.tracing]
+enabled = false
+# The collector's complete traces URL: HTTPS, no credentials, no query.
+# endpoint = "https://collector.example.com/v1/traces"
+# A private JSON object of the headers each export carries, such as
+# {"Authorization": "Basic ..."}. At most 16 headers in 8192 bytes, readable by the server's
+# user only. Credentials go here, never in endpoint.
+# headers_file = "/run/secrets/fgbudget-otlp-headers.json"
+# The share of traces kept, from 0 to 1.
+sample_rate = 0.1
+service_name = "fgbudget"
+environment = "production"
+
+# Browser monitoring of the web UI (RUM). Off by default, and then the UI is told nothing and
+# loads nothing. Only this table, its variables or its flags turn it on: no build of the
+# server or the UI carries a site, an organization or a token.
+[ui.rum]
+enabled = false
+# organization = "REPLACE_WITH_RUM_ORGANIZATION"
+# The browser's ingest token. Every signed-in viewer of the UI can read it: use a write-only one.
+# client_token = "REPLACE_WITH_RUM_TOKEN"
+# The ingest host with an optional port. Unset: the page's own origin, which the front relays
+# at /rum/v1/<organization>/rum. Set, it is the one origin added to the page's connect-src.
+# site = "rum.example.com"
+service = "fgbudget"
+env = "production"
+# The percentage of browser sessions monitored, 0 to 100.
+session_sample_rate = 100
+
+[auth]
+# When a session ends: "never", "openid-provider" (when the provider's access token ends) or a
+# number of seconds after the sign-in.
+token_expiration = "never"
+# Who may gain an account by signing in. The first sign-in always creates the owner, an admin.
+# After that "manual" admits only users an admin created; "login" admits anyone the provider does.
+user_creation_mode = "manual"
+# Failed sign-ins one client address may make (1 to 100) in a window of this many seconds
+# (60 to 86400) before it is refused until the window ends. The defaults are Actual's.
+# sign_in_max_failures = 5
+# sign_in_window_secs = 900
+
+# The OpenID provider people sign in with. There is no password login: without this table nobody
+# can sign in. Register <public_url>/openid/callback as the redirect URI at the provider.
+# [openid]
+# The issuer, or the URL of its discovery document. HTTPS, or HTTP on loopback.
+# issuer = "https://id.example.com/realms/home"
+# client_id = "fgbudget"
+# A file holding the client secret on one line. The secret is never read from this file or the
+# environment directly.
+# client_secret_file = "/run/secrets/fgbudget-openid-client-secret"
+# A PEM file of the only certificate authorities trusted to sign the provider's certificate.
+# Unset, the system trust store is used.
+# ca_file = "/etc/fgbudget/provider-ca.pem"
+# How long connecting to the provider and one request to it may take, in seconds.
+# connect_timeout_secs = 10
+# request_timeout_secs = 20
+
+# The background worker: every poll it looks at each budget file, syncs the bank connections
+# that are due, takes mail in and keeps the inbox. Off, nothing runs on its own.
+[worker]
+enabled = false
+# Seconds between two looks at every budget file, 30 to 86400.
+poll_interval_secs = 300
+# Up to this many seconds are added to each wait and to each connection's sync interval, so
+# runs do not line up. 0 to 3600.
+jitter_secs = 60
+# Budget files worked on at once, 1 to 16.
+concurrency = 2
+# Once a day the worker deletes inbox items answered more than this many days ago, 30 to
+# 3650.
+records_max_age_days = 400
+
+# Snapshots of the data directory, written by the worker under <data_dir>/backups/<time>/:
+# server.db, each budget's blob.zip and each budget packed as a client would download it now.
+# They are on the same disk as the data: copy them elsewhere. Off, nothing is written. The
+# same snapshot on request: `fgbudget-server backup --to <dir>`, also beside a running server.
+[backup]
+# Needs [worker] enabled: the server refuses to start with snapshots on and the worker off.
+enabled = false
+# Seconds after the newest snapshot until the next, 3600 to 2592000.
+interval_secs = 86400
+# Snapshots kept, 1 to 100; older ones are removed once a new one is whole.
+keep = 3
+
+# Bank sync through a SimpleFIN bridge. Off, no bank is connected, seeded or synced.
+[bank_sync]
+enabled = false
+# A file holding 64 hex characters (32 random bytes, `openssl rand -hex 32`). Access URLs are
+# stored encrypted with it; losing it means connecting every bank again.
+# key_file = "/run/secrets/fgbudget-bank-sync-key"
+# Seconds between two syncs of one connection, at least 3600. The bridge expects about 24
+# requests a day; the default asks 4 times.
+interval_secs = 21600
+# Seconds a requested sync waits after the last attempt, 60 to 86400.
+manual_gap_secs = 900
+# Import transactions the bank has not posted yet, as uncleared: they settle when the bank
+# books them and are removed when it drops them. false imports posted ones only.
+# include_pending = true
+# Days before the last sync that are asked for again, so a late posting is not missed. An
+# account that is off from its bank's balance is read 30 days back whatever this says.
+overlap_days = 10
+# How far back a newly linked account is read when the link names no start day.
+first_sync_days = 90
+# How far a bank amount may be from a hand-entered one and still be the same transaction:
+# the larger of these two. 0 and 0 is upstream's exact match.
+match_tolerance_minor = 0
+match_tolerance_percent = 0
+# Days around the bank's date a hand-entered transaction is looked for.
+match_days = 7
+# A bank transaction that no match took but that is within this percent and this many days
+# of a hand-entered one is added and shown in the inbox as a possible duplicate.
+duplicate_percent = 25
+duplicate_days = 10
+# An account whose data at the bridge is older than this many days is reported as behind (the
+# bank's feed is late, the budget is not wrong) and read 30 days back until it catches up.
+# 0 to 60; 0 never reports it.
+# stale_days = 3
+# Seconds a bank's account list is served again without asking the bridge, 0 to 3600; 0 asks
+# every time, and each ask counts against the bridge's daily limit.
+# accounts_cache_secs = 300
+# The most connections one budget file holds, 1 to 100.
+# max_connections = 20
+# Seeding, so a deployment needs no clicks. When the worker starts and the budget has no
+# connection, the setup token in this file is claimed once and its access URL stored. A token
+# that was sent before is never sent again, and a refused one is reported, not retried.
+# simplefin_setup_token_file = "/run/secrets/fgbudget-simplefin-setup-token"
+# The budget file seeding is for. Unset: default_budget.
+# budget = "file-id"
+# Bank account (its name or id at the bridge) = budget account name. Each pair is linked at
+# worker start once both exist; a pair that is linked already is left alone.
+# [bank_sync.links]
+# "Everyday Checking" = "Checking"
+
+# The SimpleFIN client's limits.
+[simplefin]
+request_timeout_secs = 60
+# How long connecting to the bridge may take, 1 to 120 seconds.
+connect_timeout_secs = 10
+# How long the bridge is given to list a connection's accounts for the linking screen, where a
+# person waits: 1 to 60 seconds, and never more than request_timeout_secs.
+accounts_timeout_secs = 15
+# The longest span one request may cover, and the most requests one sync splits into.
+max_range_days = 90
+max_windows = 8
+# The most requests one bank connection sends the bridge in any 24 hours, 1 to 24 and at least
+# max_windows. The bridge allows about 24; past this the server waits instead of asking.
+max_daily_requests = 20
+max_body_bytes = 16777216
+# The bridge may answer with a redirect. Up to max_redirects (0 to 5) are followed inside the
+# one request timeout, to the host of the access URL or, with redirect_sibling_hosts, to
+# another https host of the same parent domain. Any other target is refused and named.
+max_redirects = 3
+redirect_sibling_hosts = true
+# 1 or 2. Unset, version 2 is asked for on every read, as the bridge's guide says.
+# protocol_version = 2
+# A PEM file of the only certificate authorities trusted for the bridge. Unset: the system's.
+# ca_file = "/etc/fgbudget/simplefin-ca.pem"
+
+# The model that suggests categories: any OpenAI-compatible chat completions endpoint.
+# Off, suggestions come from the budget's own history alone and nothing leaves the server.
+[categorizer]
+enabled = false
+# HTTPS, or HTTP on loopback. Both are needed when enabled.
+# base_url = "https://llm.example.com/"
+# model = "local-model"
+# A file holding the API key on one line, when the endpoint wants one.
+# api_key_file = "/run/secrets/fgbudget-categorizer-key"
+# One request to the model, 1 to 600 seconds. Refused at start when above
+# http.long_request_timeout_secs: the suggestion routes could never wait it out.
+# request_timeout_secs = 120
+# connect_timeout_secs = 10
+# Room for the answer itself, 16 to 1024: a category choice is about 50 tokens.
+# max_tokens = 96
+# A model that reasons first spends max_tokens before it answers. Off, every request tells
+# the model's chat template not to think (chat_template_kwargs.enable_thinking = false). On,
+# that is left out and reasoning_tokens (64 to 8192) is added to every question's budget.
+# thinking = false
+# reasoning_tokens = 1024
+# How often a request that failed in transport is sent again.
+# max_retries = 2
+# Milliseconds before a failed request is sent again, times the attempt's number, 0 to 60000.
+# retry_backoff_ms = 500
+# How often a model is asked again after a reply that is not the requested JSON. After
+# that the transaction waits in the inbox without a suggestion until the next run and a
+# receipt's lines stay unlabelled. A reply cut at the token limit is not counted here: it is
+# asked for again twice, with thinking off and twice the tokens.
+# reply_retries = 2
+# concurrency = 2
+# Transactions asked about in one request, 1 to 50; 1 asks about each alone. A batch also ends
+# when its transaction data reaches batch_max_chars (500 to 100000).
+# batch_size = 8
+# batch_max_chars = 6000
+# ca_file = "/etc/fgbudget/llm-ca.pem"
+# A person can ask the model about transactions (the API's three suggestion routes). The
+# most one request may name, 1 to 100, and the most questions a budget's requests put to
+# the model in a minute, 1 to 600. A request never names more than a minute holds.
+# suggest_max_items = 20
+# suggest_per_minute = 20
+
+[inbox]
+# A suggestion at or above this confidence (0 to 100) is shown as sure, and "accept all"
+# takes only those.
+sure_confidence = 80
+# Apply a suggestion without asking when its confidence reaches auto_confidence. Off, a
+# person answers every item.
+auto_apply = false
+auto_confidence = 90
+# Uncategorized transactions one run opens or asks about again, 1 to 500. A run passes over
+# the ones whose item is settled, so the rest are reached over the next runs.
+max_per_run = 50
+
+# One action on many transactions or inbox items at once (the API's two `bulk` endpoints).
+[bulk]
+# The most rows one request may name or match with a filter, 1 to 5000. More is refused.
+max_items = 500
+
+# Merging two transactions that are one purchase: which ones are offered as candidates.
+[merge]
+# How far a candidate's amount may be from the transaction's, in percent, 0 to 100 (a tip, a
+# hold that settled higher). 0 offers equal amounts only.
+amount_tolerance_percent = 20
+# How many days before or after the transaction a candidate may lie, 0 to 60. Also how far
+# apart the two bank rows of one transfer may be for a bank sync to link or propose them.
+window_days = 5
+
+# Changes that wait for a person's approval before they touch a budget: what an assistant, an
+# outside client or a job suggests. Off, nothing can be proposed and the web UI shows none.
+[proposals]
+enabled = false
+# A proposal nobody decided expires after this many days, 1 to 365.
+expire_days = 14
+# An ended proposal (applied, rejected, expired, failed) is deleted this many days after it
+# was made, 1 to 3650.
+retention_days = 90
+# The most proposals that may wait in one budget, 1 to 5000. More are refused.
+max_pending = 200
+# Let an API key approve and reject over the HTTP API. Off, only a signed-in person does. No
+# MCP tool approves or rejects, whatever this says.
+api_keys_may_approve = false
+
+# The record of what features did to a budget: who, a code and counts.
+[activity_log]
+# Entries older than this many days are deleted, 1 to 3650.
+retention_days = 400
+
+# Subscriptions and bills over the budget's schedules: found in the history, confirmed by a
+# person, tracked against what the bank reports. Off, the reads answer empty, the writes are
+# refused, nothing is scanned and the web UI shows no entry. Nothing here calls a model.
+[recurring]
+enabled = false
+# How many days of history detection and the figures look at, 90 to 3650.
+history_days = 800
+# How many payments on one cadence make a series, 2 to 12. Two always do for yearly ones.
+min_occurrences = 3
+# How many days a payment may be from its cadence's day, 0 to 10.
+date_drift_days = 4
+# How far the amounts of one series may differ, in percent, 0 to 100. More is a price change.
+amount_tolerance_percent = 15
+# How many days past its date an item may be before it is flagged as missed, 0 to 60.
+missed_grace_days = 5
+# The most suggestions one scan keeps, 1 to 1000.
+max_suggestions = 100
+
+# MCP clients can read budgets, file proposals and, with explicit write consent, edit transactions.
+# When disabled, `/mcp` answers 409 and `/api/v1/about` reports `mcp: false`.
+[mcp]
+enabled = false
+# Let a key that writes file proposals (proposals must be on too).
+allow_proposals = false
+# Allow direct ledger writes from a user-approved Read + Write MCP grant.
+allow_writes = false
+# The most calls one key makes in a minute, 1 to 6000. More answer 429.
+calls_per_minute = 120
+# OAuth uses the configured OpenID issuer and a separate introspection client.
+# oauth_client_id = "budget-resource"
+# oauth_client_secret_file = "/run/secrets/mcp-introspection"
+# For ZITADEL, require this project audience and its assigned budget roles.
+# zitadel_project_id = "123"
+# Enable Budget-hosted consent for this registered S256 CLI and a separate OIDC web client.
+# consent_cli_id = "budget-cli"
+# consent_https_clients = "remote-cli=https://client.example/callback"
+# consent_upstream_id = "budget-consent"
+# consent_upstream_secret_file = "/run/secrets/budget-consent"
+
+# Received mail: forwarded or pasted messages matched to the transaction they are about, or
+# made into one the bank's row joins later. A message whose lines add up to its transaction
+# offers the split by them in the inbox. Off, the reads answer empty, the writes are refused
+# and nothing is taken in. The retired [receipts] table is still read and does nothing.
+[mail]
+enabled = false
+# The budget file mail goes to. Unset, the only file when there is one.
+# budget_file = "file-id"
+# The address people forward to, shown on the mail page. The server does not receive mail.
+# address = "mail@in.example.com"
+# Days either side of a message's date a transaction is looked for, 0 to 60.
+match_window_days = 7
+# How far above the message's amount a purchase may be, in percent, 0 to 100 (a tip).
+match_tolerance_percent = 0
+# Days a message's text and files are kept, 1 to 3650; what was read from it stays.
+retention_days = 90
+# Failed model readings of one message, counted only while the model answers, before it
+# waits for a person. 1 to 100.
+max_attempts = 5
+# The most messages one run takes in, and the most it reads again, 1 to 500.
+max_per_run = 50
+# Without s3_bucket only pasted mail arrives. With it, s3_region, s3_access_key_id,
+# s3_secret_key_file and allowed_senders are needed too.
+# s3_bucket = "mail-inbound"
+# s3_region = "us-east-1"
+# s3_prefix = "mail/"
+# s3_endpoint = "https://s3.example.com"
+# s3_processed_prefix = "mail-processed/"
+# s3_rejected_prefix = "mail-rejected/"
+# s3_access_key_id = "AKIAEXAMPLEEXAMPLE00"
+# s3_secret_key_file = "/run/secrets/fgbudget-mail-s3-secret"
+# s3_request_timeout_secs = 30
+# s3_connect_timeout_secs = 10
+# s3_page_size = 100
+# s3_max_pages = 10
+# s3_ca_file = "/etc/fgbudget/s3-ca.pem"
+# max_message_bytes = 16777216
+# The only addresses mail is accepted from, at most 50.
+# allowed_senders = ["someone@example.com"]
+# require_verdicts = true
+# authserv_id = "amazonses.com"
+
+# The model that reads what mail rules and patterns missed: merchant, amount, date, order
+# number and lines. Its own endpoint, apart from the categorizer's. Off, patterns alone read
+# mail and what they miss waits for a person.
+[mail_ai]
+enabled = false
+categorization_enabled = false
+auto_apply = false
+# Categorization uses [categorizer]; auto-apply requires it and the inbox auto_confidence.
+# Unmatched and ambiguous mail always waits for review.
+# Both are needed when enabled. HTTPS, or HTTP on loopback.
+# base_url = "https://llm.example.com/"
+# model = "local-model"
+# api_key_file = "/run/secrets/fgbudget-mail-ai-key"
+# ca_file = "/etc/fgbudget/llm-ca.pem"
+# One request, 1 to 600 seconds; refused at start when above http.long_request_timeout_secs.
+# request_timeout_secs = 60
+# connect_timeout_secs = 10
+# Room for the reply, 256 to 4096.
+# max_tokens = 1024
+# Off, every request tells the model not to think. On, reasoning_tokens (64 to 8192) is added.
+# thinking = false
+# reasoning_tokens = 1024
+# Characters of a message's cleaned text one request carries, 200 to 100000.
+# max_input_chars = 8000
+# How often the model is asked again after a reply that fails validation, 0 to 5, and how
+# often a request that failed in transport is sent again, 0 to 5.
+# reply_retries = 2
+# max_retries = 1
+
+# Reference documents: text a person pastes or uploads (.txt, .csv, .tsv), used as context
+# for the categorizer and in jobs that end with proposals. Off, the reads answer empty, the
+# writes are refused and no question carries context. The model is [categorizer]'s.
+[reference]
+enabled = false
+# Read selectable text from PDFs in a confined Linux child. Scanned statements need text first.
+pdf_enabled = false
+# The most documents one budget keeps, 1 to 500.
+max_documents = 50
+# The longest text a document may have, 1000 to 1000000 characters; longer is refused.
+max_document_chars = 100000
+# The most reference characters one model question carries, 0 to 8000; 0 sends none.
+context_chars = 1500
+# A document kept until a day shows as expiring this many days before, 0 to 30.
+expiring_days = 3
+# Days a stale or done document is kept before it is deleted with its jobs, 1 to 3650.
+retention_days = 30
+# Days either side of an entry's date a job looks for its transaction, 0 to 60.
+job_match_days = 7
+# The most transactions one job may look at, 1 to 5000.
+job_max_transactions = 500
+# The confidence a model's category needs before a job proposes it, 1 to 100.
+job_min_confidence = 60
+
+# The assistant: a chat in the web UI that reads the budget through the same tools as MCP
+# and may only propose changes, which a person approves. Its own model endpoint, apart from
+# the categorizer's and mail's: a larger model that calls tools.
+[assistant]
+enabled = false
+# Both are needed when enabled. HTTPS, or HTTP on loopback.
+# base_url = "https://llm.example.com/"
+# model = "local-large"
+# api_key_file = "/run/secrets/fgbudget-assistant-key"
+# ca_file = "/etc/fgbudget/llm-ca.pem"
+# One model request, 1 to 600 seconds, within the turn; a streamed answer may run longer while
+# no gap between its pieces is. The turn, 1 to 3600 seconds, within
+# http.long_request_timeout_secs. Both are checked at start.
+# request_timeout_secs = 120
+# connect_timeout_secs = 10
+# turn_timeout_secs = 240
+# Room for one reply, 256 to 8192. Off, every request tells the model not to think. On,
+# reasoning_tokens (64 to 8192) is added.
+# max_tokens = 1024
+# thinking = false
+# reasoning_tokens = 1024
+# How often a request that failed in transport is sent again, 0 to 5.
+# max_retries = 1
+# Tool calls in one turn (1 to 32), turns in one conversation (1 to 200), characters one
+# request carries in all (4000 to 400000) and characters of one message (100 to 20000).
+# max_tool_calls = 8
+# max_turns = 40
+# max_input_chars = 48000
+# max_message_chars = 2000
+# Offer the propose tools. Proposals must be on too, and the person able to write.
+# allow_proposals = false
+# Days a conversation is kept after its last turn (1 to 3650), turns one user may take in
+# 24 hours (1 to 10000) and turns in flight across the server (1 to 16).
+# retention_days = 30
+# daily_turns = 200
+# concurrency = 2
+
+# Admin settings are saved separately in settings.toml under the startup data directory.
+# Flags and environment values override those saved settings; restart applies changes.

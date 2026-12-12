@@ -1,0 +1,21 @@
+[package]
+name = "fgbudget-actual-migrations"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-orm = { workspace = true }
+sea-orm = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,33 @@
+[package]
+name = "fgbudget-open-budgets"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-migrations = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-hlc = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-proto = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+sea-orm = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-actual-orm = { workspace = true }
+fgbudget-migrations = { workspace = true }
+
+[lints]
+workspace = true

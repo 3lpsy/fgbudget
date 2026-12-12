@@ -1,0 +1,24 @@
+// One stand-in for every module sync/index.ts imports but the apply path never needs.
+const noop = () => {};
+export const captureException = e => { throw e; };
+export const getItem = async () => null;
+export const setItem = async () => {};
+export const send = noop;
+export const logger = { log: noop, info: noop, warn: noop, error: noop };
+export const getDataDir = () => '/nonexistent';
+export const readFile = noop, removeFile = noop, join = (...a) => a.join('/');
+export const budgetTypes = [];
+export const setType = t => { globalThis.__budgetType = t; };
+export const triggerBudgetChanges = noop;
+export const events = [];
+export const app = { events: { emit: (name, ev) => events.push(ev) } };
+export const runMutator = fn => fn();
+export const postBinary = noop;
+export const getServer = () => ({ SYNC_SERVER: 'x' });
+export const get = () => null;
+export const startTransaction = noop, endTransaction = noop, waitOnSpreadsheet = noop;
+export const resolveName = (a, b) => a + '!' + b;
+export const appendMessages = noop;
+export const getNormalisedString = s => s;
+export const encode = noop, decode = noop;
+export const resetSync = noop, makeTestMessage = noop, listen = noop, unlisten = noop;

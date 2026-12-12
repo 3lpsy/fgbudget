@@ -1,0 +1,28 @@
+[package]
+name = "fgbudget-receipts"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+chrono = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+hmac = { workspace = true }
+mail-parser = { workspace = true }
+percent-encoding = { workspace = true }
+reqwest = { workspace = true }
+roxmltree = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

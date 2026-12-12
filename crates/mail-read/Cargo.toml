@@ -1,0 +1,23 @@
+[package]
+name = "fgbudget-mail-read"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-categorizer = { workspace = true }
+fgbudget-receipts = { workspace = true }
+chrono = { workspace = true }
+regex = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+fgbudget-bridge-fixtures = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

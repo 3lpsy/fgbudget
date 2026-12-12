@@ -1,0 +1,17 @@
+[package]
+name = "fgbudget-text-fold"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+libsqlite3-sys = { workspace = true }
+sea-orm = { workspace = true }
+unicode-normalization = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[lints]
+workspace = true

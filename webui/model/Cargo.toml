@@ -1,0 +1,25 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-money = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-pseudo-category = { workspace = true }
+fgbudget-wire = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gloo-timers = { workspace = true }
+
+[dev-dependencies]
+fgbudget-webui-model-fixture = { workspace = true }
+
+[lints]
+workspace = true

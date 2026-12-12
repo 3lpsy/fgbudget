@@ -1,0 +1,26 @@
+[package]
+name = "fgbudget-categorizer"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+chrono = { workspace = true }
+futures-util = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+fgbudget-logging = { workspace = true }
+axum = { workspace = true }
+
+[lints]
+workspace = true

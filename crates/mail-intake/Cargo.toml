@@ -1,0 +1,36 @@
+[package]
+name = "fgbudget-mail-intake"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-mail = { workspace = true }
+fgbudget-mail-read = { workspace = true }
+fgbudget-mail-rules = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-receipts = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-writes = { workspace = true }
+chrono = { workspace = true }
+sea-orm = { workspace = true }
+thiserror = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-logging = { workspace = true }
+reqwest = { workspace = true }
+
+[lints]
+workspace = true

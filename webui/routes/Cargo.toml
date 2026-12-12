@@ -1,0 +1,40 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-routes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-component-icons = { workspace = true }
+fgbudget-webui-component-kit = { workspace = true }
+fgbudget-webui-component-shell = { workspace = true }
+fgbudget-webui-hook-resource = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-provider-backend = { workspace = true }
+fgbudget-webui-sitemap = { workspace = true }
+fgbudget-webui-component-transactions = { workspace = true }
+fgbudget-webui-view-budget = { workspace = true }
+fgbudget-webui-view-transactions = { workspace = true }
+fgbudget-webui-view-inbox = { workspace = true }
+fgbudget-webui-view-accounts = { workspace = true }
+fgbudget-webui-view-categories = { workspace = true }
+fgbudget-webui-view-category = { workspace = true }
+fgbudget-webui-view-category-group = { workspace = true }
+fgbudget-webui-view-rules = { workspace = true }
+fgbudget-webui-view-payees = { workspace = true }
+fgbudget-webui-view-reports = { workspace = true }
+fgbudget-webui-view-recurring = { workspace = true }
+fgbudget-webui-view-mail = { workspace = true }
+fgbudget-webui-view-reference = { workspace = true }
+fgbudget-webui-view-settings = { workspace = true }
+fgbudget-webui-view-more = { workspace = true }
+fgbudget-webui-view-notifications = { workspace = true }
+fgbudget-webui-view-logs = { workspace = true }
+fgbudget-webui-view-activity = { workspace = true }
+fgbudget-webui-page-sign-in = { workspace = true }
+dioxus = { workspace = true }
+
+[lints]
+workspace = true

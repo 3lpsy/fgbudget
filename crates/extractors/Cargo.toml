@@ -1,0 +1,36 @@
+[package]
+name = "fgbudget-extractors"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-wire = { workspace = true }
+fgbudget-api-keys = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-guards = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["axum"] }
+fgbudget-writes = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+chrono-tz = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+validator = { workspace = true }
+
+[lints]
+workspace = true

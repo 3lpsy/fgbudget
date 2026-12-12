@@ -1,0 +1,23 @@
+[package]
+name = "fgbudget-oidc"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-tls-trust = { workspace = true }
+base64 = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true

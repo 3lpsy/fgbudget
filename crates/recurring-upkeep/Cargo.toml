@@ -1,0 +1,21 @@
+[package]
+name = "fgbudget-recurring-upkeep"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-schedules = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-recurring = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+{
+  "name": "fgbudget-compat-client",
+  "private": true,
+  "description": "Pins the upstream client that drives fgbudget's /sync routes",
+  "dependencies": {
+    "@actual-app/api": "26.10.0"
+  }
+}

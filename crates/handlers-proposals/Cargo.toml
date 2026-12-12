@@ -1,0 +1,42 @@
+[package]
+name = "fgbudget-handlers-proposals"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-categories = { workspace = true }
+fgbudget-handlers-mail = { workspace = true }
+fgbudget-handlers-payees = { workspace = true }
+fgbudget-handlers-recurring = { workspace = true }
+fgbudget-handlers-reference = { workspace = true }
+fgbudget-handlers-rules = { workspace = true }
+fgbudget-handlers-transactions = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-mail = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+validator = { workspace = true }
+
+[lints]
+workspace = true

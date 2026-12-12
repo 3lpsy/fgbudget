@@ -1,0 +1,83 @@
+[package]
+name = "fgbudget-router"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-handlers = { workspace = true }
+fgbudget-actual-wire = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-actual-routes = { workspace = true }
+fgbudget-assistant-routes = { workspace = true }
+fgbudget-mcp = { workspace = true }
+fgbudget-route-table = { workspace = true }
+fgbudget-routes = { workspace = true }
+fgbudget-telemetry = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["axum"] }
+axum = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true, features = ["limit"] }
+futures-util = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-handlers-mail = { workspace = true }
+fgbudget-handlers-proposals = { workspace = true }
+fgbudget-mcp-grants = { workspace = true }
+fgbudget-assistant = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-schedules = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-activity = { workspace = true }
+fgbudget-bank-sync = { workspace = true }
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-orm = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-declared = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-hlc = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-log-store = { workspace = true }
+fgbudget-mail-intake = { workspace = true }
+fgbudget-mail-read = { workspace = true }
+fgbudget-merkle = { workspace = true }
+fgbudget-migrations = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-oidc = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-receipts = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-reference-jobs = { workspace = true }
+fgbudget-simplefin = { workspace = true, features = ["loopback-http"] }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-proto = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+fgbudget-tools = { workspace = true }
+fgbudget-worker = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+reqwest = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tracing-subscriber = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true

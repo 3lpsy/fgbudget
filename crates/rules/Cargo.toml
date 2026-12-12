@@ -1,0 +1,17 @@
+[package]
+name = "fgbudget-rules"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }
+# raw_value keeps each stored condition and action byte for byte.
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

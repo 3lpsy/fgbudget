@@ -1,0 +1,7910 @@
+{
+ "source": "actualbudget/actual v26.10.0. `machine.reconcile`: the released @actual-app/api 26.10.0 bundle on an offline budget, each scenario imported through its `transactions-import` handler (reconcileTransactions) and the stored rows read back. `machine.titles`: packages/loot-core/src/server/accounts/title/index.ts imported unmodified under Node 22. `machine.sorts`: Node 22 itself, Array.prototype.sort with upstream's comparator. `ported`: cases of server/accounts/sync.test.ts as data. `derived`: written by hand from reconcileTransactions for options the handler does not pass on, and fgbudget's own manual-match pass.",
+ "notes": "All names, ids, dates and amounts are invented. `existing` is the account as v_transactions shows it, in that view's order, deleted rows last. In `expected`, `after` is the stored row once the import is applied; `ported` and `derived` list only the columns that are checked. A payee reads `payee:<name>` when the import created it. Every incoming row of `machine` carries a `sort_order`, which upstream keeps and which tells the rows apart.",
+ "machine": {
+  "titles": [
+   {
+    "name": "CORNER SHOP 12",
+    "title": "Corner Shop 12"
+   },
+   {
+    "name": "corner shop",
+    "title": "Corner Shop"
+   },
+   {
+    "name": "the old mill",
+    "title": "The Old Mill"
+   },
+   {
+    "name": "bread and butter",
+    "title": "Bread and Butter"
+   },
+   {
+    "name": "fish & chips of the sea",
+    "title": "Fish & Chips of the Sea"
+   },
+   {
+    "name": "a to z supplies",
+    "title": "A to Z Supplies"
+   },
+   {
+    "name": "mcgregor's bakery",
+    "title": "Mcgregor's Bakery"
+   },
+   {
+    "name": "o’brien’s pub",
+    "title": "O’brien’S Pub"
+   },
+   {
+    "name": "rock 'n' roll diner",
+    "title": "Rock 'N' Roll Diner"
+   },
+   {
+    "name": "self-service laundry",
+    "title": "Self-Service Laundry"
+   },
+   {
+    "name": "north-west gas",
+    "title": "North-West Gas"
+   },
+   {
+    "name": "shop (downtown)",
+    "title": "Shop (Downtown)"
+   },
+   {
+    "name": "shop ( downtown )",
+    "title": "Shop ( Downtown )"
+   },
+   {
+    "name": "(annex) store",
+    "title": "(annex) store"
+   },
+   {
+    "name": " (annex) store",
+    "title": " (Annex) store"
+   },
+   {
+    "name": "what? yes! no. maybe; so: ok",
+    "title": "What? Yes! No. Maybe; So: Ok"
+   },
+   {
+    "name": "a.b.c. holdings",
+    "title": "A.B.C. Holdings"
+   },
+   {
+    "name": "say \"hello\" now",
+    "title": "Say \"Hello\" Now"
+   },
+   {
+    "name": "dr. smith",
+    "title": "Dr. Smith"
+   },
+   {
+    "name": "e.on energy",
+    "title": "E.On Energy"
+   },
+   {
+    "name": "acme inc.",
+    "title": "Acme Inc."
+   },
+   {
+    "name": "ACME, INC",
+    "title": "Acme, Inc"
+   },
+   {
+    "name": "pay*pal transfer",
+    "title": "Pay*Pal Transfer"
+   },
+   {
+    "name": "amzn mktp us*2k4",
+    "title": "Amzn Mktp Us*2k4"
+   },
+   {
+    "name": "sq *coffee cart",
+    "title": "Sq *Coffee Cart"
+   },
+   {
+    "name": "café étoile",
+    "title": "Café Étoile"
+   },
+   {
+    "name": "ÉCOLE SUPÉRIEURE",
+    "title": "École Supérieure"
+   },
+   {
+    "name": "straße 12",
+    "title": "Straße 12"
+   },
+   {
+    "name": "ŉ shop",
+    "title": "ʼN Shop"
+   },
+   {
+    "name": "ǆemal market",
+    "title": "Ǆemal Market"
+   },
+   {
+    "name": "ελληνικά τρόφιμα",
+    "title": "Ελληνικά Τρόφιμα"
+   },
+   {
+    "name": "московский рынок",
+    "title": "Московский Рынок"
+   },
+   {
+    "name": "東京 market",
+    "title": "東京 Market"
+   },
+   {
+    "name": "東a 京b",
+    "title": "東a 京B"
+   },
+   {
+    "name": "한국 shop",
+    "title": "한국 Shop"
+   },
+   {
+    "name": "api gateway",
+    "title": "API Gateway"
+   },
+   {
+    "name": "github sponsors",
+    "title": "GitHub Sponsors"
+   },
+   {
+    "name": "github.com",
+    "title": "GitHub.Com"
+   },
+   {
+    "name": "my githubs",
+    "title": "My Githubs"
+   },
+   {
+    "name": "js weekly",
+    "title": "JS Weekly"
+   },
+   {
+    "name": "next.js conf",
+    "title": "Next.js Conf"
+   },
+   {
+    "name": "nextxjs",
+    "title": "Next.js"
+   },
+   {
+    "name": "node.js foundation",
+    "title": "Node.js Foundation"
+   },
+   {
+    "name": "https service",
+    "title": "HTTPS Service"
+   },
+   {
+    "name": "http and https",
+    "title": "HTTP and HTTPS"
+   },
+   {
+    "name": "wordpress.com",
+    "title": "WordPress.Com"
+   },
+   {
+    "name": "javascript weekly",
+    "title": "JavaScript Weekly"
+   },
+   {
+    "name": "typescript",
+    "title": "TypeScript"
+   },
+   {
+    "name": "ci/cd tools",
+    "title": "CI/Cd Tools"
+   },
+   {
+    "name": "cli",
+    "title": "CLI"
+   },
+   {
+    "name": "the cli",
+    "title": "The CLI"
+   },
+   {
+    "name": "url",
+    "title": "URL"
+   },
+   {
+    "name": "dns made easy",
+    "title": "DNS Made Easy"
+   },
+   {
+    "name": "css-tricks",
+    "title": "CSS-Tricks"
+   },
+   {
+    "name": "jsx",
+    "title": "JSX"
+   },
+   {
+    "name": "cdn77",
+    "title": "Cdn77"
+   },
+   {
+    "name": "html5 up",
+    "title": "Html5 up"
+   },
+   {
+    "name": "  padded  name  ",
+    "title": "  Padded  Name  "
+   },
+   {
+    "name": "tab\tseparated",
+    "title": "Tab\tSeparated"
+   },
+   {
+    "name": "line\nbreak",
+    "title": "Line\nBreak"
+   },
+   {
+    "name": "x",
+    "title": "X"
+   },
+   {
+    "name": "",
+    "title": ""
+   },
+   {
+    "name": "123 main st",
+    "title": "123 Main St"
+   },
+   {
+    "name": "7-eleven",
+    "title": "7-Eleven"
+   },
+   {
+    "name": "3m company",
+    "title": "3m Company"
+   },
+   {
+    "name": "up and down",
+    "title": "Up and down"
+   },
+   {
+    "name": "UP",
+    "title": "Up"
+   },
+   {
+    "name": "over the top",
+    "title": "Over the Top"
+   },
+   {
+    "name": "in-n-out",
+    "title": "In-N-Out"
+   },
+   {
+    "name": "for",
+    "title": "For"
+   },
+   {
+    "name": "For Sale",
+    "title": "For Sale"
+   },
+   {
+    "name": "rent for may",
+    "title": "Rent for May"
+   },
+   {
+    "name": "-dash start",
+    "title": "-Dash Start"
+   },
+   {
+    "name": ". dot start",
+    "title": ". Dot Start"
+   },
+   {
+    "name": ": colon",
+    "title": ": Colon"
+   },
+   {
+    "name": "a: b",
+    "title": "A: B"
+   },
+   {
+    "name": "a :b",
+    "title": "A :B"
+   },
+   {
+    "name": "a . b",
+    "title": "A . B"
+   },
+   {
+    "name": "one.two",
+    "title": "One.Two"
+   },
+   {
+    "name": "one. two",
+    "title": "One. Two"
+   },
+   {
+    "name": "one .two",
+    "title": "One .Two"
+   },
+   {
+    "name": "smile 🙂 shop",
+    "title": "Smile 🙂 Shop"
+   },
+   {
+    "name": "🙂shop",
+    "title": "🙂Shop"
+   },
+   {
+    "name": "naïve via ferry",
+    "title": "Naïve via Ferry"
+   },
+   {
+    "name": "per diem",
+    "title": "Per Diem"
+   },
+   {
+    "name": "save on foods",
+    "title": "Save on Foods"
+   },
+   {
+    "name": "plus one",
+    "title": "Plus One"
+   },
+   {
+    "name": "round table",
+    "title": "Round Table"
+   },
+   {
+    "name": "like new",
+    "title": "Like New"
+   },
+   {
+    "name": "via rail",
+    "title": "Via Rail"
+   }
+  ],
+  "sorts": [
+   {
+    "distances": [],
+    "order": []
+   },
+   {
+    "distances": [
+     0
+    ],
+    "order": [
+     0
+    ]
+   },
+   {
+    "distances": [
+     3,
+     3
+    ],
+    "order": [
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     1,
+     2
+    ],
+    "order": [
+     0,
+     1
+    ]
+   },
+   {
+    "distances": [
+     2,
+     1
+    ],
+    "order": [
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0
+    ],
+    "order": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     7,
+     0,
+     7
+    ],
+    "order": [
+     1,
+     2,
+     0
+    ]
+   },
+   {
+    "distances": [
+     1,
+     1,
+     2,
+     2,
+     0,
+     0
+    ],
+    "order": [
+     5,
+     4,
+     1,
+     0,
+     3,
+     2
+    ]
+   },
+   {
+    "distances": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "order": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "distances": [
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     3,
+     3
+    ],
+    "order": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     7,
+     6
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0
+    ],
+    "order": [
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0
+    ],
+    "order": [
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0
+    ],
+    "order": [
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0
+    ],
+    "order": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0
+    ],
+    "order": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0
+    ],
+    "order": [
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     0,
+     1
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     2,
+     1,
+     0,
+     3
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     31
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     11
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     8
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     56,
+     55,
+     54,
+     53,
+     52,
+     51,
+     50,
+     49,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     56,
+     55,
+     54,
+     53,
+     52,
+     51,
+     50,
+     49,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "distances": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "order": [
+     56,
+     55,
+     54,
+     53,
+     52,
+     51,
+     50,
+     49,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     37,
+     36,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     48
+    ]
+   }
+  ],
+  "reconcile": [
+   {
+    "name": "new rows are added and payees found or created by name",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     }
+    ],
+    "rules": [],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -1250,
+      "payee_name": "corner shop",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -900,
+      "payee_name": "ZEBRA books",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": 4000,
+      "sort_order": 1002
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -1250,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -900,
+       "payee": "payee:Zebra Books",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Zebra Books",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": 4000,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": [
+     "Zebra Books"
+    ]
+   },
+   {
+    "name": "an imported id match keeps the stored payee, category and notes",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s1-e1",
+      "date": "2026-03-01",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": "cat-food",
+      "notes": "mine",
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -777,
+      "payee_name": "Kwik Mart",
+      "category": "cat-fuel",
+      "notes": "bank",
+      "imported_id": "a1",
+      "cleared": true,
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s1-e1",
+      "after": {
+       "id": "s1-e1",
+       "date": "2026-03-01",
+       "amount": -500,
+       "payee": "payee-corner",
+       "category": "cat-food",
+       "notes": "mine",
+       "imported_id": "a1",
+       "imported_payee": "Kwik Mart",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "an imported id match fills what the stored row lacks",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s2-e1",
+      "date": "2026-03-01",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Kwik Mart",
+      "category": "cat-fuel",
+      "notes": "bank",
+      "imported_id": "a1",
+      "imported_payee": "  KWIK 0042  ",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s2-e1",
+      "after": {
+       "id": "s2-e1",
+       "date": "2026-03-01",
+       "amount": -500,
+       "payee": "payee-kwik",
+       "category": "cat-fuel",
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": "KWIK 0042",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "the same import again changes nothing",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s3-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": "Corner Shop",
+      "cleared": true,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "imported_id": "a1",
+      "cleared": true,
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "ignored"
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a reconciled match is left alone",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s4-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": true,
+      "reconciled": true,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Kwik Mart",
+      "notes": "bank",
+      "imported_id": "a9",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "ignored"
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a payee match wins over a nearer date",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s5-e1",
+      "date": "2026-03-09",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s5-e2",
+      "date": "2026-03-07",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s5-e2",
+      "after": {
+       "id": "s5-e2",
+       "date": "2026-03-07",
+       "amount": -500,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "without a payee match the nearest date wins",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s6-e1",
+      "date": "2026-03-15",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s6-e2",
+      "date": "2026-03-08",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s6-e3",
+      "date": "2026-03-06",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s6-e2",
+      "after": {
+       "id": "s6-e2",
+       "date": "2026-03-08",
+       "amount": -500,
+       "payee": "payee-kwik",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "the window is seven days either side, ends included",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s7-e4",
+      "date": "2026-03-18",
+      "amount": -400,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s7-e2",
+      "date": "2026-03-17",
+      "amount": -200,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s7-e1",
+      "date": "2026-03-03",
+      "amount": -100,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s7-e3",
+      "date": "2026-03-02",
+      "amount": -300,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -100,
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -200,
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -300,
+      "sort_order": 1002
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -400,
+      "sort_order": 1003
+     }
+    ],
+    "expected": [
+     {
+      "kind": "ignored"
+     },
+     {
+      "kind": "ignored"
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -300,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -400,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "candidates at the same distance",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s8-e2",
+      "date": "2026-03-11",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s8-e3",
+      "date": "2026-03-11",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s8-e1",
+      "date": "2026-03-09",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s8-e4",
+      "date": "2026-03-09",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "first",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "second",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "third",
+      "sort_order": 1002
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s8-e4",
+      "after": {
+       "id": "s8-e4",
+       "date": "2026-03-09",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "first",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s8-e1",
+      "after": {
+       "id": "s8-e1",
+       "date": "2026-03-09",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "second",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s8-e3",
+      "after": {
+       "id": "s8-e3",
+       "date": "2026-03-11",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "third",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "candidates on the same day",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s9-e4",
+      "date": "2026-03-12",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s9-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s9-e2",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s9-e3",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s9-e5",
+      "date": "2026-03-08",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "first",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "second",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "third",
+      "sort_order": 1002
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "fourth",
+      "sort_order": 1003
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s9-e3",
+      "after": {
+       "id": "s9-e3",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "first",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s9-e2",
+      "after": {
+       "id": "s9-e2",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "second",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s9-e1",
+      "after": {
+       "id": "s9-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "third",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s9-e5",
+      "after": {
+       "id": "s9-e5",
+       "date": "2026-03-08",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "fourth",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "two different imported ids are never paired",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s10-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": "x1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "imported_id": "x2",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": "x2",
+       "imported_payee": "Corner Shop",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a row without an imported id pairs with one that has it",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s11-e1",
+      "date": "2026-03-09",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": "kept",
+      "imported_id": "x1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "notes": "bank",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s11-e1",
+      "after": {
+       "id": "s11-e1",
+       "date": "2026-03-09",
+       "amount": -500,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": "kept",
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a later payee match beats an earlier any-payee match",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s12-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "Corner Shop",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "update",
+      "id": "s12-e1",
+      "after": {
+       "id": "s12-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "an imported id claims its row before any fuzzy pass",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s13-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "no id",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-04-20",
+      "amount": -999,
+      "imported_id": "a1",
+      "notes": "by id",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "no id",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "update",
+      "id": "s13-e1",
+      "after": {
+       "id": "s13-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "by id",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "two rows with one imported id both update the one transaction",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s14-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "notes": "bank",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "notes": "bank",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s14-e1",
+      "after": {
+       "id": "s14-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s14-e1",
+      "after": {
+       "id": "s14-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a deleted transaction is imported again by default",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s15-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": true,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "with reimport off the deleted transaction is the match",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": false,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s16-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": true,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "notes": "bank",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s16-e1",
+      "after": {
+       "id": "s16-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": true,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "the stored preference turns reimport off",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": false,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s17-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": true,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "notes": "bank",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s17-e1",
+      "after": {
+       "id": "s17-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": true,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "an explicit option beats the stored preference",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s18-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": true,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a deleted transaction is never a fuzzy candidate",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": false,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s19-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": true,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "clearing a split parent clears its children",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s20-e1",
+      "date": "2026-03-10",
+      "amount": -900,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": true,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": [
+       "s20-e1-c1",
+       "s20-e1-c2"
+      ]
+     },
+     {
+      "id": "s20-e1-c1",
+      "date": "2026-03-10",
+      "amount": -400,
+      "payee": null,
+      "category": "cat-food",
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": true,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s20-e1-c2",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": "cat-fuel",
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": true,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-12",
+      "amount": -900,
+      "cleared": true,
+      "imported_id": "a1",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s20-e1",
+      "after": {
+       "id": "s20-e1",
+       "date": "2026-03-10",
+       "amount": -900,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": true,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [
+     {
+      "id": "s20-e1-c1",
+      "cleared": true,
+      "date": "2026-03-10"
+     },
+     {
+      "id": "s20-e1-c2",
+      "cleared": true,
+      "date": "2026-03-10"
+     }
+    ],
+    "created_payees": []
+   },
+   {
+    "name": "incoming splits become a parent and its children",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -900,
+      "payee_name": "Corner Shop",
+      "notes": "whole",
+      "subtransactions": [
+       {
+        "amount": -400,
+        "category": "cat-food",
+        "notes": "one"
+       },
+       {
+        "amount": -500,
+        "category": "cat-fuel"
+       }
+      ],
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -1000,
+      "cleared": false,
+      "subtransactions": [
+       {
+        "amount": -400,
+        "payee": "payee-kwik"
+       },
+       {
+        "amount": -500
+       },
+       {}
+      ],
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -900,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": "whole",
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": true,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": [
+       {
+        "date": "2026-03-10",
+        "amount": -400,
+        "payee": "payee-corner",
+        "category": "cat-food",
+        "notes": "one",
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": true,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": 0
+       },
+       {
+        "date": "2026-03-10",
+        "amount": -500,
+        "payee": "payee-corner",
+        "category": "cat-fuel",
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": true,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": -1
+       }
+      ]
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -1000,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": true,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": -100
+      },
+      "children": [
+       {
+        "date": "2026-03-10",
+        "amount": -400,
+        "payee": "payee-kwik",
+        "category": null,
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": false,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": 0
+       },
+       {
+        "date": "2026-03-10",
+        "amount": -500,
+        "payee": null,
+        "category": null,
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": false,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": -1
+       },
+       {
+        "date": "2026-03-10",
+        "amount": 0,
+        "payee": null,
+        "category": null,
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": false,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": -2
+       }
+      ]
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "new rows take the default cleared flag",
+    "options": {
+     "default_cleared": false,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -1,
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -2,
+      "cleared": true,
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -3,
+      "cleared": false,
+      "sort_order": 1002
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -1,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -2,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -3,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "rules run first, so the payee pass sees the payee a rule set",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [
+     {
+      "id": "s23-rule-0",
+      "stage": null,
+      "conditions_op": "and",
+      "conditions": "[{\"op\":\"contains\",\"field\":\"imported_description\",\"value\":\"kwik\"}]",
+      "actions": "[{\"op\":\"set\",\"field\":\"description\",\"value\":\"payee-kwik\"}]"
+     }
+    ],
+    "existing": [
+     {
+      "id": "s23-e2",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s23-e1",
+      "date": "2026-03-08",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_payee": "KWIK 22",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s23-e1",
+      "after": {
+       "id": "s23-e1",
+       "date": "2026-03-08",
+       "amount": -500,
+       "payee": "payee-kwik",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "KWIK 22",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a rule category fills an empty stored one and loses to a stored one",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [
+     {
+      "id": "s24-rule-0",
+      "stage": null,
+      "conditions_op": "and",
+      "conditions": "[{\"op\":\"contains\",\"field\":\"imported_description\",\"value\":\"kwik\"}]",
+      "actions": "[{\"op\":\"set\",\"field\":\"category\",\"value\":\"cat-fuel\"}]"
+     }
+    ],
+    "existing": [
+     {
+      "id": "s24-e2",
+      "date": "2026-03-10",
+      "amount": -600,
+      "payee": null,
+      "category": "cat-food",
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s24-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_payee": "KWIK 22",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -600,
+      "imported_payee": "KWIK 23",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -700,
+      "imported_payee": "KWIK 24",
+      "sort_order": 1002
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s24-e1",
+      "after": {
+       "id": "s24-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": "cat-fuel",
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "KWIK 22",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "update",
+      "id": "s24-e2",
+      "after": {
+       "id": "s24-e2",
+       "date": "2026-03-10",
+       "amount": -600,
+       "payee": null,
+       "category": "cat-food",
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "KWIK 23",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -700,
+       "payee": null,
+       "category": "cat-fuel",
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "KWIK 24",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a rule that changes the amount changes what is matched",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [
+     {
+      "id": "s25-rule-0",
+      "stage": null,
+      "conditions_op": "and",
+      "conditions": "[{\"op\":\"is\",\"field\":\"imported_description\",\"value\":\"fee\"}]",
+      "actions": "[{\"op\":\"set\",\"field\":\"amount\",\"value\":-250}]"
+     }
+    ],
+    "existing": [
+     {
+      "id": "s25-e2",
+      "date": "2026-03-10",
+      "amount": -100,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s25-e1",
+      "date": "2026-03-10",
+      "amount": -250,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -100,
+      "imported_payee": "FEE",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s25-e1",
+      "after": {
+       "id": "s25-e1",
+       "date": "2026-03-10",
+       "amount": -250,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "FEE",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a row a rule deletes is not added, and a matched one still updates",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [
+     {
+      "id": "s26-rule-0",
+      "stage": null,
+      "conditions_op": "and",
+      "conditions": "[{\"op\":\"contains\",\"field\":\"notes\",\"value\":\"void\"}]",
+      "actions": "[{\"op\":\"delete-transaction\",\"value\":\"\"}]"
+     }
+    ],
+    "existing": [
+     {
+      "id": "s26-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "void one",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -800,
+      "notes": "void two",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s26-e1",
+      "after": {
+       "id": "s26-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "void one",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     },
+     {
+      "kind": "dropped"
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "splits a rule makes are added with the row",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [
+     {
+      "id": "s27-rule-0",
+      "stage": null,
+      "conditions_op": "and",
+      "conditions": "[{\"op\":\"is\",\"field\":\"imported_description\",\"value\":\"big box\"}]",
+      "actions": "[{\"op\":\"set-split-amount\",\"value\":1000,\"options\":{\"splitIndex\":1,\"method\":\"fixed-amount\"}},{\"op\":\"set\",\"field\":\"category\",\"value\":\"cat-food\",\"options\":{\"splitIndex\":1}},{\"op\":\"set-split-amount\",\"value\":null,\"options\":{\"splitIndex\":2,\"method\":\"remainder\"}},{\"op\":\"set\",\"field\":\"category\",\"value\":\"cat-fuel\",\"options\":{\"splitIndex\":2}}]"
+     }
+    ],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": 2500,
+      "imported_payee": "Big Box",
+      "payee_name": "Big Box",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": 2500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Big Box",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": true,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": [
+       {
+        "date": "2026-03-10",
+        "amount": 1000,
+        "payee": "payee:Big Box",
+        "category": "cat-food",
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": true,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": 0
+       },
+       {
+        "date": "2026-03-10",
+        "amount": 1500,
+        "payee": "payee:Big Box",
+        "category": "cat-fuel",
+        "notes": null,
+        "imported_id": null,
+        "imported_payee": null,
+        "cleared": true,
+        "reconciled": false,
+        "is_parent": false,
+        "is_child": true,
+        "tombstone": false,
+        "raw_synced_data": null,
+        "sort_order": -1
+       }
+      ]
+     }
+    ],
+    "updated_children": [],
+    "created_payees": [
+     "Big Box"
+    ]
+   },
+   {
+    "name": "a merged payee equals the payee it was merged into",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s28-e2",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     },
+     {
+      "id": "s28-e1",
+      "date": "2026-03-06",
+      "amount": -500,
+      "payee": "payee-bakery",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee_name": "new bakery",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s28-e1",
+      "after": {
+       "id": "s28-e1",
+       "date": "2026-03-06",
+       "amount": -500,
+       "payee": "payee-bakery",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "New Bakery",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a missing amount is zero",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s29-e1",
+      "date": "2026-03-10",
+      "amount": 0,
+      "payee": null,
+      "category": null,
+      "notes": "zero",
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "notes": "no amount",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "ignored"
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "stored empty notes are rewritten as null",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s30-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": "",
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "imported_id": "a1",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s30-e1",
+      "after": {
+       "id": "s30-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "names as given are trimmed, and a blank name is no payee",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": false
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -1,
+      "payee_name": "  zed  CAFE ",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -2,
+      "payee_name": "   ",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -3,
+      "payee_name": "",
+      "sort_order": 1002
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -4,
+      "payee_name": "KWIK MART",
+      "sort_order": 1003
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -1,
+       "payee": "payee:zed  CAFE",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "zed  CAFE",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -2,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -3,
+       "payee": null,
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -4,
+       "payee": "payee-kwik",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "KWIK MART",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": [
+     "zed  CAFE"
+    ]
+   },
+   {
+    "name": "one new payee per name, and none for a name no row ends up using",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     },
+     {
+      "id": "payee:zed  CAFE",
+      "name": "zed  CAFE",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s32-e1",
+      "date": "2026-03-10",
+      "amount": -300,
+      "payee": "payee-corner",
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -100,
+      "payee_name": "Quill Ink",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -200,
+      "payee_name": "QUILL INK",
+      "sort_order": 1001
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -300,
+      "payee_name": "Never Made",
+      "sort_order": 1002
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -100,
+       "payee": "payee:Quill Ink",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Quill Ink",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -200,
+       "payee": "payee:Quill Ink",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Quill Ink",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "update",
+      "id": "s32-e1",
+      "after": {
+       "id": "s32-e1",
+       "date": "2026-03-10",
+       "amount": -300,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Never Made",
+       "cleared": false,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": [
+     "Quill Ink"
+    ]
+   },
+   {
+    "name": "a forced row is added although it matches",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Quill Ink",
+      "name": "Quill Ink",
+      "deleted": false
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     },
+     {
+      "id": "payee:zed  CAFE",
+      "name": "zed  CAFE",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s33-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": null,
+      "imported_payee": null,
+      "cleared": false,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "forceAddTransaction": true,
+      "notes": "forced",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "notes": "plain",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "forced",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "plain",
+       "imported_id": null,
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "a stored cleared flag is never taken away",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Quill Ink",
+      "name": "Quill Ink",
+      "deleted": false
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     },
+     {
+      "id": "payee:zed  CAFE",
+      "name": "zed  CAFE",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [
+     {
+      "id": "s34-e1",
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": null,
+      "category": null,
+      "notes": null,
+      "imported_id": "a1",
+      "imported_payee": null,
+      "cleared": true,
+      "reconciled": false,
+      "is_parent": false,
+      "is_child": false,
+      "tombstone": false,
+      "raw_synced_data": null,
+      "children": []
+     }
+    ],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "cleared": false,
+      "imported_id": "a1",
+      "notes": "bank",
+      "sort_order": 1000
+     }
+    ],
+    "expected": [
+     {
+      "kind": "update",
+      "id": "s34-e1",
+      "after": {
+       "id": "s34-e1",
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": null,
+       "category": null,
+       "notes": "bank",
+       "imported_id": "a1",
+       "imported_payee": null,
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null
+      }
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   },
+   {
+    "name": "an explicit payee id is kept and its name ignored",
+    "options": {
+     "default_cleared": true,
+     "reimport_deleted": true,
+     "title_case": true
+    },
+    "payees": [
+     {
+      "id": "payee:Big Box",
+      "name": "Big Box",
+      "deleted": false
+     },
+     {
+      "id": "payee-corner",
+      "name": "Corner Shop",
+      "deleted": false
+     },
+     {
+      "id": "payee-kwik",
+      "name": "Kwik Mart",
+      "deleted": false
+     },
+     {
+      "id": "payee-bakery",
+      "name": "New Bakery",
+      "deleted": false
+     },
+     {
+      "id": "payee-old",
+      "name": "Old Bakery",
+      "deleted": true
+     },
+     {
+      "id": "payee:Quill Ink",
+      "name": "Quill Ink",
+      "deleted": false
+     },
+     {
+      "id": "payee:Zebra Books",
+      "name": "Zebra Books",
+      "deleted": false
+     },
+     {
+      "id": "payee:zed  CAFE",
+      "name": "zed  CAFE",
+      "deleted": false
+     }
+    ],
+    "rules": [],
+    "existing": [],
+    "incoming": [
+     {
+      "date": "2026-03-10",
+      "amount": -500,
+      "payee": "payee-kwik",
+      "payee_name": "Corner Shop",
+      "sort_order": 1000
+     },
+     {
+      "date": "2026-03-10",
+      "amount": -600,
+      "payee": null,
+      "payee_name": "Corner Shop",
+      "imported_payee": "CRN SHP",
+      "sort_order": 1001
+     }
+    ],
+    "expected": [
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -500,
+       "payee": "payee-kwik",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "Corner Shop",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     },
+     {
+      "kind": "add",
+      "after": {
+       "date": "2026-03-10",
+       "amount": -600,
+       "payee": "payee-corner",
+       "category": null,
+       "notes": null,
+       "imported_id": null,
+       "imported_payee": "CRN SHP",
+       "cleared": true,
+       "reconciled": false,
+       "is_parent": false,
+       "is_child": false,
+       "tombstone": false,
+       "raw_synced_data": null,
+       "error": null
+      },
+      "children": []
+     }
+    ],
+    "updated_children": [],
+    "created_payees": []
+   }
+  ]
+ },
+ "ported": [
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [],
+   "updated_children": [],
+   "created_payees": [
+    "Mill Lane",
+    "Oat Barn"
+   ],
+   "name": "reconcile creates payees correctly",
+   "incoming": [
+    {
+     "date": "2026-01-02",
+     "payee_name": "oat barn",
+     "amount": 4133
+    },
+    {
+     "date": "2026-01-03",
+     "payee_name": "mill lane",
+     "amount": 5000
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "amount": 4133,
+      "payee": "payee:Oat Barn"
+     }
+    },
+    {
+     "kind": "add",
+     "after": {
+      "amount": 5000,
+      "payee": "payee:Mill Lane"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "one",
+     "date": "2026-01-01",
+     "amount": 2948
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile handles transactions with undefined fields",
+   "incoming": [
+    {
+     "date": "2026-01-02"
+    },
+    {
+     "date": "2026-01-01",
+     "amount": 2948
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "date": "2026-01-02",
+      "payee": null,
+      "category": null,
+      "cleared": true
+     }
+    },
+    {
+     "kind": "ignored"
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile requires a date",
+   "incoming": [
+    {}
+   ],
+   "error": "DateRequired",
+   "expected": []
+  },
+  {
+   "options": {},
+   "payees": [
+    {
+     "id": "p-oat",
+     "name": "oat barn",
+     "deleted": false
+    }
+   ],
+   "rules": [
+    {
+     "id": "r1",
+     "stage": null,
+     "conditions_op": "and",
+     "conditions": "[{\"op\":\"is\",\"field\":\"description\",\"value\":\"p-oat\"}]",
+     "actions": "[{\"op\":\"set\",\"field\":\"category\",\"value\":\"cat-food\"}]"
+    }
+   ],
+   "existing": [],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile run rules with inferred payee",
+   "incoming": [
+    {
+     "date": "2026-01-02",
+     "payee_name": "Oat Barn",
+     "amount": 4133
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "payee": "p-oat",
+      "category": "cat-food"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile avoids creating blank payees",
+   "incoming": [
+    {
+     "date": "2026-01-02",
+     "payee_name": "     ",
+     "amount": 4133
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "payee": null,
+      "amount": 4133,
+      "date": "2026-01-02"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [
+    {
+     "id": "p-renamed",
+     "name": "oat-barn-renamed",
+     "deleted": false
+    }
+   ],
+   "rules": [
+    {
+     "id": "r1",
+     "stage": null,
+     "conditions_op": "and",
+     "conditions": "[{\"op\":\"is\",\"field\":\"imported_description\",\"value\":\"Oat Barn\"}]",
+     "actions": "[{\"op\":\"set\",\"field\":\"description\",\"value\":\"p-renamed\"}]"
+    }
+   ],
+   "existing": [],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile run rules dont create unnecessary payees",
+   "incoming": [
+    {
+     "date": "2026-01-02",
+     "payee_name": "oat barn",
+     "amount": 4133
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "payee": "p-renamed"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [
+    {
+     "id": "p-1",
+     "name": "oat barn2",
+     "deleted": true
+    },
+    {
+     "id": "p-2",
+     "name": "oat-barn-renamed",
+     "deleted": false
+    }
+   ],
+   "rules": [
+    {
+     "id": "r1",
+     "stage": null,
+     "conditions_op": "and",
+     "conditions": "[{\"op\":\"is\",\"field\":\"imported_description\",\"value\":\"Oat Barn\"}]",
+     "actions": "[{\"op\":\"set\",\"field\":\"description\",\"value\":\"p-2\"}]"
+    }
+   ],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "two",
+     "date": "2025-10-17",
+     "amount": -2947
+    },
+    {
+     "payee": "p-2",
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "one",
+     "date": "2025-10-15",
+     "amount": -2947
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile matches unmapped and mapped payees (v1)",
+   "mappings": {
+    "p-1": "p-2"
+   },
+   "incoming": [
+    {
+     "date": "2025-10-17",
+     "payee_name": "oat barn",
+     "amount": -2947,
+     "imported_id": "imported1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "one",
+     "after": {
+      "imported_id": "imported1",
+      "payee": "p-2"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [
+    {
+     "id": "p-1",
+     "name": "oat barn2",
+     "deleted": false
+    },
+    {
+     "id": "p-2",
+     "name": "oat-barn-renamed",
+     "deleted": true
+    }
+   ],
+   "rules": [
+    {
+     "id": "r1",
+     "stage": null,
+     "conditions_op": "and",
+     "conditions": "[{\"op\":\"is\",\"field\":\"imported_description\",\"value\":\"Oat Barn\"}]",
+     "actions": "[{\"op\":\"set\",\"field\":\"description\",\"value\":\"p-2\"}]"
+    }
+   ],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "two",
+     "date": "2025-10-17",
+     "amount": -2947
+    },
+    {
+     "payee": "p-1",
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "one",
+     "date": "2025-10-15",
+     "amount": -2947
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "reconcile matches unmapped and mapped payees (v2)",
+   "mappings": {
+    "p-2": "p-1"
+   },
+   "incoming": [
+    {
+     "date": "2025-10-17",
+     "payee_name": "oat barn",
+     "amount": -2947,
+     "imported_id": "imported1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "one",
+     "after": {
+      "imported_id": "imported1",
+      "payee": "p-1"
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "strict_id_checking": false
+   },
+   "payees": [
+    {
+     "id": "p-acme",
+     "name": "Acme Tools",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": "p-acme",
+     "category": null,
+     "notes": "TEST",
+     "imported_id": "id-a",
+     "imported_payee": "Acme Tools",
+     "cleared": true,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "one",
+     "date": "2026-04-05",
+     "amount": -1239
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "without strict id checking two imported ids can pair",
+   "incoming": [
+    {
+     "date": "2026-04-06",
+     "amount": -1239,
+     "payee_name": "Acme Tools",
+     "imported_payee": "Acme Tools",
+     "imported_id": "id-b",
+     "notes": "TEST",
+     "cleared": true
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "one",
+     "after": {
+      "imported_id": "id-b",
+      "amount": -1239,
+      "date": "2026-04-05"
+     }
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "options": {
+    "update_dates": true
+   },
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": true,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [
+      "c1",
+      "c2"
+     ],
+     "id": "e1",
+     "date": "2026-03-08",
+     "amount": -900
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": true,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "e2",
+     "date": "2026-03-10",
+     "amount": -100
+    }
+   ],
+   "updated_children": [
+    {
+     "id": "c1",
+     "date": "2026-03-10"
+    },
+    {
+     "id": "c2",
+     "date": "2026-03-10"
+    }
+   ],
+   "created_payees": [],
+   "name": "update dates moves the match and the children of a split",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -900
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -100
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "e1",
+     "after": {
+      "date": "2026-03-10",
+      "cleared": false
+     }
+    },
+    {
+     "kind": "ignored"
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "e1",
+     "date": "2026-03-08",
+     "amount": -900
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "dates stay without update dates",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -900,
+     "notes": "bank"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "e1",
+     "after": {
+      "date": "2026-03-08",
+      "notes": "bank"
+     }
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": "{\"a\":1}",
+     "children": [],
+     "id": "e1",
+     "date": "2026-03-10",
+     "amount": -1
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "e2",
+     "date": "2026-03-10",
+     "amount": -2
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": "",
+     "children": [],
+     "id": "e3",
+     "date": "2026-03-10",
+     "amount": -3
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "raw synced data: stored wins, incoming fills, empty on both sides is no change",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -1,
+     "raw_synced_data": "{\"b\":2}"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -2,
+     "raw_synced_data": "{\"b\":2}"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -3
+    }
+   ],
+   "expected": [
+    {
+     "kind": "ignored"
+    },
+    {
+     "kind": "update",
+     "id": "e2",
+     "after": {
+      "raw_synced_data": "{\"b\":2}"
+     }
+    },
+    {
+     "kind": "ignored"
+    }
+   ]
+  },
+  {
+   "options": {},
+   "payees": [
+    {
+     "id": "p-cafe",
+     "name": "Cafe Nine",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": "p-cafe",
+     "category": null,
+     "notes": "lunch",
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "typed",
+     "date": "2026-03-09",
+     "amount": -2000
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match is off by default: a tip makes a second transaction",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2300,
+     "payee_name": "Cafe Nine",
+     "imported_id": "b1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "amount": -2300
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 0,
+     "tolerance_bps": 0,
+     "days": 7
+    }
+   },
+   "payees": [
+    {
+     "id": "p-cafe",
+     "name": "Cafe Nine",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": "p-cafe",
+     "category": null,
+     "notes": "lunch",
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "typed",
+     "date": "2026-03-09",
+     "amount": -2000
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match with its default tolerance is upstream",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2300,
+     "payee_name": "Cafe Nine",
+     "imported_id": "b1"
+    },
+    {
+     "date": "2026-03-11",
+     "amount": -2000,
+     "imported_id": "b2"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "amount": -2300
+     }
+    },
+    {
+     "kind": "update",
+     "id": "typed",
+     "match": "Amount",
+     "after": {
+      "amount": -2000,
+      "imported_id": "b2"
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 0,
+     "tolerance_bps": 2000,
+     "days": 7
+    }
+   },
+   "payees": [
+    {
+     "id": "p-cafe",
+     "name": "Cafe Nine",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": "p-cafe",
+     "category": null,
+     "notes": "lunch",
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "typed",
+     "date": "2026-03-09",
+     "amount": -2000
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match within a relative tolerance takes the bank amount",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2300,
+     "payee_name": "Cafe Nine",
+     "imported_id": "b1",
+     "cleared": true
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "typed",
+     "match": "Manual",
+     "after": {
+      "amount": -2300,
+      "imported_id": "b1",
+      "notes": "lunch",
+      "payee": "p-cafe",
+      "cleared": true,
+      "imported_payee": "Cafe Nine"
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 250,
+     "tolerance_bps": 1000,
+     "days": 7
+    }
+   },
+   "payees": [
+    {
+     "id": "p-cafe",
+     "name": "Cafe Nine",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": "p-cafe",
+     "category": null,
+     "notes": "lunch",
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "typed",
+     "date": "2026-03-09",
+     "amount": -2000
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match outside the tolerance adds",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2251,
+     "imported_id": "b1"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -2250,
+     "imported_id": "b2"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "amount": -2251
+     }
+    },
+    {
+     "kind": "update",
+     "id": "typed",
+     "match": "Manual",
+     "after": {
+      "amount": -2250
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 500,
+     "tolerance_bps": 0,
+     "days": 7
+    }
+   },
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": true,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "locked",
+     "date": "2026-03-10",
+     "amount": -2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": "z9",
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "imported",
+     "date": "2026-03-10",
+     "amount": -2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": true,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [
+      "kid"
+     ],
+     "id": "parent",
+     "date": "2026-03-10",
+     "amount": -2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": true,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "kid",
+     "date": "2026-03-10",
+     "amount": -2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": true,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "gone",
+     "date": "2026-03-10",
+     "amount": -2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "refund",
+     "date": "2026-03-10",
+     "amount": 2100
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "late",
+     "date": "2026-03-18",
+     "amount": -2100
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match never takes a locked, imported, split, deleted or opposite transaction",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "imported_id": "b1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "add",
+     "after": {
+      "amount": -2000
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 500,
+     "tolerance_bps": 0,
+     "days": 7
+    }
+   },
+   "payees": [
+    {
+     "id": "p-cafe",
+     "name": "Cafe Nine",
+     "deleted": false
+    }
+   ],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "near",
+     "date": "2026-03-10",
+     "amount": -2010
+    },
+    {
+     "payee": "p-cafe",
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "cafe-far",
+     "date": "2026-03-05",
+     "amount": -2400
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "same-off-far",
+     "date": "2026-03-06",
+     "amount": -1990
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "same-off-near",
+     "date": "2026-03-11",
+     "amount": -1990
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "manual match prefers the payee, then the closest amount, then the closest date",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "payee_name": "Cafe Nine",
+     "imported_id": "b1"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "imported_id": "b2"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "imported_id": "b3"
+    },
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "imported_id": "b4"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "cafe-far",
+     "match": "Manual",
+     "after": {
+      "amount": -2000
+     }
+    },
+    {
+     "kind": "update",
+     "id": "near",
+     "match": "Manual",
+     "after": {
+      "amount": -2000
+     }
+    },
+    {
+     "kind": "update",
+     "id": "same-off-near",
+     "match": "Manual",
+     "after": {
+      "amount": -2000
+     }
+    },
+    {
+     "kind": "update",
+     "id": "same-off-far",
+     "match": "Manual",
+     "after": {
+      "amount": -2000
+     }
+    }
+   ]
+  },
+  {
+   "options": {
+    "manual_match": {
+     "tolerance_minor": 500,
+     "tolerance_bps": 0,
+     "days": 7
+    }
+   },
+   "payees": [],
+   "rules": [],
+   "existing": [
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "close",
+     "date": "2026-03-10",
+     "amount": -2010
+    },
+    {
+     "payee": null,
+     "category": null,
+     "notes": null,
+     "imported_id": null,
+     "imported_payee": null,
+     "cleared": false,
+     "reconciled": false,
+     "is_parent": false,
+     "is_child": false,
+     "tombstone": false,
+     "raw_synced_data": null,
+     "children": [],
+     "id": "exact",
+     "date": "2026-03-04",
+     "amount": -2000
+    }
+   ],
+   "updated_children": [],
+   "created_payees": [],
+   "name": "upstream passes run before the manual pass",
+   "incoming": [
+    {
+     "date": "2026-03-10",
+     "amount": -2000,
+     "imported_id": "b1"
+    }
+   ],
+   "expected": [
+    {
+     "kind": "update",
+     "id": "exact",
+     "match": "Amount",
+     "after": {
+      "amount": -2000,
+      "imported_id": "b1"
+     }
+    }
+   ]
+  }
+ ]
+}

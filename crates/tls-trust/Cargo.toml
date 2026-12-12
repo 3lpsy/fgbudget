@@ -1,0 +1,17 @@
+[package]
+name = "fgbudget-tls-trust"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rustls = { workspace = true }
+rustls-native-certs = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

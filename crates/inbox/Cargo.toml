@@ -1,0 +1,40 @@
+[package]
+name = "fgbudget-inbox"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-mail = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-rules = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-writes = { workspace = true }
+chrono = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-actual-orm = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-bank-sync = { workspace = true }
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-simplefin = { workspace = true, features = ["loopback-http"] }
+reqwest = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

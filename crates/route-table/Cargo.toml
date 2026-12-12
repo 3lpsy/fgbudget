@@ -1,0 +1,14 @@
+[package]
+name = "fgbudget-route-table"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+axum = { workspace = true }
+
+[lints]
+workspace = true

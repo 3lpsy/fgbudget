@@ -1,0 +1,26 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-logging"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-apiclient = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-provider-backend = { workspace = true }
+dioxus = { workspace = true }
+js-sys = { workspace = true }
+log = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+web-sys = { workspace = true, features = ["console", "Window"] }
+
+[dev-dependencies]
+hex = { workspace = true }
+sha2 = { workspace = true }
+toml = { workspace = true }
+
+[lints]
+workspace = true

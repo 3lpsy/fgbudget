@@ -1,0 +1,9 @@
+[package]
+name = "fgbudget-pseudo-category"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

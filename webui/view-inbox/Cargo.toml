@@ -1,0 +1,24 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-view-inbox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-component-icons = { workspace = true }
+fgbudget-webui-component-kit = { workspace = true }
+fgbudget-webui-hook-resource = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-money = { workspace = true }
+fgbudget-webui-provider-backend = { workspace = true }
+fgbudget-webui-component-inbox = { workspace = true }
+fgbudget-webui-component-transactions = { workspace = true }
+dioxus = { workspace = true }
+
+[dev-dependencies]
+fgbudget-webui-model-fixture = { workspace = true }
+
+[lints]
+workspace = true

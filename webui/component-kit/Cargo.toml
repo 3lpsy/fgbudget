@@ -1,0 +1,18 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-component-kit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-component-icons = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-money = { workspace = true }
+dioxus = { workspace = true }
+wasm-bindgen = { workspace = true }
+web-sys = { workspace = true, features = ["Document", "DomTokenList", "Element", "HtmlElement", "Node", "NodeList", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Storage", "Window"] }
+
+[lints]
+workspace = true

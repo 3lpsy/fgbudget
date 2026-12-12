@@ -1,0 +1,15 @@
+{
+  "hash_routes": false,
+  "long_lived": [
+    "/api/v1/assistant/conversations",
+    "/api/v1/assistant/conversations/*/turns"
+  ],
+  "trace_paths": ["/api/v1/"],
+  "error_paths": [
+    "/api/v1/months/*",
+    "/api/v1/months/*/categories/*",
+    "/api/v1/months/*/moves",
+    "/api/v1/months/*/hold",
+    "/api/v1/recurring/commitments/*"
+  ]
+}

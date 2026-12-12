@@ -1,0 +1,25 @@
+[package]
+name = "fgbudget-sync-core"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-orm = { workspace = true }
+fgbudget-hlc = { workspace = true }
+fgbudget-merkle = { workspace = true }
+fgbudget-sync-proto = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+sea-orm = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

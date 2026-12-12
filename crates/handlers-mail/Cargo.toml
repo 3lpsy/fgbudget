@@ -1,0 +1,30 @@
+[package]
+name = "fgbudget-handlers-mail"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-mail = { workspace = true }
+fgbudget-mail-intake = { workspace = true }
+fgbudget-mail-read = { workspace = true }
+fgbudget-mail-rules = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+axum = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

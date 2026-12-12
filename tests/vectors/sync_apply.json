@@ -1,0 +1,6500 @@
+{
+ "source": "actualbudget/actual v26.10.0: receiveMessages, applyMessages and sendMessages of packages/loot-core/src/server/sync/index.ts with @actual-app/crdt, through upstream's better-sqlite3 backend, under node v22.23.1",
+ "notes": "Every expectation was computed by upstream code; nothing is hand-derived. Each scenario starts from the migrated schema of budget_schema.json with a clock at time 0 on node `node`. A step sets wall time `now`, then either receives messages (receiveMessages: one recv of the latest timestamp, then applyMessages with deferral) or emits local changes (insert, update and delete as db/index.ts builds them, a pref as prefs.savePrefs does, each through sendMessages). without_recv marks a batch upstream refuses with clock-drift; its expectation comes from applyMessages alone and the clock keeps its time. Values are encoded strings. rows is table -> id -> row for every row a message or change names in a table with an id column; a row is column -> [typeof, value], a number that is not finite is {\"nonfinite\": text}, and null is a row that does not exist. returned is how many messages receiveMessages reports: every one but exact duplicates and deferred ones. messages_crdt is ordered by timestamp, messages_pending by cell. clock is the text of messages_clock. same_state_as names a scenario whose rows, log and trie this one must equal. The harness (tests/compat/sync-core) stands in for the modules around the sync path: #server/db as thin calls into upstream sqlite backend, prefs, sheet, undo, mutators, platform.",
+ "node": "a1b2c3d4e5f60718",
+ "scenarios": [
+  {
+   "name": "create_rows_across_tables",
+   "about": "First messages create rows with column defaults; later ones update them.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:Corner Shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+       "dataset": "payee_mapping",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "targetId",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "name",
+       "value": "S:Household"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "is_income",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "name",
+       "value": "S:Groceries"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "cat_group",
+       "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "sort_order",
+       "value": "N:16384.5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+       "dataset": "category_mapping",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "transferId",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "acct",
+       "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "amount",
+       "value": "N:-4599"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "date",
+       "value": "N:20260305"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "description",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "notes",
+       "value": "S:weekly shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "cleared",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+       "dataset": "notes",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "note",
+       "value": "S:joint account"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "month",
+       "value": "N:202603"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "amount",
+       "value": "N:35000"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+       "dataset": "preferences",
+       "row": "budgetType",
+       "column": "value",
+       "value": "S:envelope"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+       "dataset": "schedules_next_date",
+       "row": "c0ffee00-0000-4000-8000-000000000001",
+       "column": "local_next_date",
+       "value": "N:20260401"
+      }
+     ],
+     "after": {
+      "returned": 25,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Everyday"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        16384
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "categories": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "name": [
+        "text",
+        "Groceries"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "cat_group": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "sort_order": [
+        "real",
+        16384.5
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ],
+       "goal_def": [
+        "null",
+        null
+       ],
+       "template_settings": [
+        "text",
+        "{\"source\": \"notes\"}"
+       ],
+       "cleanup_def": [
+        "null",
+        null
+       ]
+      }
+     },
+     "category_groups": {
+      "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01": {
+       "id": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "name": [
+        "text",
+        "Household"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "category_mapping": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "transferId": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ]
+      }
+     },
+     "notes": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "note": [
+        "text",
+        "joint account"
+       ]
+      }
+     },
+     "payee_mapping": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "targetId": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ]
+      }
+     },
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "Corner Shop"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        0
+       ],
+       "learn_categories": [
+        "integer",
+        1
+       ]
+      }
+     },
+     "preferences": {
+      "budgetType": {
+       "id": [
+        "text",
+        "budgetType"
+       ],
+       "value": [
+        "text",
+        "envelope"
+       ]
+      }
+     },
+     "schedules_next_date": {
+      "c0ffee00-0000-4000-8000-000000000001": {
+       "id": [
+        "text",
+        "c0ffee00-0000-4000-8000-000000000001"
+       ],
+       "schedule_id": [
+        "null",
+        null
+       ],
+       "local_next_date": [
+        "integer",
+        20260401
+       ],
+       "local_next_date_ts": [
+        "null",
+        null
+       ],
+       "base_next_date": [
+        "null",
+        null
+       ],
+       "base_next_date_ts": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "transactions": {
+      "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001": {
+       "id": [
+        "text",
+        "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001"
+       ],
+       "isParent": [
+        "integer",
+        0
+       ],
+       "isChild": [
+        "integer",
+        0
+       ],
+       "acct": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        -4599
+       ],
+       "description": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "notes": [
+        "text",
+        "weekly shop"
+       ],
+       "date": [
+        "integer",
+        20260305
+       ],
+       "financial_id": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "location": [
+        "null",
+        null
+       ],
+       "error": [
+        "null",
+        null
+       ],
+       "imported_description": [
+        "null",
+        null
+       ],
+       "starting_balance_flag": [
+        "integer",
+        0
+       ],
+       "transferred_id": [
+        "null",
+        null
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "cleared": [
+        "integer",
+        1
+       ],
+       "pending": [
+        "integer",
+        0
+       ],
+       "parent_id": [
+        "null",
+        null
+       ],
+       "schedule": [
+        "null",
+        null
+       ],
+       "reconciled": [
+        "integer",
+        0
+       ],
+       "raw_synced_data": [
+        "null",
+        null
+       ]
+      }
+     },
+     "zero_budgets": {
+      "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "month": [
+        "integer",
+        202603
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        35000
+       ],
+       "carryover": [
+        "integer",
+        0
+       ],
+       "goal": [
+        "null",
+        null
+       ],
+       "long_goal": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Everyday",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:16384",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Corner Shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+      "dataset": "payee_mapping",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "targetId",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "name",
+      "value": "S:Household",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "is_income",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "name",
+      "value": "S:Groceries",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "cat_group",
+      "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "sort_order",
+      "value": "N:16384.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+      "dataset": "category_mapping",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "transferId",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "acct",
+      "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "amount",
+      "value": "N:-4599",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "date",
+      "value": "N:20260305",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "description",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "notes",
+      "value": "S:weekly shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "cleared",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+      "dataset": "notes",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "note",
+      "value": "S:joint account",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "month",
+      "value": "N:202603",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "amount",
+      "value": "N:35000",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+      "dataset": "preferences",
+      "row": "budgetType",
+      "column": "value",
+      "value": "S:envelope",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+      "dataset": "schedules_next_date",
+      "row": "c0ffee00-0000-4000-8000-000000000001",
+      "column": "local_next_date",
+      "value": "N:20260401",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "split_batches",
+   "about": "The same messages in three applies. Rows, log and trie equal create_rows_across_tables.",
+   "same_state_as": "create_rows_across_tables",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:Corner Shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+       "dataset": "payee_mapping",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "targetId",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "name",
+       "value": "S:Household"
+      }
+     ],
+     "after": {
+      "returned": 7,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "is_income",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "name",
+       "value": "S:Groceries"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "cat_group",
+       "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "sort_order",
+       "value": "N:16384.5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+       "dataset": "category_mapping",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "transferId",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "acct",
+       "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "amount",
+       "value": "N:-4599"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "date",
+       "value": "N:20260305"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "description",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "notes",
+       "value": "S:weekly shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "cleared",
+       "value": "N:1"
+      }
+     ],
+     "after": {
+      "returned": 12,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+       "dataset": "notes",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "note",
+       "value": "S:joint account"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "month",
+       "value": "N:202603"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "amount",
+       "value": "N:35000"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+       "dataset": "preferences",
+       "row": "budgetType",
+       "column": "value",
+       "value": "S:envelope"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+       "dataset": "schedules_next_date",
+       "row": "c0ffee00-0000-4000-8000-000000000001",
+       "column": "local_next_date",
+       "value": "N:20260401"
+      }
+     ],
+     "after": {
+      "returned": 6,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Everyday"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        16384
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "categories": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "name": [
+        "text",
+        "Groceries"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "cat_group": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "sort_order": [
+        "real",
+        16384.5
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ],
+       "goal_def": [
+        "null",
+        null
+       ],
+       "template_settings": [
+        "text",
+        "{\"source\": \"notes\"}"
+       ],
+       "cleanup_def": [
+        "null",
+        null
+       ]
+      }
+     },
+     "category_groups": {
+      "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01": {
+       "id": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "name": [
+        "text",
+        "Household"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "category_mapping": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "transferId": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ]
+      }
+     },
+     "notes": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "note": [
+        "text",
+        "joint account"
+       ]
+      }
+     },
+     "payee_mapping": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "targetId": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ]
+      }
+     },
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "Corner Shop"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        0
+       ],
+       "learn_categories": [
+        "integer",
+        1
+       ]
+      }
+     },
+     "preferences": {
+      "budgetType": {
+       "id": [
+        "text",
+        "budgetType"
+       ],
+       "value": [
+        "text",
+        "envelope"
+       ]
+      }
+     },
+     "schedules_next_date": {
+      "c0ffee00-0000-4000-8000-000000000001": {
+       "id": [
+        "text",
+        "c0ffee00-0000-4000-8000-000000000001"
+       ],
+       "schedule_id": [
+        "null",
+        null
+       ],
+       "local_next_date": [
+        "integer",
+        20260401
+       ],
+       "local_next_date_ts": [
+        "null",
+        null
+       ],
+       "base_next_date": [
+        "null",
+        null
+       ],
+       "base_next_date_ts": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "transactions": {
+      "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001": {
+       "id": [
+        "text",
+        "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001"
+       ],
+       "isParent": [
+        "integer",
+        0
+       ],
+       "isChild": [
+        "integer",
+        0
+       ],
+       "acct": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        -4599
+       ],
+       "description": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "notes": [
+        "text",
+        "weekly shop"
+       ],
+       "date": [
+        "integer",
+        20260305
+       ],
+       "financial_id": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "location": [
+        "null",
+        null
+       ],
+       "error": [
+        "null",
+        null
+       ],
+       "imported_description": [
+        "null",
+        null
+       ],
+       "starting_balance_flag": [
+        "integer",
+        0
+       ],
+       "transferred_id": [
+        "null",
+        null
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "cleared": [
+        "integer",
+        1
+       ],
+       "pending": [
+        "integer",
+        0
+       ],
+       "parent_id": [
+        "null",
+        null
+       ],
+       "schedule": [
+        "null",
+        null
+       ],
+       "reconciled": [
+        "integer",
+        0
+       ],
+       "raw_synced_data": [
+        "null",
+        null
+       ]
+      }
+     },
+     "zero_budgets": {
+      "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "month": [
+        "integer",
+        202603
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        35000
+       ],
+       "carryover": [
+        "integer",
+        0
+       ],
+       "goal": [
+        "null",
+        null
+       ],
+       "long_goal": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Everyday",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:16384",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Corner Shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+      "dataset": "payee_mapping",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "targetId",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "name",
+      "value": "S:Household",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "is_income",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "name",
+      "value": "S:Groceries",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "cat_group",
+      "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "sort_order",
+      "value": "N:16384.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+      "dataset": "category_mapping",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "transferId",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "acct",
+      "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "amount",
+      "value": "N:-4599",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "date",
+      "value": "N:20260305",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "description",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "notes",
+      "value": "S:weekly shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "cleared",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+      "dataset": "notes",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "note",
+      "value": "S:joint account",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "month",
+      "value": "N:202603",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "amount",
+      "value": "N:35000",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+      "dataset": "preferences",
+      "row": "budgetType",
+      "column": "value",
+      "value": "S:envelope",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+      "dataset": "schedules_next_date",
+      "row": "c0ffee00-0000-4000-8000-000000000001",
+      "column": "local_next_date",
+      "value": "N:20260401",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "split_batches_out_of_order",
+   "about": "The same messages again, later ones delivered first.",
+   "same_state_as": "create_rows_across_tables",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+       "dataset": "schedules_next_date",
+       "row": "c0ffee00-0000-4000-8000-000000000001",
+       "column": "local_next_date",
+       "value": "N:20260401"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+       "dataset": "preferences",
+       "row": "budgetType",
+       "column": "value",
+       "value": "S:envelope"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "amount",
+       "value": "N:35000"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+       "dataset": "zero_budgets",
+       "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "month",
+       "value": "N:202603"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+       "dataset": "notes",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "note",
+       "value": "S:joint account"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "cleared",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "notes",
+       "value": "S:weekly shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "category",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "description",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "date",
+       "value": "N:20260305"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "amount",
+       "value": "N:-4599"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "acct",
+       "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+      }
+     ],
+     "after": {
+      "returned": 13,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+       "dataset": "category_mapping",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "transferId",
+       "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "sort_order",
+       "value": "N:16384.5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "cat_group",
+       "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "name",
+       "value": "S:Groceries"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "is_income",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+       "dataset": "category_groups",
+       "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+       "column": "name",
+       "value": "S:Household"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+       "dataset": "payee_mapping",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "targetId",
+       "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:Corner Shop"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      }
+     ],
+     "after": {
+      "returned": 12,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Everyday"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        16384
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "categories": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "name": [
+        "text",
+        "Groceries"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "cat_group": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "sort_order": [
+        "real",
+        16384.5
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ],
+       "goal_def": [
+        "null",
+        null
+       ],
+       "template_settings": [
+        "text",
+        "{\"source\": \"notes\"}"
+       ],
+       "cleanup_def": [
+        "null",
+        null
+       ]
+      }
+     },
+     "category_groups": {
+      "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01": {
+       "id": [
+        "text",
+        "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01"
+       ],
+       "name": [
+        "text",
+        "Household"
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "category_mapping": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "transferId": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ]
+      }
+     },
+     "notes": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "note": [
+        "text",
+        "joint account"
+       ]
+      }
+     },
+     "payee_mapping": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "targetId": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ]
+      }
+     },
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "Corner Shop"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        0
+       ],
+       "learn_categories": [
+        "integer",
+        1
+       ]
+      }
+     },
+     "preferences": {
+      "budgetType": {
+       "id": [
+        "text",
+        "budgetType"
+       ],
+       "value": [
+        "text",
+        "envelope"
+       ]
+      }
+     },
+     "schedules_next_date": {
+      "c0ffee00-0000-4000-8000-000000000001": {
+       "id": [
+        "text",
+        "c0ffee00-0000-4000-8000-000000000001"
+       ],
+       "schedule_id": [
+        "null",
+        null
+       ],
+       "local_next_date": [
+        "integer",
+        20260401
+       ],
+       "local_next_date_ts": [
+        "null",
+        null
+       ],
+       "base_next_date": [
+        "null",
+        null
+       ],
+       "base_next_date_ts": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ]
+      }
+     },
+     "transactions": {
+      "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001": {
+       "id": [
+        "text",
+        "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001"
+       ],
+       "isParent": [
+        "integer",
+        0
+       ],
+       "isChild": [
+        "integer",
+        0
+       ],
+       "acct": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        -4599
+       ],
+       "description": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "notes": [
+        "text",
+        "weekly shop"
+       ],
+       "date": [
+        "integer",
+        20260305
+       ],
+       "financial_id": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "location": [
+        "null",
+        null
+       ],
+       "error": [
+        "null",
+        null
+       ],
+       "imported_description": [
+        "null",
+        null
+       ],
+       "starting_balance_flag": [
+        "integer",
+        0
+       ],
+       "transferred_id": [
+        "null",
+        null
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "cleared": [
+        "integer",
+        1
+       ],
+       "pending": [
+        "integer",
+        0
+       ],
+       "parent_id": [
+        "null",
+        null
+       ],
+       "schedule": [
+        "null",
+        null
+       ],
+       "reconciled": [
+        "integer",
+        0
+       ],
+       "raw_synced_data": [
+        "null",
+        null
+       ]
+      }
+     },
+     "zero_budgets": {
+      "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "month": [
+        "integer",
+        202603
+       ],
+       "category": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "amount": [
+        "integer",
+        35000
+       ],
+       "carryover": [
+        "integer",
+        0
+       ],
+       "goal": [
+        "null",
+        null
+       ],
+       "long_goal": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Everyday",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:16384",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Corner Shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+      "dataset": "payee_mapping",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "targetId",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "name",
+      "value": "S:Household",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+      "dataset": "category_groups",
+      "row": "2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "column": "is_income",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "name",
+      "value": "S:Groceries",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "cat_group",
+      "value": "S:2b4d6f80-1a3c-4e5f-9a7b-6c5d4e3f2a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "sort_order",
+      "value": "N:16384.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+      "dataset": "category_mapping",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "transferId",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0000-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "acct",
+      "value": "S:4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0001-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "amount",
+      "value": "N:-4599",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0002-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "date",
+      "value": "N:20260305",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0003-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "description",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0004-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0005-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "notes",
+      "value": "S:weekly shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0006-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "cleared",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0000-1111aaaa2222bbbb",
+      "dataset": "notes",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "note",
+      "value": "S:joint account",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0001-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "month",
+      "value": "N:202603",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0002-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "category",
+      "value": "S:9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0003-1111aaaa2222bbbb",
+      "dataset": "zero_budgets",
+      "row": "202603-9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "amount",
+      "value": "N:35000",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0004-1111aaaa2222bbbb",
+      "dataset": "preferences",
+      "row": "budgetType",
+      "column": "value",
+      "value": "S:envelope",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.125Z-0005-1111aaaa2222bbbb",
+      "dataset": "schedules_next_date",
+      "row": "c0ffee00-0000-4000-8000-000000000001",
+      "column": "local_next_date",
+      "value": "N:20260401",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007},\"hash\":-50563007}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "concurrent_edit_a_then_b",
+   "about": "Two nodes set the same cell; the later timestamp wins. Equal timestamps but for the node: the greater node wins.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by A"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:1111"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by B"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:9999"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Named by B"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "text",
+        "9999"
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by A",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by B",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:1111",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:9999",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "concurrent_edit_b_then_a",
+   "about": "The same edits in the other order: the older arrivals are logged and counted but change no cell.",
+   "same_state_as": "concurrent_edit_a_then_b",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by B"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:9999"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by A"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:1111"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Named by B"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "text",
+        "9999"
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by A",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by B",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:1111",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:9999",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "concurrent_edit_one_batch",
+   "about": "Both edits in one batch, unsorted.",
+   "same_state_as": "concurrent_edit_a_then_b",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:9999"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by B"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Named by A"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:1111"
+      }
+     ],
+     "after": {
+      "returned": 5,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Named by B"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "text",
+        "9999"
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by A",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Named by B",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:1111",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:9999",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701},\"hash\":1569071701}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "late_message",
+   "about": "A message older than the stored value of its cell, and one for a row that only an old message names.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720536123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:15.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:New name"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:15.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "favorite",
+       "value": "N:1"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:16.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720536123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:11.123Z-0000-9999cccc8888dddd",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:Old name"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:11.123Z-0001-9999cccc8888dddd",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "learn_categories",
+       "value": "N:0"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:16.123Z-0001-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "New name"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        1
+       ],
+       "learn_categories": [
+        "integer",
+        0
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:11.123Z-0000-9999cccc8888dddd",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Old name",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:11.123Z-0001-9999cccc8888dddd",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "learn_categories",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:15.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:New name",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:15.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "favorite",
+      "value": "N:1",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:16.123Z-0001-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316},\"hash\":-240167316}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "duplicates",
+   "about": "A batch delivered twice, then again mixed with one new message: only the new one counts.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      }
+     ],
+     "after": {
+      "returned": 4,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      }
+     ],
+     "after": {
+      "returned": 0,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Everyday"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        1
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        16384
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Everyday",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:16384",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:1",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511},\"hash\":1783628511}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "tombstone",
+   "about": "A delete is tombstone = 1; the row stays. A later edit of a tombstoned row still applies.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Everyday"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:16384"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "name",
+       "value": "S:Corner Shop"
+      }
+     ],
+     "after": {
+      "returned": 5,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "tombstone",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0001-9999cccc8888dddd",
+       "dataset": "payees",
+       "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "column": "tombstone",
+       "value": "N:1"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:11.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Renamed after delete"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Renamed after delete"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        1
+       ],
+       "sort_order": [
+        "real",
+        16384
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "Corner Shop"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        1
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        0
+       ],
+       "learn_categories": [
+        "integer",
+        1
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Everyday",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:16384",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Corner Shop",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "tombstone",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0001-9999cccc8888dddd",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "tombstone",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:11.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Renamed after delete",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701},\"hash\":-1680829701}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "unknown_table_and_column",
+   "about": "Schema this release lacks: logged and counted, kept in messages_pending, newest per cell.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "future_things",
+       "row": "f-1",
+       "column": "label",
+       "value": "S:from a newer client"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "future_column",
+       "value": "N:7"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Known column after an unknown one"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "future_column",
+       "value": "N:8"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "future_column",
+       "value": "N:9"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:06.123Z-0000-9999cccc8888dddd",
+       "dataset": "future_things",
+       "row": "f-1",
+       "column": "label",
+       "value": "S:older, logged, not kept"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0001-9999cccc8888dddd",
+       "dataset": "schedules_json_paths",
+       "row": "s-1",
+       "column": "payee",
+       "value": "S:$.x"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Known column after an unknown one"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      },
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02": null
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:06.123Z-0000-9999cccc8888dddd",
+      "dataset": "future_things",
+      "row": "f-1",
+      "column": "label",
+      "value": "S:older, logged, not kept",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "future_things",
+      "row": "f-1",
+      "column": "label",
+      "value": "S:from a newer client",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "future_column",
+      "value": "N:7",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Known column after an unknown one",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "future_column",
+      "value": "N:8",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "future_column",
+      "value": "N:9",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0001-9999cccc8888dddd",
+      "dataset": "schedules_json_paths",
+      "row": "s-1",
+      "column": "payee",
+      "value": "S:$.x",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "future_column",
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-9999cccc8888dddd",
+      "value": "N:9"
+     },
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "future_column",
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "value": "N:8"
+     },
+     {
+      "dataset": "future_things",
+      "row": "f-1",
+      "column": "label",
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "value": "S:from a newer client"
+     },
+     {
+      "dataset": "schedules_json_paths",
+      "row": "s-1",
+      "column": "payee",
+      "timestamp": "2026-03-05T14:22:08.123Z-0001-9999cccc8888dddd",
+      "value": "S:$.x"
+     }
+    ],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394},\"hash\":621152394}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "unknown_value_format",
+   "about": "A value tag from a newer client defers the message whole, even to a known column.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Before"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "N16:ff"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "name",
+       "value": "B:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "mask",
+       "value": ""
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Before"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      },
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02": null
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Before",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "N16:ff",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "name",
+      "value": "B:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "mask",
+      "value": "",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "value": "N16:ff"
+     },
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "mask",
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "value": ""
+     },
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "name",
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "value": "B:1"
+     }
+    ],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476},\"hash\":-1944066476}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "hostile_identifiers",
+   "about": "Names that are not identifiers of this schema are data: deferred, never executed.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts\"; DROP TABLE accounts; --",
+       "row": "x",
+       "column": "name",
+       "value": "S:a"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name\" = 'x', \"tombstone",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Still here"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "",
+       "value": "S:empty column"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:empty table"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+       "dataset": "ACCOUNTS",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "NAME",
+       "value": "S:case"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "case"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      },
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Still here"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts\"; DROP TABLE accounts; --",
+      "row": "x",
+      "column": "name",
+      "value": "S:a",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name\" = 'x', \"tombstone",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Still here",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "",
+      "value": "S:empty column",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:empty table",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+      "dataset": "ACCOUNTS",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "NAME",
+      "value": "S:case",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [
+     {
+      "dataset": "",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "value": "S:empty table"
+     },
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "",
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "value": "S:empty column"
+     },
+     {
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name\" = 'x', \"tombstone",
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "value": "N:1"
+     },
+     {
+      "dataset": "accounts\"; DROP TABLE accounts; --",
+      "row": "x",
+      "column": "name",
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "value": "S:a"
+     }
+    ],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848},\"hash\":1443464848}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "prefs",
+   "about": "The prefs dataset is metadata.json, not a table: logged, and the value handed back.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:09.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "prefs",
+       "row": "budgetName",
+       "column": "value",
+       "value": "S:Household 2026"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {
+       "budgetName": "Household 2026"
+      },
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:08.123Z-0000-9999cccc8888dddd",
+       "dataset": "prefs",
+       "row": "budgetName",
+       "column": "value",
+       "value": "S:Older name"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+       "dataset": "prefs",
+       "row": "budgetName",
+       "column": "value",
+       "value": "S:Newest name"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0001-9999cccc8888dddd",
+       "dataset": "prefs",
+       "row": "someFutureKey",
+       "column": "value",
+       "value": "N:3"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:10.123Z-0002-9999cccc8888dddd",
+       "dataset": "prefs",
+       "row": "unknownFormat",
+       "column": "value",
+       "value": "Z:1"
+      }
+     ],
+     "after": {
+      "returned": 3,
+      "prefs": {
+       "budgetName": "Newest name",
+       "someFutureKey": 3
+      },
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {},
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-9999cccc8888dddd",
+      "dataset": "prefs",
+      "row": "budgetName",
+      "column": "value",
+      "value": "S:Older name",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "prefs",
+      "row": "budgetName",
+      "column": "value",
+      "value": "S:Household 2026",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0000-9999cccc8888dddd",
+      "dataset": "prefs",
+      "row": "budgetName",
+      "column": "value",
+      "value": "S:Newest name",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0001-9999cccc8888dddd",
+      "dataset": "prefs",
+      "row": "someFutureKey",
+      "column": "value",
+      "value": "N:3",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:10.123Z-0002-9999cccc8888dddd",
+      "dataset": "prefs",
+      "row": "unknownFormat",
+      "column": "value",
+      "value": "Z:1",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0002-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027},\"hash\":-1004439027}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "legacy_spreadsheet_cells",
+   "about": "A dropped dataset: logged and counted, neither applied nor pending.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "spreadsheet_cells",
+       "row": "budget202603!buffered",
+       "column": "expr",
+       "value": "S:=0"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {},
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "spreadsheet_cells",
+      "row": "budget202603!buffered",
+      "column": "expr",
+      "value": "S:=0",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184},\"hash\":-1291916184}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "value_types",
+   "about": "Each encoded type, and how a value lands in columns of each declared type.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720532123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "0:"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "balance_current",
+       "value": "N:0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "balance_available",
+       "value": "N:-1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "balance_limit",
+       "value": "N:9007199254740991"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "sort_order",
+       "value": "N:12.5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "official_name",
+       "value": "S:Ünïcode \"quoted\" 'single' S:N:0: 預金\nline two"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "account_id",
+       "value": "N:5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "S:42"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "S:not a number"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "tombstone",
+       "value": "N:0.5"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "sort_order",
+       "value": "N:0.1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000C-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "balance_current",
+       "value": "N:1e+21"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000D-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "balance_available",
+       "value": "N:1.5e-7"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000E-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "balance_limit",
+       "value": "N:12abc"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-000F-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "name",
+       "value": "N:"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0010-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "mask",
+       "value": "0:ignored"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0011-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+       "column": "official_name",
+       "value": "N:-0"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0012-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "hidden",
+       "value": "N:1"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0013-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "template_settings",
+       "value": "S:{\"source\":\"notes\"}"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0014-1111aaaa2222bbbb",
+       "dataset": "categories",
+       "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+       "column": "goal_def",
+       "value": "N:3"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0015-1111aaaa2222bbbb",
+       "dataset": "notes",
+       "row": "n-1",
+       "column": "note",
+       "value": "N:2.50"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0016-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "amount",
+       "value": "N:Infinity"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0017-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "date",
+       "value": "N:  20260305"
+      },
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0018-1111aaaa2222bbbb",
+       "dataset": "transactions",
+       "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+       "column": "sort_order",
+       "value": "N:1773411727123"
+      }
+     ],
+     "after": {
+      "returned": 25,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "text",
+        "5.0"
+       ],
+       "name": [
+        "null",
+        null
+       ],
+       "balance_current": [
+        "integer",
+        0
+       ],
+       "balance_available": [
+        "integer",
+        -1
+       ],
+       "balance_limit": [
+        "integer",
+        9007199254740991
+       ],
+       "mask": [
+        "text",
+        ""
+       ],
+       "official_name": [
+        "text",
+        "Ünïcode \"quoted\" 'single' S:N:0: 預金\nline two"
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        42
+       ],
+       "closed": [
+        "text",
+        "not a number"
+       ],
+       "tombstone": [
+        "real",
+        0.5
+       ],
+       "sort_order": [
+        "real",
+        12.5
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      },
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "null",
+        null
+       ],
+       "balance_current": [
+        "real",
+        1e+21
+       ],
+       "balance_available": [
+        "real",
+        1.5e-7
+       ],
+       "balance_limit": [
+        "integer",
+        12
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "text",
+        "0.0"
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        0.1
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "categories": {
+      "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01": {
+       "id": [
+        "text",
+        "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01"
+       ],
+       "name": [
+        "null",
+        null
+       ],
+       "is_income": [
+        "integer",
+        0
+       ],
+       "cat_group": [
+        "null",
+        null
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "hidden": [
+        "integer",
+        1
+       ],
+       "goal_def": [
+        "text",
+        "3.0"
+       ],
+       "template_settings": [
+        "text",
+        "{\"source\":\"notes\"}"
+       ],
+       "cleanup_def": [
+        "null",
+        null
+       ]
+      }
+     },
+     "notes": {
+      "n-1": {
+       "id": [
+        "text",
+        "n-1"
+       ],
+       "note": [
+        "text",
+        "2.5"
+       ]
+      }
+     },
+     "transactions": {
+      "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001": {
+       "id": [
+        "text",
+        "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001"
+       ],
+       "isParent": [
+        "integer",
+        0
+       ],
+       "isChild": [
+        "integer",
+        0
+       ],
+       "acct": [
+        "null",
+        null
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "amount": [
+        "real",
+        {
+         "nonfinite": "Infinity"
+        }
+       ],
+       "description": [
+        "null",
+        null
+       ],
+       "notes": [
+        "null",
+        null
+       ],
+       "date": [
+        "integer",
+        20260305
+       ],
+       "financial_id": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "location": [
+        "null",
+        null
+       ],
+       "error": [
+        "null",
+        null
+       ],
+       "imported_description": [
+        "null",
+        null
+       ],
+       "starting_balance_flag": [
+        "integer",
+        0
+       ],
+       "transferred_id": [
+        "null",
+        null
+       ],
+       "sort_order": [
+        "real",
+        1773411727123
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "cleared": [
+        "integer",
+        1
+       ],
+       "pending": [
+        "integer",
+        0
+       ],
+       "parent_id": [
+        "null",
+        null
+       ],
+       "schedule": [
+        "null",
+        null
+       ],
+       "reconciled": [
+        "integer",
+        0
+       ],
+       "raw_synced_data": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "0:",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0001-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "balance_current",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0002-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "balance_available",
+      "value": "N:-1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "balance_limit",
+      "value": "N:9007199254740991",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:12.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0005-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0006-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "official_name",
+      "value": "S:Ünïcode \"quoted\" 'single' S:N:0: 預金\nline two",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0007-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "account_id",
+      "value": "N:5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0008-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "S:42",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0009-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "S:not a number",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000A-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "tombstone",
+      "value": "N:0.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000B-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "sort_order",
+      "value": "N:0.1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000C-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "balance_current",
+      "value": "N:1e+21",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000D-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "balance_available",
+      "value": "N:1.5e-7",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000E-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "balance_limit",
+      "value": "N:12",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-000F-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "name",
+      "value": "N:NaN",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0010-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "mask",
+      "value": "0:",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0011-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e02",
+      "column": "official_name",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0012-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "hidden",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0013-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "template_settings",
+      "value": "S:{\"source\":\"notes\"}",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0014-1111aaaa2222bbbb",
+      "dataset": "categories",
+      "row": "9c8b7a6d-5e4f-4321-8a9b-0c1d2e3f4a01",
+      "column": "goal_def",
+      "value": "N:3",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0015-1111aaaa2222bbbb",
+      "dataset": "notes",
+      "row": "n-1",
+      "column": "note",
+      "value": "N:2.5",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0016-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "amount",
+      "value": "N:Infinity",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0017-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "date",
+      "value": "N:20260305",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0018-1111aaaa2222bbbb",
+      "dataset": "transactions",
+      "row": "e1d2c3b4-a596-4877-b6a5-d4c3b2a1f001",
+      "column": "sort_order",
+      "value": "N:1773411727123",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:12.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877},\"hash\":-1697790877}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "clock_behind_wall",
+   "about": "Messages older than wall time: the clock takes wall time, counter 0.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720587123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:x"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:23:07.123Z-0000-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720587123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.124Z-0003-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:y"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:23:07.123Z-0001-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "y"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.123Z-0003-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:x",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:07.124Z-0003-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:y",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:23:07.123Z-0001-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658},\"hash\":-1283240658}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "clock_ahead_of_wall",
+   "about": "A message ahead of wall time but within the drift: the clock takes its time and counter + 1, and a second batch counts on.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720527123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:24:07.123Z-0007-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:x"
+      },
+      {
+       "timestamp": "2026-03-05T14:24:06.123Z-0009-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "mask",
+       "value": "S:1"
+      }
+     ],
+     "after": {
+      "returned": 2,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:24:07.123Z-0008-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720527133,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:24:07.123Z-0002-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "closed",
+       "value": "N:0"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:24:07.123Z-0009-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720527143,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:22:07.173Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "offbudget",
+       "value": "N:0"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:24:07.123Z-000A-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "x"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "text",
+        "1"
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:07.173Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:24:06.123Z-0009-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:24:07.123Z-0002-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:24:07.123Z-0007-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:x",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:24:07.123Z-000A-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":987701202},\"hash\":987701202},\"hash\":987701202},\"hash\":987701202},\"1\":{\"0\":{\"0\":{\"0\":{\"hash\":1141491657},\"hash\":1141491657},\"hash\":1141491657},\"hash\":1141491657},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243},\"hash\":2128009243}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "clock_drift",
+   "about": "A message more than five minutes ahead of wall time. Upstream refuses the batch with clock-drift; the expectation here is applyMessages without the clock merge.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720527123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:27:07.124Z-0000-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:from the future"
+      }
+     ],
+     "without_recv": true,
+     "after": {
+      "upstream_receive_error": "clock-drift",
+      "prefs": {},
+      "clock_timestamp": "1970-01-01T00:00:00.000Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "from the future"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:27:07.124Z-0000-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:from the future",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"1970-01-01T00:00:00.000Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"1\":{\"0\":{\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311},\"hash\":-203804311}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "emit_insert_update_delete",
+   "about": "Local changes: one message per column, each with its own send(); a delete is tombstone = 1.",
+   "steps": [
+    {
+     "kind": "emit",
+     "now": 1772720528123,
+     "changes": [
+      {
+       "op": "insert",
+       "table": "accounts",
+       "id": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "columns": [
+        [
+         "name",
+         "S:Savings"
+        ],
+        [
+         "offbudget",
+         "N:0"
+        ],
+        [
+         "closed",
+         "N:0"
+        ],
+        [
+         "sort_order",
+         "N:32768"
+        ],
+        [
+         "account_group_id",
+         "0:"
+        ]
+       ]
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0000-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "name",
+        "value": "S:Savings"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0001-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "offbudget",
+        "value": "N:0"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0002-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "closed",
+        "value": "N:0"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0003-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "sort_order",
+        "value": "N:32768"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0004-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "account_group_id",
+        "value": "0:"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:08.123Z-0004-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720528123,
+     "changes": [
+      {
+       "op": "insert",
+       "table": "payees",
+       "id": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "columns": [
+        [
+         "name",
+         "S:Landlord"
+        ]
+       ]
+      },
+      {
+       "op": "insert",
+       "table": "payee_mapping",
+       "id": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+       "columns": [
+        [
+         "targetId",
+         "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+        ]
+       ]
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0005-a1b2c3d4e5f60718",
+        "dataset": "payees",
+        "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+        "column": "name",
+        "value": "S:Landlord"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:08.123Z-0006-a1b2c3d4e5f60718",
+        "dataset": "payee_mapping",
+        "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+        "column": "targetId",
+        "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:08.123Z-0006-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720529123,
+     "changes": [
+      {
+       "op": "update",
+       "table": "accounts",
+       "id": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "columns": [
+        [
+         "name",
+         "S:Rainy day"
+        ],
+        [
+         "sort_order",
+         "N:8192.25"
+        ]
+       ]
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:22:09.123Z-0000-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "name",
+        "value": "S:Rainy day"
+       },
+       {
+        "timestamp": "2026-03-05T14:22:09.123Z-0001-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "sort_order",
+        "value": "N:8192.25"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:09.123Z-0001-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720529123,
+     "changes": [
+      {
+       "op": "delete",
+       "table": "payees",
+       "id": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:22:09.123Z-0002-a1b2c3d4e5f60718",
+        "dataset": "payees",
+        "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+        "column": "tombstone",
+        "value": "N:1"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:22:09.123Z-0002-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720529123,
+     "changes": [
+      {
+       "op": "pref",
+       "key": "budgetName",
+       "value": "S:Renamed by the server"
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:22:09.123Z-0003-a1b2c3d4e5f60718",
+        "dataset": "prefs",
+        "row": "budgetName",
+        "column": "value",
+        "value": "S:Renamed by the server"
+       }
+      ],
+      "prefs": {
+       "budgetName": "Renamed by the server"
+      },
+      "clock_timestamp": "2026-03-05T14:22:09.123Z-0003-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Rainy day"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "null",
+        null
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "real",
+        8192.25
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     },
+     "payee_mapping": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "targetId": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ]
+      }
+     },
+     "payees": {
+      "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01": {
+       "id": [
+        "text",
+        "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01"
+       ],
+       "name": [
+        "text",
+        "Landlord"
+       ],
+       "category": [
+        "null",
+        null
+       ],
+       "tombstone": [
+        "integer",
+        1
+       ],
+       "transfer_acct": [
+        "null",
+        null
+       ],
+       "favorite": [
+        "integer",
+        0
+       ],
+       "learn_categories": [
+        "integer",
+        1
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0000-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Savings",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0001-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "offbudget",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0002-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "closed",
+      "value": "N:0",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0003-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:32768",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0004-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "account_group_id",
+      "value": "0:",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0005-a1b2c3d4e5f60718",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "name",
+      "value": "S:Landlord",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:08.123Z-0006-a1b2c3d4e5f60718",
+      "dataset": "payee_mapping",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "targetId",
+      "value": "S:7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0000-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Rainy day",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0001-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "sort_order",
+      "value": "N:8192.25",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0002-a1b2c3d4e5f60718",
+      "dataset": "payees",
+      "row": "7a9d3b1c-2e4f-4a6b-8c0d-1e2f3a4b5c01",
+      "column": "tombstone",
+      "value": "N:1",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:22:09.123Z-0003-a1b2c3d4e5f60718",
+      "dataset": "prefs",
+      "row": "budgetName",
+      "column": "value",
+      "value": "S:Renamed by the server",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:22:09.123Z-0003-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"1\":{\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905},\"hash\":79041905}}",
+    "tables": 34
+   }
+  },
+  {
+   "name": "emit_after_receive",
+   "about": "send() after recv(): the local clock is past every message it has seen, so a local edit wins.",
+   "steps": [
+    {
+     "kind": "receive",
+     "now": 1772720527123,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:23:37.123Z-0004-1111aaaa2222bbbb",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:From a client ahead of the server"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:23:37.123Z-0005-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720527133,
+     "changes": [
+      {
+       "op": "update",
+       "table": "accounts",
+       "id": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "columns": [
+        [
+         "name",
+         "S:Server edit"
+        ]
+       ]
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:23:37.123Z-0006-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "name",
+        "value": "S:Server edit"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:23:37.123Z-0006-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "receive",
+     "now": 1772720527143,
+     "messages": [
+      {
+       "timestamp": "2026-03-05T14:23:27.123Z-0000-9999cccc8888dddd",
+       "dataset": "accounts",
+       "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "column": "name",
+       "value": "S:Late and older"
+      }
+     ],
+     "after": {
+      "returned": 1,
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:23:37.123Z-0007-a1b2c3d4e5f60718"
+     }
+    },
+    {
+     "kind": "emit",
+     "now": 1772720727123,
+     "changes": [
+      {
+       "op": "update",
+       "table": "accounts",
+       "id": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+       "columns": [
+        [
+         "mask",
+         "S:0042"
+        ]
+       ]
+      }
+     ],
+     "after": {
+      "messages": [
+       {
+        "timestamp": "2026-03-05T14:25:27.123Z-0000-a1b2c3d4e5f60718",
+        "dataset": "accounts",
+        "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+        "column": "mask",
+        "value": "S:0042"
+       }
+      ],
+      "prefs": {},
+      "clock_timestamp": "2026-03-05T14:25:27.123Z-0000-a1b2c3d4e5f60718"
+     }
+    }
+   ],
+   "expect": {
+    "rows": {
+     "accounts": {
+      "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01": {
+       "id": [
+        "text",
+        "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01"
+       ],
+       "account_id": [
+        "null",
+        null
+       ],
+       "name": [
+        "text",
+        "Server edit"
+       ],
+       "balance_current": [
+        "null",
+        null
+       ],
+       "balance_available": [
+        "null",
+        null
+       ],
+       "balance_limit": [
+        "null",
+        null
+       ],
+       "mask": [
+        "text",
+        "0042"
+       ],
+       "official_name": [
+        "null",
+        null
+       ],
+       "subtype": [
+        "null",
+        null
+       ],
+       "bank": [
+        "null",
+        null
+       ],
+       "offbudget": [
+        "integer",
+        0
+       ],
+       "closed": [
+        "integer",
+        0
+       ],
+       "tombstone": [
+        "integer",
+        0
+       ],
+       "sort_order": [
+        "null",
+        null
+       ],
+       "type": [
+        "null",
+        null
+       ],
+       "account_sync_source": [
+        "null",
+        null
+       ],
+       "last_sync": [
+        "null",
+        null
+       ],
+       "last_reconciled": [
+        "null",
+        null
+       ],
+       "bank_sync_status": [
+        "null",
+        null
+       ],
+       "account_group_id": [
+        "null",
+        null
+       ]
+      }
+     }
+    },
+    "messages_crdt": [
+     {
+      "timestamp": "2026-03-05T14:23:27.123Z-0000-9999cccc8888dddd",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Late and older",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:23:37.123Z-0004-1111aaaa2222bbbb",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:From a client ahead of the server",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:23:37.123Z-0006-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "name",
+      "value": "S:Server edit",
+      "value_type": "text"
+     },
+     {
+      "timestamp": "2026-03-05T14:25:27.123Z-0000-a1b2c3d4e5f60718",
+      "dataset": "accounts",
+      "row": "4f0c2a9e-7b1d-4c3a-9e5f-0a1b2c3d4e01",
+      "column": "mask",
+      "value": "S:0042",
+      "value_type": "text"
+     }
+    ],
+    "messages_pending": [],
+    "clock": "{\"timestamp\":\"2026-03-05T14:25:27.123Z-0000-a1b2c3d4e5f60718\",\"merkle\":{\"2\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"1\":{\"0\":{\"0\":{\"1\":{\"1\":{\"2\":{\"0\":{\"2\":{\"2\":{\"2\":{\"hash\":198092701},\"hash\":198092701},\"hash\":198092701},\"hash\":198092701},\"1\":{\"0\":{\"0\":{\"1\":{\"hash\":-1479448675},\"hash\":-1479448675},\"hash\":-1479448675},\"hash\":-1479448675},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376},\"hash\":-1407205376}}",
+    "tables": 34
+   }
+  }
+ ]
+}

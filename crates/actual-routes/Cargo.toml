@@ -1,0 +1,14 @@
+[package]
+name = "fgbudget-actual-routes"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-actual = { workspace = true }
+fgbudget-route-table = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "fgbudget-wire"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[features]
+tool-schemas = ["dep:schemars"]
+
+[dependencies]
+schemars = { workspace = true, optional = true }
+fgbudget-recurring-rates = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-wire-meta = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+validator = { workspace = true }
+
+[lints]
+workspace = true

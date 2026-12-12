@@ -1,0 +1,29 @@
+[package]
+name = "fgbudget-merge"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-merge-policy = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-writes = { workspace = true }
+chrono = { workspace = true }
+sea-orm = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

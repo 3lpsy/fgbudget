@@ -1,0 +1,31 @@
+[package]
+name = "fgbudget-handlers-actual"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-wire = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-guards = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-oidc = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-proto = { workspace = true }
+fgbudget-utils = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+percent-encoding = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

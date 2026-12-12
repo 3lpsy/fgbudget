@@ -1,0 +1,9 @@
+[package]
+name = "fgbudget-activity"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

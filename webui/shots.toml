@@ -1,0 +1,2667 @@
+# Declarative `forge-ci uishot` manifest covering fgbudget web UI routes, sheets, drawers,
+# popovers, empty states, error states, roles, locales, and feature-off states.
+schema = 1
+mode = "wasm-fixture"
+dist = "dist-preview"
+base_path = "/"
+scenario_query = "as"
+viewports = ["desktop", "mobile"]
+
+# --- Auth, Onboarding & Connection Gates ---
+
+[[shots]]
+name = "sign-in"
+route = "/"
+scenario = "signed-out"
+wait_for = "main.gate button"
+clip = "viewport"
+
+[[shots]]
+name = "unreachable"
+route = "/"
+scenario = "unreachable"
+wait_for = "main.gate h1"
+clip = "viewport"
+
+[[shots]]
+name = "first-budget"
+route = "/"
+scenario = "newcomer"
+wait_for = "main.gate input"
+clip = "viewport"
+
+[[shots]]
+name = "first-budget-reader"
+route = "/"
+scenario = "newcomer-reader"
+wait_for = "main.gate h1"
+clip = "viewport"
+
+[[shots]]
+name = "first-budget-validation"
+route = "/"
+scenario = "newcomer"
+wait_for = "#first-budget"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#first-budget", value = "" } },
+  { click = "main.gate button.btn:not(.q)" },
+  { wait_for = "main.gate p.warn" },
+]
+
+[[shots]]
+name = "sign-in-ended"
+route = "/settings"
+scenario = "default"
+wait_for = "#about button.btn.q"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#about button.btn.q" },
+  { wait_for = "#signed-out" },
+]
+
+# --- Budget Month & Budget Sheets ---
+
+[[shots]]
+name = "budget"
+route = "/"
+scenario = "default"
+wait_for = "#to-budget"
+
+[[shots]]
+name = "budget-empty"
+route = "/"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "budget-error"
+route = "/"
+scenario = "error"
+wait_for = ".empty.err"
+clip = "viewport"
+
+[[shots]]
+name = "budget-reader"
+route = "/"
+scenario = "reader"
+wait_for = ".ro"
+
+[[shots]]
+name = "budget-abroad"
+route = "/"
+scenario = "abroad"
+wait_for = "#to-budget"
+viewports = ["desktop"]
+
+[[shots]]
+name = "budget-large"
+route = "/"
+scenario = "large"
+wait_for = "#to-budget"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "budget-sheet-breakdown"
+route = "/"
+scenario = "default"
+wait_for = "#to-budget"
+clip = "viewport"
+actions = [
+  { click = "#to-budget" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-move"
+route = "/"
+scenario = "default"
+wait_for = "button[aria-label='Cover Dining out']"
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Cover Dining out']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-goal"
+route = "/"
+scenario = "default"
+wait_for = ".band button.goal"
+clip = "viewport"
+actions = [
+  { click = ".band button.goal" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-allocation"
+route = "/"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-new-group"
+route = "/"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(3)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(3)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-category"
+route = "/"
+scenario = "default"
+wait_for = ".tr .nm button.name"
+clip = "viewport"
+actions = [
+  { click = ".tr .nm button.name" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-sheet-edit-group"
+route = "/"
+scenario = "default"
+wait_for = "button[aria-label='Edit group Bills']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit group Bills']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "budget-untouched"
+route = "/"
+scenario = "empty"
+wait_for = ".empty button.btn.q"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".empty button.btn.q" },
+  { wait_for = "#new-group-name" },
+  { fill = { selector = "#new-group-name", value = "Bills" } },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#budget-start" },
+]
+
+[[shots]]
+name = "budget-inline-edit"
+route = "/"
+scenario = "default"
+wait_for = ".tr button.bud"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr button.bud" },
+  { wait_for = "input[id^='budget-']" },
+]
+
+[[shots]]
+name = "budget-inline-edit-invalid"
+route = "/"
+scenario = "default"
+wait_for = ".tr button.bud"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr button.bud" },
+  { wait_for = "input[id^='budget-']" },
+  { fill = { selector = "input[id^='budget-']", value = "abc" } },
+  { press = "Enter" },
+  { wait_for = "input[id^='budget-'][aria-invalid='true']" },
+]
+
+[[shots]]
+name = "budget-overbudgeted"
+route = "/"
+scenario = "default"
+wait_for = ".tr button.bud"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr button.bud" },
+  { wait_for = "input[id^='budget-']" },
+  { fill = { selector = "input[id^='budget-']", value = "99999" } },
+  { press = "Enter" },
+  { wait_for = "#to-budget.neg" },
+]
+
+[[shots]]
+name = "budget-show-hidden"
+route = "/"
+scenario = "default"
+wait_for = ".tr .nm button.name"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr .nm button.name" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#cat-name" },
+  { click = "section.sheet .foot button.q" },
+  { wait_for = ".tb-f button.chip" },
+  { click = ".tb-f button.chip" },
+  { wait_for = ".tr.off" },
+]
+
+[[shots]]
+name = "budget-sheet-breakdown-held"
+route = "/"
+scenario = "default"
+wait_for = "#to-budget"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#to-budget" },
+  { wait_for = "#hold-amount" },
+  { click = "section.sheet .foot button" },
+  { wait_for = ".toasts .toast" },
+  { click = "#to-budget" },
+  { wait_for = "section.sheet .foot button.q" },
+]
+
+[[shots]]
+name = "budget-sheet-breakdown-invalid"
+route = "/"
+scenario = "default"
+wait_for = "#to-budget"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#to-budget" },
+  { wait_for = "#hold-amount" },
+  { fill = { selector = "#hold-amount", value = "999999" } },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#hold-amount[aria-invalid='true']" },
+]
+
+[[shots]]
+name = "budget-sheet-move-validation"
+route = "/"
+scenario = "default"
+wait_for = ".band > button.btn"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".band > button.btn" },
+  { wait_for = "#move-amount" },
+  { fill = { selector = "#move-amount", value = "0" } },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#move-amount[aria-invalid='true']" },
+]
+
+[[shots]]
+name = "budget-sheet-goal-validation"
+route = "/"
+scenario = "default"
+wait_for = ".band button.goal"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".band button.goal" },
+  { wait_for = "#goal-target" },
+  { fill = { selector = "#goal-target", value = "0" } },
+  { click = "section.sheet .foot button:last-of-type" },
+  { wait_for = "#goal-target[aria-invalid='true']" },
+]
+
+[[shots]]
+name = "budget-sheet-allocation-categories"
+route = "/"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet .seg button:nth-of-type(2)" },
+  { click = "section.sheet .seg button:nth-of-type(2)" },
+  { wait_for = "#allocation-search" },
+]
+
+[[shots]]
+name = "budget-sheet-allocation-no-match"
+route = "/"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet .seg button:nth-of-type(2)" },
+  { click = "section.sheet .seg button:nth-of-type(2)" },
+  { wait_for = "#allocation-search" },
+  { fill = { selector = "#allocation-search", value = "zz-no-match" } },
+  { wait_for = ".allocation-empty" },
+]
+
+[[shots]]
+name = "budget-sheet-category-edit"
+route = "/"
+scenario = "default"
+wait_for = ".tr .nm button.name"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr .nm button.name" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#cat-name" },
+]
+
+[[shots]]
+name = "budget-sheet-category-delete"
+route = "/"
+scenario = "default"
+wait_for = ".tr .nm button.name"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tr .nm button.name" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "#remove-fate" },
+]
+
+[[shots]]
+name = "budget-sheet-group-delete"
+route = "/"
+scenario = "default"
+wait_for = "button[aria-label='Edit group Bills']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit group Bills']" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "#remove-fate" },
+]
+
+# --- Shell Overlays & Assistant Drawer ---
+
+[[shots]]
+name = "overlay-budget-switcher-desktop"
+route = "/"
+scenario = "default"
+wait_for = ".side .bsw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".side .bsw" },
+  { wait_for = "section.sheet[aria-label='Budgets']" },
+]
+
+[[shots]]
+name = "overlay-budget-switcher-mobile"
+route = "/more"
+scenario = "default"
+wait_for = ".main .bsw"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = ".main .bsw" },
+  { wait_for = "section.sheet[aria-label='Budgets']" },
+]
+
+[[shots]]
+name = "overlay-add-transaction-desktop"
+route = "/"
+scenario = "default"
+wait_for = ".top .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".top .tools button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "overlay-add-transaction-mobile"
+route = "/"
+scenario = "default"
+wait_for = ".tabs button.add"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = ".tabs button.add" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "assistant-drawer"
+route = "/assistant"
+scenario = "default"
+wait_for = "#assistant-drawer:not([hidden]) .chatp"
+clip = "viewport"
+
+[[shots]]
+name = "assistant-drawer-full"
+route = "/assistant"
+scenario = "default"
+wait_for = "button[aria-label='Full screen Assistant']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Full screen Assistant']" },
+  { wait_for = "#assistant-drawer[data-full='true']" },
+]
+
+[[shots]]
+name = "overlay-budget-switcher-reader"
+route = "/"
+scenario = "reader"
+wait_for = ".side .bsw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".side .bsw" },
+  { wait_for = "section.sheet[aria-label='Budgets']" },
+]
+
+[[shots]]
+name = "overlay-picker-open"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-filter-category"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#tx-filter-category" },
+  { wait_for = "#tx-filter-category-list" },
+]
+
+[[shots]]
+name = "overlay-picker-no-match"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-filter-category"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#tx-filter-category" },
+  { wait_for = "#tx-filter-category-search" },
+  { fill = { selector = "#tx-filter-category-search", value = "zz-no-match" } },
+  { wait_for = ".pkn" },
+]
+
+[[shots]]
+name = "overlay-toast-undo"
+route = "/inbox"
+scenario = "default"
+wait_for = ".cards .item .acts button.btn:not(.q)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cards .item .acts button.btn:not(.q)" },
+  { wait_for = ".toasts .toast button.act" },
+]
+
+[[shots]]
+name = "assistant-drawer-minimized"
+route = "/assistant"
+scenario = "default"
+wait_for = "button[aria-label='Minimize Assistant']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Minimize Assistant']" },
+  { wait_for = ".assistant-tab" },
+]
+
+[[shots]]
+name = "assistant-thread"
+route = "/assistant"
+scenario = "default"
+wait_for = ".chat-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".chat-row" },
+  { wait_for = ".chat-thread .chat-msg" },
+]
+
+[[shots]]
+name = "assistant-thread-steps"
+route = "/assistant"
+scenario = "default"
+wait_for = ".chat-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".chat-row" },
+  { wait_for = ".chat-steps summary" },
+  { click = ".chat-steps summary" },
+  { wait_for = ".chat-steps[open]" },
+]
+
+[[shots]]
+name = "assistant-delete-confirm"
+route = "/assistant"
+scenario = "default"
+wait_for = ".chat-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".chat-row" },
+  { wait_for = ".chat-head button.rm" },
+  { click = ".chat-head button.rm" },
+  { wait_for = ".chat-main .rw.confirm" },
+]
+
+[[shots]]
+name = "assistant-mobile-list"
+route = "/assistant"
+scenario = "default"
+wait_for = ".chat-tolist button"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = ".chat-tolist button" },
+  { wait_for = ".chat.listing .chat-row" },
+]
+
+[[shots]]
+name = "assistant-mobile-thread"
+route = "/assistant"
+scenario = "default"
+wait_for = ".chat-tolist button"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = ".chat-tolist button" },
+  { wait_for = ".chat.listing .chat-row" },
+  { click = ".chat.listing .chat-row" },
+  { wait_for = ".chat-thread .chat-msg" },
+]
+
+[[shots]]
+name = "assistant-empty"
+route = "/assistant"
+scenario = "empty"
+wait_for = ".chat-none"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "assistant-reader"
+route = "/assistant"
+scenario = "reader"
+wait_for = ".chat-head .tag"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "assistant-error"
+route = "/assistant"
+scenario = "error"
+wait_for = "#assistant-drawer .empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Transactions & Account Ledgers ---
+
+[[shots]]
+name = "transactions"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+
+[[shots]]
+name = "transactions-empty"
+route = "/transactions"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "transactions-unfiled"
+route = "/transactions?needs=category&from=2026-11&to=2026-11"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+
+[[shots]]
+name = "transactions-category"
+route = "/transactions?category=cat-groceries"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+
+[[shots]]
+name = "transactions-ignored"
+route = "/transactions"
+scenario = "default"
+wait_for = ".page > .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page > .tools button" },
+  { wait_for = "section[aria-label='Ignored transactions']" },
+]
+
+[[shots]]
+name = "transactions-sheet-edit"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "account-checking"
+route = "/accounts/acct-checking"
+scenario = "default"
+wait_for = ".band.acct"
+
+[[shots]]
+name = "account-credit"
+route = "/accounts/acct-credit"
+scenario = "default"
+wait_for = ".band.acct"
+
+[[shots]]
+name = "account-credit-sheet-payment"
+route = "/accounts/acct-credit"
+scenario = "default"
+wait_for = ".page > .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page > .tools button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "transactions-error"
+route = "/transactions"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "transactions-no-match"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#tx-search", value = "zz-no-match" } },
+  { sleep_ms = 400 },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "transactions-sheet-add-transfer"
+route = "/"
+scenario = "default"
+wait_for = ".top .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".top .tools button" },
+  { wait_for = "section.sheet .seg button:nth-of-type(3)" },
+  { click = "section.sheet .seg button:nth-of-type(3)" },
+  { wait_for = "section.sheet .seg button:nth-of-type(3)[aria-checked='true']" },
+]
+
+[[shots]]
+name = "transactions-sheet-add-split"
+route = "/"
+scenario = "default"
+wait_for = ".top .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".top .tools button" },
+  { wait_for = "section.sheet .pad button:nth-of-type(8)" },
+  { click = "section.sheet .pad button:nth-of-type(8)" },
+  { wait_for = "#split-status" },
+]
+
+[[shots]]
+name = "transactions-sheet-add-validation"
+route = "/"
+scenario = "default"
+wait_for = ".top .tools button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".top .tools button" },
+  { wait_for = "section.sheet .pad button.go" },
+  { click = "section.sheet .pad button.go" },
+  { wait_for = "#tx-problem" },
+]
+
+[[shots]]
+name = "transactions-sheet-mark-transfer"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet > div.sugkeys + div.foot button" },
+  { click = "section.sheet > div.sugkeys + div.foot button" },
+  { wait_for = "section.sheet[aria-label='Mark as transfer']" },
+]
+
+[[shots]]
+name = "transactions-sheet-ignore-confirm"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet > div.sugkeys + div.foot + div.foot button" },
+  { click = "section.sheet > div.sugkeys + div.foot + div.foot button" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "transactions-sheet-delete-confirm"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "transactions-sheet-make-recurring"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet .apart button.q" },
+  { click = "section.sheet .apart button.q" },
+  { wait_for = "#make-recurring-cadence" },
+]
+
+[[shots]]
+name = "transactions-sheet-merge"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#tx-search", value = "Saffron" } },
+  { sleep_ms = 400 },
+  { wait_for = ".txs .tx" },
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet > div.sugkeys + div.foot + div.foot + div.foot button" },
+  { click = "section.sheet > div.sugkeys + div.foot + div.foot + div.foot button" },
+  { wait_for = "section.sheet[aria-label='Merge with'] .pick button.rw" },
+]
+
+[[shots]]
+name = "transactions-sheet-merge-none"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet > div.sugkeys + div.foot + div.foot + div.foot button" },
+  { click = "section.sheet > div.sugkeys + div.foot + div.foot + div.foot button" },
+  { wait_for = "#merge-none" },
+]
+
+[[shots]]
+name = "transactions-ignored-populated"
+route = "/transactions"
+scenario = "default"
+wait_for = ".txs .tx"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".txs .tx" },
+  { wait_for = "section.sheet > div.sugkeys + div.foot + div.foot button" },
+  { click = "section.sheet > div.sugkeys + div.foot + div.foot button" },
+  { wait_for = "section.sheet button.dan" },
+  { click = "section.sheet button.dan" },
+  { wait_for = ".toasts .toast" },
+  { click = ".page > .tools button" },
+  { wait_for = ".ignore-row" },
+]
+
+[[shots]]
+name = "transactions-select-bar"
+route = "/transactions"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop", "mobile"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa" },
+]
+
+[[shots]]
+name = "transactions-select-merge"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#tx-search", value = "Saffron" } },
+  { sleep_ms = 400 },
+  { wait_for = ".tb-a button.chip" },
+  { click = ".tb-a button.chip" },
+  { wait_for = ".txs section:first-of-type button.tx:nth-of-type(2)" },
+  { click = ".txs section:first-of-type button.tx:nth-of-type(1)" },
+  { click = ".txs section:first-of-type button.tx:nth-of-type(2)" },
+  { wait_for = ".pickbar .pa button.btn:not(.q):not(.rm)" },
+]
+
+[[shots]]
+name = "transactions-select-payee"
+route = "/transactions"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa > button.q:first-of-type" },
+  { click = ".pickbar .pa > button.q:first-of-type" },
+  { wait_for = "#sel-payee" },
+]
+
+[[shots]]
+name = "transactions-select-delete"
+route = "/transactions"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa button.rm" },
+  { click = ".pickbar .pa button.rm" },
+  { wait_for = "#sel-delete-ask" },
+]
+
+[[shots]]
+name = "transactions-select-suggest"
+route = "/transactions?needs=category&from=2026-11&to=2026-11"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = "#sel-suggest" },
+  { click = "#sel-suggest" },
+  { wait_for = "#sug-apply" },
+]
+
+[[shots]]
+name = "transactions-sheet-merged-split-apart"
+route = "/transactions"
+scenario = "default"
+wait_for = "#tx-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#tx-search", value = "Saffron" } },
+  { sleep_ms = 400 },
+  { wait_for = ".tb-a button.chip" },
+  { click = ".tb-a button.chip" },
+  { wait_for = ".txs section:first-of-type button.tx:nth-of-type(2)" },
+  { click = ".txs section:first-of-type button.tx:nth-of-type(1)" },
+  { click = ".txs section:first-of-type button.tx:nth-of-type(2)" },
+  { wait_for = ".pickbar .pa button.btn:not(.q):not(.rm)" },
+  { click = ".pickbar .pa button.btn:not(.q):not(.rm)" },
+  { wait_for = ".toasts .toast" },
+  { click = ".txs .tx" },
+  { wait_for = "#split-apart-hint" },
+]
+
+# --- Inbox & Proposals ---
+
+[[shots]]
+name = "inbox"
+route = "/inbox"
+scenario = "default"
+wait_for = ".cards"
+
+[[shots]]
+name = "inbox-proposals"
+route = "/inbox?show=proposals"
+scenario = "default"
+wait_for = ".cards"
+
+[[shots]]
+name = "inbox-popover-types"
+route = "/inbox"
+scenario = "default"
+wait_for = "#inbox-types"
+clip = "viewport"
+actions = [
+  { click = "#inbox-types" },
+  { wait_for = "#inbox-type-options" },
+]
+
+[[shots]]
+name = "inbox-sheet-accept"
+route = "/inbox"
+scenario = "default"
+wait_for = "#accept-changes"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#accept-changes" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "inbox-payments"
+route = "/inbox"
+scenario = "payments"
+wait_for = ".cards"
+viewports = ["desktop"]
+
+[[shots]]
+name = "inbox-empty"
+route = "/inbox"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "inbox-error"
+route = "/inbox"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "inbox-basic"
+route = "/inbox"
+scenario = "basic"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "inbox-no-match"
+route = "/inbox"
+scenario = "default"
+wait_for = "#inbox-types"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#inbox-types" },
+  { wait_for = ".inbox-type-all input" },
+  { click = ".inbox-type-all input" },
+  { click = ".inbox-filter-dismiss" },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "inbox-card-change-category"
+route = "/inbox"
+scenario = "default"
+wait_for = ".cards .item button.link"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cards .item .acts button.link" },
+  { wait_for = "button[id^='choose-']" },
+]
+
+[[shots]]
+name = "inbox-card-accept-always"
+route = "/inbox"
+scenario = "default"
+wait_for = "article.item[aria-label^='Categorize:'] .acts button.q"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "article.item[aria-label^='Categorize:'] .acts button.q" },
+  { wait_for = "p[id^='always-']" },
+]
+
+[[shots]]
+name = "inbox-card-mark-transfer"
+route = "/inbox"
+scenario = "default"
+wait_for = ".cards .item > button.link"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cards .item > button.link" },
+  { wait_for = ".cards .item .tf-form, .cards .item select" },
+]
+
+[[shots]]
+name = "inbox-select-bar"
+route = "/inbox"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa" },
+]
+
+[[shots]]
+name = "inbox-proposals-select-decide"
+route = "/inbox?show=proposals"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa button.btn:not(.q)" },
+  { click = ".pickbar .pa button.btn:not(.q)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "inbox-proposal-moved"
+route = "/inbox?show=proposals"
+scenario = "default"
+wait_for = ".cards article.prop:nth-of-type(2) .acts button.btn:not(.q)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cards article.prop:nth-of-type(2) .acts button.btn:not(.q)" },
+  { wait_for = ".cards article.prop .moved" },
+]
+
+[[shots]]
+name = "inbox-proposal-failed"
+route = "/inbox?show=proposals"
+scenario = "default"
+wait_for = ".cards article.prop:nth-of-type(7) .acts button.btn:not(.q)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cards article.prop:nth-of-type(7) .acts button.btn:not(.q)" },
+  { wait_for = ".cards article.prop p.warn" },
+]
+
+# --- Accounts & Bank Connections ---
+
+[[shots]]
+name = "accounts"
+route = "/accounts"
+scenario = "default"
+wait_for = "#net-cash"
+
+[[shots]]
+name = "accounts-empty"
+route = "/accounts"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "accounts-basic"
+route = "/accounts"
+scenario = "basic"
+wait_for = "#banks-off"
+viewports = ["desktop"]
+
+[[shots]]
+name = "accounts-member"
+route = "/accounts"
+scenario = "member"
+wait_for = "#banks-owner-only"
+viewports = ["desktop"]
+
+[[shots]]
+name = "accounts-failing"
+route = "/accounts"
+scenario = "failing"
+wait_for = "#net-cash"
+viewports = ["desktop"]
+
+[[shots]]
+name = "accounts-sheet-add"
+route = "/accounts"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-sheet-edit"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Edit Checking']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Checking']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-sheet-reconcile"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Reconcile Checking']"
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Reconcile Checking']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-sheet-connect"
+route = "/accounts"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(3)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(3)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-sheet-links"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Manage Kestrel Card, Meridian Bank']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Manage Kestrel Card, Meridian Bank']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-sheet-range"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='More for banks']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for banks']" },
+  { wait_for = ".rmenu" },
+  { click = ".rmenu button:first-of-type" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "accounts-error"
+route = "/accounts"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "accounts-sheet-add-validation"
+route = "/accounts"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "#account-name" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#account-name[aria-invalid='true']" },
+]
+
+[[shots]]
+name = "accounts-sheet-close-confirm"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Edit Checking']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Checking']" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "#close-question" },
+]
+
+[[shots]]
+name = "accounts-closed-section"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Edit Checking']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Checking']" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "section.sheet .foot button.dan" },
+  { click = "section.sheet .foot button.dan" },
+  { wait_for = "button[aria-label='Reopen Checking']" },
+]
+
+[[shots]]
+name = "accounts-sheet-reconcile-adjustment"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Reconcile Checking']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Reconcile Checking']" },
+  { wait_for = "#statement-balance" },
+  { fill = { selector = "#statement-balance", value = "3000" } },
+  { wait_for = "#reconcile-gap" },
+]
+
+[[shots]]
+name = "accounts-sheet-links-expired"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Manage Harborview Savings']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Manage Harborview Savings']" },
+  { wait_for = "#bank-expired" },
+]
+
+[[shots]]
+name = "accounts-sheet-reconnect"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Manage Harborview Savings']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Manage Harborview Savings']" },
+  { wait_for = "#bank-expired button" },
+  { click = "#bank-expired button" },
+  { wait_for = "#setup-token" },
+]
+
+[[shots]]
+name = "accounts-sheet-links-disconnect"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='Manage Kestrel Card, Meridian Bank']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Manage Kestrel Card, Meridian Bank']" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "#bank-leave" },
+]
+
+[[shots]]
+name = "accounts-sheet-links-waiting"
+route = "/accounts"
+scenario = "bridge-spent"
+wait_for = "button[aria-label='Manage Kestrel Card, Meridian Bank']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Manage Kestrel Card, Meridian Bank']" },
+  { wait_for = "#bank-waiting" },
+]
+
+[[shots]]
+name = "accounts-more-menu"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='More for banks']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for banks']" },
+  { wait_for = ".rmenu" },
+]
+
+[[shots]]
+name = "accounts-sheet-range-sync-result"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='More for banks']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for banks']" },
+  { wait_for = ".rmenu" },
+  { click = ".rmenu button:first-of-type" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#range-result" },
+]
+
+[[shots]]
+name = "accounts-sheet-range-export"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='More for banks']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for banks']" },
+  { wait_for = ".rmenu" },
+  { click = ".rmenu button:nth-of-type(2)" },
+  { wait_for = "#bank-range-pending" },
+]
+
+[[shots]]
+name = "accounts-sheet-range-export-result"
+route = "/accounts"
+scenario = "default"
+wait_for = "button[aria-label='More for banks']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for banks']" },
+  { wait_for = ".rmenu" },
+  { click = ".rmenu button:nth-of-type(2)" },
+  { wait_for = "#bank-range-pending" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#range-download" },
+]
+
+[[shots]]
+name = "accounts-sync-note"
+route = "/accounts"
+scenario = "bridge-spent"
+wait_for = ".tb-a button:first-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:first-of-type" },
+  { wait_for = "#sync-note.held" },
+]
+
+# --- Recurring ---
+
+[[shots]]
+name = "recurring"
+route = "/recurring"
+scenario = "default"
+wait_for = "#rec-monthly"
+
+[[shots]]
+name = "recurring-empty"
+route = "/recurring"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "recurring-off"
+route = "/recurring"
+scenario = "basic"
+wait_for = "#recurring-off"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "recurring-sheet-breakdown"
+route = "/recurring"
+scenario = "default"
+wait_for = ".rsum button.link"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".rsum button.link" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "recurring-sheet-add"
+route = "/recurring"
+scenario = "default"
+wait_for = ".tb-a button:last-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:last-of-type" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "recurring-detail"
+route = "/recurring/rec-brightline"
+scenario = "default"
+wait_for = "#rec-name"
+
+[[shots]]
+name = "recurring-detail-sheet-edit"
+route = "/recurring/rec-brightline"
+scenario = "default"
+wait_for = "button[aria-label='Edit Brightline Energy']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Brightline Energy']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "recurring-not-found"
+route = "/recurring/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "recurring-error"
+route = "/recurring"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "recurring-sheet-add-validation"
+route = "/recurring"
+scenario = "default"
+wait_for = ".tb-a button:last-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:last-of-type" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "section.sheet p.warn" },
+]
+
+[[shots]]
+name = "recurring-sheet-confirm-suggestion"
+route = "/recurring"
+scenario = "default"
+wait_for = "button[aria-label='Edit Greenway Co-op']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Greenway Co-op']" },
+  { wait_for = "section.sheet[aria-label='Confirm as recurring']" },
+]
+
+[[shots]]
+name = "recurring-sheet-decide-suggestions"
+route = "/recurring"
+scenario = "default"
+wait_for = ".rsg .rck"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".rsg .rck" },
+  { wait_for = ".rsga button:last-of-type:not([disabled])" },
+  { click = ".rsga button:last-of-type" },
+  { wait_for = "section.sheet .pick.confirm" },
+]
+
+[[shots]]
+name = "recurring-detail-menu"
+route = "/recurring/rec-brightline"
+scenario = "default"
+wait_for = "button[aria-label='More for Brightline Energy']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for Brightline Energy']" },
+  { wait_for = ".rmenu" },
+]
+
+[[shots]]
+name = "recurring-detail-sheet-delete"
+route = "/recurring/rec-brightline"
+scenario = "default"
+wait_for = "button[aria-label='More for Brightline Energy']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for Brightline Energy']" },
+  { wait_for = ".rmenu button.dan" },
+  { click = ".rmenu button.dan" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "recurring-detail-off"
+route = "/recurring/rec-brightline"
+scenario = "basic"
+wait_for = "#recurring-off"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Received Mail ---
+
+[[shots]]
+name = "mail"
+route = "/mail"
+scenario = "default"
+wait_for = "#mail-list"
+
+[[shots]]
+name = "mail-empty"
+route = "/mail"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "mail-off"
+route = "/mail"
+scenario = "basic"
+wait_for = "#mail-off"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "mail-sheet-paste"
+route = "/mail"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "mail-detail-matched"
+route = "/mail/mail-parcelbay"
+scenario = "default"
+wait_for = "#mail-subject"
+
+[[shots]]
+name = "mail-detail-candidates"
+route = "/mail/mail-saffron"
+scenario = "default"
+wait_for = "#mail-subject"
+viewports = ["desktop"]
+
+[[shots]]
+name = "mail-detail-sheet-edit"
+route = "/mail/mail-parcelbay"
+scenario = "default"
+wait_for = "button[aria-label='Edit what was read']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit what was read']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "mail-rules"
+route = "/mail/rules"
+scenario = "default"
+wait_for = "#mail-rules"
+
+[[shots]]
+name = "mail-rules-sheet-add"
+route = "/mail/rules"
+scenario = "default"
+wait_for = ".tb-a button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "mail-error"
+route = "/mail"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "mail-no-match"
+route = "/mail"
+scenario = "default"
+wait_for = "#mail-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#mail-search", value = "zz-no-match" } },
+  { sleep_ms = 400 },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "mail-sheet-paste-validation"
+route = "/mail"
+scenario = "default"
+wait_for = ".tb-a button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:nth-of-type(2)" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "section.sheet p.warn" },
+]
+
+[[shots]]
+name = "mail-sheet-account"
+route = "/mail"
+scenario = "default"
+wait_for = "button[aria-label='More for received mail']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for received mail']" },
+  { wait_for = ".rmenu button:nth-of-type(2)" },
+  { click = ".rmenu button:nth-of-type(2)" },
+  { wait_for = "#mail-account" },
+]
+
+[[shots]]
+name = "mail-select-bar"
+route = "/mail"
+scenario = "default"
+wait_for = ".tb-a button.chip"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button.chip" },
+  { wait_for = ".pickbar .pb button:first-of-type" },
+  { click = ".pickbar .pb button:first-of-type" },
+  { wait_for = ".pickbar .pa" },
+]
+
+[[shots]]
+name = "mail-detail-not-found"
+route = "/mail/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "mail-detail-sheet-delete"
+route = "/mail/mail-parcelbay"
+scenario = "default"
+wait_for = "button[aria-label='More for this message']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for this message']" },
+  { wait_for = ".rmenu button.dan" },
+  { click = ".rmenu button.dan" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "mail-detail-sheet-rule"
+route = "/mail/mail-parcelbay"
+scenario = "default"
+wait_for = ".macts button.q"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".macts button.q" },
+  { wait_for = "#rule-name" },
+]
+
+[[shots]]
+name = "mail-rules-empty"
+route = "/mail/rules"
+scenario = "empty"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "mail-rules-off"
+route = "/mail/rules"
+scenario = "basic"
+wait_for = "#mail-off"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "mail-rules-sheet-edit"
+route = "/mail/rules"
+scenario = "default"
+wait_for = "button[aria-label='Edit Newsletters']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Newsletters']" },
+  { wait_for = "#rule-name" },
+]
+
+[[shots]]
+name = "mail-rules-sheet-test"
+route = "/mail/rules"
+scenario = "default"
+wait_for = "button[aria-label='Edit Newsletters']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Newsletters']" },
+  { wait_for = ".mtest button.q" },
+  { click = ".mtest button.q" },
+  { wait_for = "#rule-test-result" },
+]
+
+[[shots]]
+name = "mail-rules-delete-confirm"
+route = "/mail/rules"
+scenario = "default"
+wait_for = "button[aria-label='More for Newsletters']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='More for Newsletters']" },
+  { wait_for = ".rmenu button.dan" },
+  { click = ".rmenu button.dan" },
+  { wait_for = "#mail-rules .rw.confirm" },
+]
+
+# --- Reference Data ---
+
+[[shots]]
+name = "reference"
+route = "/reference"
+scenario = "default"
+wait_for = "#reference-list"
+
+[[shots]]
+name = "reference-empty"
+route = "/reference"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "reference-off"
+route = "/reference"
+scenario = "basic"
+wait_for = "#reference-off"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "reference-sheet-add"
+route = "/reference"
+scenario = "default"
+wait_for = "#reference-add"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#reference-add" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "reference-detail"
+route = "/reference/ref-orders"
+scenario = "default"
+wait_for = "#reference-title-shown"
+
+[[shots]]
+name = "reference-detail-sheet-job"
+route = "/reference/ref-orders"
+scenario = "default"
+wait_for = "#reference-run"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#reference-run" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "reference-job"
+route = "/reference/jobs/refjob-october"
+scenario = "default"
+wait_for = "#reference-job-words"
+
+[[shots]]
+name = "reference-error"
+route = "/reference"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "reference-no-match"
+route = "/reference"
+scenario = "default"
+wait_for = "#reference-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#reference-search", value = "zz-no-match" } },
+  { sleep_ms = 400 },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "reference-sheet-add-validation"
+route = "/reference"
+scenario = "default"
+wait_for = "#reference-add"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#reference-add" },
+  { wait_for = "#reference-save" },
+  { click = "#reference-save" },
+  { wait_for = "section.sheet p.warn" },
+]
+
+[[shots]]
+name = "reference-detail-done"
+route = "/reference/ref-october"
+scenario = "default"
+wait_for = ".rnote"
+viewports = ["desktop"]
+
+[[shots]]
+name = "reference-detail-sheet-edit"
+route = "/reference/ref-orders"
+scenario = "default"
+wait_for = "button[aria-label='Edit Parcelbay orders, November']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit Parcelbay orders, November']" },
+  { wait_for = "#reference-edit-save" },
+]
+
+[[shots]]
+name = "reference-detail-sheet-delete"
+route = "/reference/ref-orders"
+scenario = "default"
+wait_for = "button[aria-label='Delete Parcelbay orders, November']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Delete Parcelbay orders, November']" },
+  { wait_for = "#reference-delete" },
+]
+
+[[shots]]
+name = "reference-detail-sheet-job-rule"
+route = "/reference/ref-orders"
+scenario = "default"
+wait_for = "#reference-run"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#reference-run" },
+  { wait_for = "#reference-add-rule" },
+  { click = "#reference-add-rule" },
+  { wait_for = "#reference-rule-0" },
+]
+
+[[shots]]
+name = "reference-detail-not-found"
+route = "/reference/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "reference-job-not-found"
+route = "/reference/jobs/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Categories & Category Groups ---
+
+[[shots]]
+name = "categories"
+route = "/categories"
+scenario = "default"
+wait_for = ".cgb"
+
+[[shots]]
+name = "categories-reorder"
+route = "/categories"
+scenario = "default"
+wait_for = ".tb-f button.chip"
+viewports = ["desktop"]
+actions = [
+  { click = ".tb-f button.chip" },
+  { wait_for = ".tb-f button.chip[aria-pressed='true']" },
+]
+
+[[shots]]
+name = "categories-sheet-new"
+route = "/categories"
+scenario = "default"
+wait_for = ".tb-a button:first-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:first-of-type" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "category-detail"
+route = "/categories/cat-groceries"
+scenario = "default"
+wait_for = "#category-budget"
+
+[[shots]]
+name = "category-detail-sheet-edit"
+route = "/categories/cat-groceries"
+scenario = "default"
+wait_for = ".cat-actions button:last-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cat-actions button:last-of-type" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "category-group-detail"
+route = "/categories/groups/group-everyday"
+scenario = "default"
+wait_for = "#cgroup-name"
+
+[[shots]]
+name = "category-group-sheet-edit"
+route = "/categories/groups/group-everyday"
+scenario = "default"
+wait_for = ".gpa button:first-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".gpa button:first-of-type" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "categories-error"
+route = "/categories"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "categories-no-match"
+route = "/categories"
+scenario = "default"
+wait_for = "#category-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#category-search", value = "zz-no-match" } },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "categories-sheet-new-reserved"
+route = "/categories"
+scenario = "default"
+wait_for = ".tb-a button:first-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button:first-of-type" },
+  { wait_for = "#new-cat-name" },
+  { fill = { selector = "#new-cat-name", value = "Uncategorized" } },
+  { wait_for = "section.sheet p.warn" },
+]
+
+[[shots]]
+name = "category-detail-income"
+route = "/categories/cat-income"
+scenario = "default"
+wait_for = "#category-received"
+viewports = ["desktop"]
+
+[[shots]]
+name = "category-detail-sheet-set-amount"
+route = "/categories/cat-groceries"
+scenario = "default"
+wait_for = ".cat-actions button:first-of-type"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cat-actions button:first-of-type" },
+  { wait_for = "#category-budgeted" },
+]
+
+[[shots]]
+name = "category-detail-sheet-goal"
+route = "/categories/cat-groceries"
+scenario = "default"
+wait_for = ".cat-actions button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cat-actions button:nth-of-type(2)" },
+  { wait_for = "#group-goal-target" },
+]
+
+[[shots]]
+name = "category-detail-not-found"
+route = "/categories/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "category-group-income"
+route = "/categories/groups/group-income"
+scenario = "default"
+wait_for = "#cgroup-received"
+viewports = ["desktop"]
+
+[[shots]]
+name = "category-group-sheet-new-category"
+route = "/categories/groups/group-everyday"
+scenario = "default"
+wait_for = ".gpa button:nth-of-type(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".gpa button:nth-of-type(2)" },
+  { wait_for = "#new-cat-name" },
+]
+
+[[shots]]
+name = "category-group-not-found"
+route = "/categories/groups/missing"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Reports, Rules, Payees ---
+
+[[shots]]
+name = "reports"
+route = "/reports"
+scenario = "default"
+wait_for = ".page svg"
+
+[[shots]]
+name = "reports-empty"
+route = "/reports"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "rules"
+route = "/rules"
+scenario = "default"
+wait_for = "#rule-count"
+
+[[shots]]
+name = "rules-empty"
+route = "/rules"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "rules-sheet-new"
+route = "/rules"
+scenario = "default"
+wait_for = ".tb-a button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "payees"
+route = "/payees"
+scenario = "default"
+wait_for = ".cols button.rw"
+
+[[shots]]
+name = "payees-empty"
+route = "/payees"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "payees-sheet-new"
+route = "/payees"
+scenario = "default"
+wait_for = ".tb-a button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "reports-error"
+route = "/reports"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "rules-error"
+route = "/rules"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "rules-no-match"
+route = "/rules"
+scenario = "default"
+wait_for = "#rule-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#rule-search", value = "zz-no-match" } },
+  { sleep_ms = 400 },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "rules-sheet-edit"
+route = "/rules"
+scenario = "default"
+wait_for = ".rules button.rw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".rules button.rw" },
+  { wait_for = "section.sheet[aria-label='Edit rule']" },
+]
+
+[[shots]]
+name = "rules-sheet-delete-confirm"
+route = "/rules"
+scenario = "default"
+wait_for = ".rules button.rw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".rules button.rw" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "rules-sheet-validation"
+route = "/rules"
+scenario = "default"
+wait_for = ".tb-a button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#rule-problem" },
+]
+
+[[shots]]
+name = "payees-error"
+route = "/payees"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "payees-no-match"
+route = "/payees"
+scenario = "default"
+wait_for = "#payee-search"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#payee-search", value = "zz-no-match" } },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "payees-sheet-edit"
+route = "/payees"
+scenario = "default"
+wait_for = ".cols button.rw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cols button.rw" },
+  { wait_for = "#merge-into" },
+]
+
+[[shots]]
+name = "payees-sheet-delete-confirm"
+route = "/payees"
+scenario = "default"
+wait_for = ".cols button.rw"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".cols button.rw" },
+  { wait_for = "section.sheet .apart button.rm" },
+  { click = "section.sheet .apart button.rm" },
+  { wait_for = "section.sheet button.dan" },
+]
+
+[[shots]]
+name = "payees-sheet-validation"
+route = "/payees"
+scenario = "default"
+wait_for = ".tb-a button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".tb-a button" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#payee-name[aria-invalid='true']" },
+]
+
+# --- Notifications, Logs, Settings, Activity, More, NotFound ---
+
+[[shots]]
+name = "notifications"
+route = "/notifications"
+scenario = "default"
+wait_for = ".nlist"
+
+[[shots]]
+name = "notifications-unread"
+route = "/notifications"
+scenario = "default"
+wait_for = "button[data-show='unread']"
+viewports = ["desktop"]
+actions = [
+  { click = "button[data-show='unread']" },
+  { wait_for = "button[data-show='unread'][aria-pressed='true']" },
+]
+
+[[shots]]
+name = "logs"
+route = "/logs"
+scenario = "default"
+wait_for = "#log-level"
+
+[[shots]]
+name = "logs-sheet-range"
+route = "/logs"
+scenario = "default"
+wait_for = "button[aria-label='Time range']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Time range']" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "logs-member"
+route = "/logs"
+scenario = "member"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "settings"
+route = "/settings"
+scenario = "default"
+wait_for = "#version"
+
+[[shots]]
+name = "settings-member"
+route = "/settings"
+scenario = "member"
+wait_for = "#version"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-basic"
+route = "/settings"
+scenario = "basic"
+wait_for = "#banks-off"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-sheet-new-key"
+route = "/settings"
+scenario = "default"
+wait_for = "#api-keys .sec button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#api-keys .sec button" },
+  { wait_for = "section.sheet" },
+]
+
+[[shots]]
+name = "activity"
+route = "/settings/activity"
+scenario = "default"
+wait_for = "#activity-count"
+
+[[shots]]
+name = "activity-member"
+route = "/settings/activity"
+scenario = "member"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "more"
+route = "/more"
+scenario = "default"
+wait_for = "nav.more"
+
+[[shots]]
+name = "not-found"
+route = "/no-such-page"
+scenario = "default"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "notifications-empty"
+route = "/notifications"
+scenario = "empty"
+wait_for = ".empty"
+clip = "viewport"
+
+[[shots]]
+name = "notifications-unread-empty"
+route = "/notifications"
+scenario = "empty"
+wait_for = "button[data-show='unread']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[data-show='unread']" },
+  { wait_for = ".empty button.q" },
+]
+
+[[shots]]
+name = "notifications-error"
+route = "/notifications"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "notifications-group-expanded"
+route = "/notifications"
+scenario = "default"
+wait_for = "button.nmore[aria-controls^='notice-group-']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.nmore[aria-controls^='notice-group-']" },
+  { wait_for = "button.nmore[aria-controls^='notice-group-'][aria-expanded='true']" },
+]
+
+[[shots]]
+name = "notifications-details-expanded"
+route = "/notifications"
+scenario = "default"
+wait_for = "button.nmore[aria-controls^='notice-detail-']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.nmore[aria-controls^='notice-detail-']" },
+  { wait_for = "dl.ndetail" },
+]
+
+[[shots]]
+name = "logs-empty"
+route = "/logs"
+scenario = "empty"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "logs-error"
+route = "/logs"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "logs-request-filtered"
+route = "/logs"
+scenario = "default"
+wait_for = "button.lreq"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.lreq" },
+  { wait_for = "button[data-request-filter]" },
+]
+
+[[shots]]
+name = "logs-range-applied"
+route = "/logs"
+scenario = "default"
+wait_for = "button[aria-label='Time range']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Time range']" },
+  { wait_for = ".lquick button:first-of-type" },
+  { click = ".lquick button:first-of-type" },
+  { wait_for = "#log-range" },
+]
+
+[[shots]]
+name = "logs-no-match"
+route = "/logs"
+scenario = "default"
+wait_for = "#log-text"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#log-text", value = "zz-no-match" } },
+  { press = "Enter" },
+  { wait_for = ".empty" },
+]
+
+[[shots]]
+name = "settings-empty"
+route = "/settings"
+scenario = "empty"
+wait_for = "#version"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-error"
+route = "/settings"
+scenario = "error"
+wait_for = "#version"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-key-revoke-confirm"
+route = "/settings"
+scenario = "default"
+wait_for = "#api-keys button[aria-label^='Revoke ']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#api-keys button[aria-label^='Revoke ']" },
+  { wait_for = "#api-keys .rw.confirm" },
+]
+
+[[shots]]
+name = "settings-key-mint-validation"
+route = "/settings"
+scenario = "default"
+wait_for = "#api-keys .sec button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#api-keys .sec button" },
+  { wait_for = "section.sheet .foot button" },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#key-name[aria-invalid='true']" },
+]
+
+[[shots]]
+name = "settings-key-minted"
+route = "/settings"
+scenario = "default"
+wait_for = "#api-keys .sec button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#api-keys .sec button" },
+  { wait_for = "#key-name" },
+  { fill = { selector = "#key-name", value = "CI script" } },
+  { click = "section.sheet .foot button" },
+  { wait_for = "#key-secret" },
+]
+
+[[shots]]
+name = "settings-mcp-grant-revoke-confirm"
+route = "/settings"
+scenario = "default"
+wait_for = "#mcp button[aria-label^='Revoke access for ']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#mcp button[aria-label^='Revoke access for ']" },
+  { wait_for = "#mcp .rw.confirm" },
+]
+
+[[shots]]
+name = "settings-config-edit"
+route = "/settings"
+scenario = "default"
+wait_for = "button[aria-label='Edit AI categorization']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Edit AI categorization']" },
+  { wait_for = "#ai-categorization .sec button.btn:not(.q)" },
+]
+
+[[shots]]
+name = "settings-server-jobs-expanded"
+route = "/settings#server-jobs"
+scenario = "default"
+wait_for = "#background-jobs summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#background-jobs summary" },
+  { click = "#budget-jobs summary" },
+  { wait_for = "#background-jobs[open]" },
+]
+
+[[shots]]
+name = "activity-empty"
+route = "/settings/activity"
+scenario = "empty"
+wait_for = ".empty"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "activity-error"
+route = "/settings/activity"
+scenario = "error"
+wait_for = ".empty.err"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "more-basic"
+route = "/more"
+scenario = "basic"
+wait_for = "nav.more"
+viewports = ["mobile"]
+
+[[shots]]
+name = "more-member"
+route = "/more"
+scenario = "member"
+wait_for = "nav.more"
+viewports = ["mobile"]

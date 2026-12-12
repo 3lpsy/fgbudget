@@ -1,0 +1,50 @@
+[package]
+name = "fgbudget-handlers"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity = { workspace = true }
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-api-keys = { workspace = true }
+fgbudget-assistant = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-bank-sync-api = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-guards = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-log-store = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-mcp-grants = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-oidc = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-pseudo-category = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-recurring = { workspace = true }
+fgbudget-recurring-upkeep = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+fgbudget-worker-api = { workspace = true }
+async-trait = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

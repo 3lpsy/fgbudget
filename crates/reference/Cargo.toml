@@ -1,0 +1,27 @@
+[package]
+name = "fgbudget-reference"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-writes = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+chrono = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+fgbudget-migrations = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

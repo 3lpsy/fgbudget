@@ -1,0 +1,31 @@
+[package]
+name = "fgbudget-simplefin"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+percent-encoding = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+default = []
+# Plain HTTP to a loopback address only: for tests that stand a fake SimpleFIN server up.
+loopback-http = []
+
+[lints]
+workspace = true

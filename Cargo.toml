@@ -1,0 +1,278 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "webui/*", "tests/e2e", "tests/contract"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.38"
+edition = "2024"
+license = "MIT"
+
+# Unsafe code is allowed only where a C interface needs it, item by item.
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+fgbudget-mcp-grants = { path = "crates/mcp-grants" }
+fgbudget-sealed = { path = "crates/sealed" }
+fgbudget-utils = { path = "crates/utils" }
+fgbudget-pseudo-category = { path = "crates/pseudo-category" }
+fgbudget-config = { path = "crates/config" }
+fgbudget-logging = { path = "crates/logging" }
+fgbudget-log-store = { path = "crates/log-store" }
+fgbudget-wire-meta = { path = "crates/wire-meta" }
+fgbudget-wire = { path = "crates/wire" }
+fgbudget-actual-wire = { path = "crates/actual-wire" }
+fgbudget-orm = { path = "crates/orm" }
+fgbudget-migrations = { path = "crates/migrations" }
+fgbudget-queries = { path = "crates/queries" }
+fgbudget-tls-trust = { path = "crates/tls-trust" }
+fgbudget-auth = { path = "crates/auth" }
+fgbudget-oidc = { path = "crates/oidc" }
+fgbudget-api-keys = { path = "crates/api-keys" }
+fgbudget-guards = { path = "crates/guards" }
+fgbudget-extractors = { path = "crates/extractors" }
+fgbudget-sync-proto = { path = "crates/sync-proto" }
+fgbudget-hlc = { path = "crates/hlc" }
+fgbudget-merkle = { path = "crates/merkle" }
+fgbudget-sync-values = { path = "crates/sync-values" }
+fgbudget-actual-orm = { path = "crates/actual-orm" }
+fgbudget-actual-migrations = { path = "crates/actual-migrations" }
+fgbudget-actual-file = { path = "crates/actual-file" }
+fgbudget-actual-math = { path = "crates/actual-math" }
+fgbudget-sync-core = { path = "crates/sync-core" }
+fgbudget-file-store = { path = "crates/file-store" }
+fgbudget-open-budgets = { path = "crates/open-budgets" }
+fgbudget-backup = { path = "crates/backup" }
+fgbudget-handlers = { path = "crates/handlers" }
+fgbudget-handlers-actual = { path = "crates/handlers-actual" }
+fgbudget-handlers-categories = { path = "crates/handlers-categories" }
+fgbudget-handlers-mail = { path = "crates/handlers-mail" }
+fgbudget-handlers-payees = { path = "crates/handlers-payees" }
+fgbudget-handlers-proposals = { path = "crates/handlers-proposals" }
+fgbudget-handlers-recurring = { path = "crates/handlers-recurring" }
+fgbudget-handlers-reference = { path = "crates/handlers-reference" }
+fgbudget-handlers-rules = { path = "crates/handlers-rules" }
+fgbudget-handlers-transactions = { path = "crates/handlers-transactions" }
+fgbudget-route-table = { path = "crates/route-table" }
+fgbudget-actual-routes = { path = "crates/actual-routes" }
+fgbudget-routes = { path = "crates/routes" }
+fgbudget-router = { path = "crates/router" }
+fgbudget-listener = { path = "crates/listener" }
+fgbudget-rules = { path = "crates/rules" }
+fgbudget-import = { path = "crates/import" }
+fgbudget-merge-policy = { path = "crates/merge-policy" }
+fgbudget-merge = { path = "crates/merge" }
+fgbudget-simplefin = { path = "crates/simplefin" }
+fgbudget-categorizer = { path = "crates/categorizer" }
+fgbudget-receipts = { path = "crates/receipts" }
+fgbudget-actual-queries = { path = "crates/actual-queries" }
+fgbudget-changes = { path = "crates/changes" }
+fgbudget-writes = { path = "crates/writes" }
+fgbudget-bank-sync = { path = "crates/bank-sync" }
+fgbudget-bank-sync-api = { path = "crates/bank-sync-api" }
+fgbudget-inbox = { path = "crates/inbox" }
+fgbudget-mail = { path = "crates/mail" }
+fgbudget-mail-intake = { path = "crates/mail-intake" }
+fgbudget-mail-read = { path = "crates/mail-read" }
+fgbudget-mail-rules = { path = "crates/mail-rules" }
+fgbudget-reference = { path = "crates/reference" }
+fgbudget-reference-jobs = { path = "crates/reference-jobs" }
+fgbudget-reference-pdf = { path = "crates/reference-pdf" }
+fgbudget-worker = { path = "crates/worker" }
+fgbudget-worker-api = { path = "crates/worker-api" }
+fgbudget-bridge-fixtures = { path = "crates/bridge-fixtures" }
+fgbudget-declared = { path = "crates/declared" }
+fgbudget-trace-context = { path = "crates/trace-context" }
+fgbudget-telemetry = { path = "crates/telemetry" }
+fgbudget-notices = { path = "crates/notices" }
+fgbudget-activity = { path = "crates/activity" }
+fgbudget-activity-log = { path = "crates/activity-log" }
+fgbudget-proposals = { path = "crates/proposals" }
+fgbudget-actual-schedules = { path = "crates/actual-schedules" }
+fgbudget-recurring-detect = { path = "crates/recurring-detect" }
+fgbudget-recurring-rates = { path = "crates/recurring-rates" }
+fgbudget-recurring = { path = "crates/recurring" }
+fgbudget-recurring-upkeep = { path = "crates/recurring-upkeep" }
+fgbudget-sqlite = { path = "crates/sqlite" }
+fgbudget-conversations = { path = "crates/conversations" }
+fgbudget-assistant = { path = "crates/assistant" }
+fgbudget-assistant-routes = { path = "crates/assistant-routes" }
+fgbudget-tools = { path = "crates/tools" }
+fgbudget-mcp-wire = { path = "crates/mcp-wire" }
+fgbudget-mcp = { path = "crates/mcp" }
+fgbudget-text-fold = { path = "crates/text-fold" }
+fgbudget-server = { path = "crates/server" }
+fgbudget-webui-apiclient = { path = "webui/apiclient" }
+fgbudget-webui-clipboard = { path = "webui/clipboard" }
+fgbudget-webui-component-budgets = { path = "webui/component-budgets" }
+fgbudget-webui-component-categories = { path = "webui/component-categories" }
+fgbudget-webui-component-icons = { path = "webui/component-icons" }
+fgbudget-webui-component-inbox = { path = "webui/component-inbox" }
+fgbudget-webui-component-kit = { path = "webui/component-kit" }
+fgbudget-webui-component-mail = { path = "webui/component-mail" }
+fgbudget-webui-component-plots = { path = "webui/component-plots" }
+fgbudget-webui-component-recurring = { path = "webui/component-recurring" }
+fgbudget-webui-component-shell = { path = "webui/component-shell" }
+fgbudget-webui-component-transactions = { path = "webui/component-transactions" }
+fgbudget-webui-hook-resource = { path = "webui/hook-resource" }
+fgbudget-webui-logging = { path = "webui/logging" }
+fgbudget-webui-model-fixture = { path = "webui/model-fixture" }
+fgbudget-webui-model = { path = "webui/model" }
+fgbudget-webui-money = { path = "webui/money" }
+fgbudget-webui-page-sign-in = { path = "webui/page-sign-in" }
+fgbudget-webui-provider-backend = { path = "webui/provider-backend" }
+fgbudget-webui-routes = { path = "webui/routes" }
+fgbudget-webui-sitemap = { path = "webui/sitemap" }
+fgbudget-webui-view-accounts = { path = "webui/view-accounts" }
+fgbudget-webui-view-activity = { path = "webui/view-activity" }
+fgbudget-webui-view-assistant = { path = "webui/view-assistant" }
+fgbudget-webui-view-budget = { path = "webui/view-budget" }
+fgbudget-webui-view-categories = { path = "webui/view-categories" }
+fgbudget-webui-view-category-group = { path = "webui/view-category-group" }
+fgbudget-webui-view-category = { path = "webui/view-category" }
+fgbudget-webui-view-inbox = { path = "webui/view-inbox" }
+fgbudget-webui-view-logs = { path = "webui/view-logs" }
+fgbudget-webui-view-mail = { path = "webui/view-mail" }
+fgbudget-webui-view-more = { path = "webui/view-more" }
+fgbudget-webui-view-notifications = { path = "webui/view-notifications" }
+fgbudget-webui-view-payees = { path = "webui/view-payees" }
+fgbudget-webui-view-recurring = { path = "webui/view-recurring" }
+fgbudget-webui-view-reference = { path = "webui/view-reference" }
+fgbudget-webui-view-reports = { path = "webui/view-reports" }
+fgbudget-webui-view-rules = { path = "webui/view-rules" }
+fgbudget-webui-view-settings = { path = "webui/view-settings" }
+fgbudget-webui-view-transactions = { path = "webui/view-transactions" }
+
+axum = { version = "0.8", features = ["macros"] }
+base64 = "0.22"
+# The operating system's generator, for tokens, keys and ids.
+getrandom = "0.3"
+hex = "0.4"
+num-bigint = "0.4"
+num-integer = "0.1"
+# The OpenID provider's client: rustls, no system TLS library.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+# No default provider: aws-lc needs a C toolchain. ring is named, which sqlx already builds.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+sea-orm = { version = "2", features = ["sqlx-sqlite", "runtime-tokio-rustls", "macros", "with-chrono"] }
+# default-features off drops the sea-orm-cli stack; the Migrator runs programmatically.
+sea-orm-migration = { version = "2", default-features = false, features = ["sqlx-sqlite", "runtime-tokio-rustls", "with-chrono"] }
+sha2 = "0.11"
+subtle = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "fs", "net", "sync", "io-util", "signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tower = { version = "0.5", features = ["util"] }
+prost = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "=1.2.1"
+clap = { version = "4", features = ["derive"] }
+# Reads `.env` as data; the process environment is never written.
+dotenvy = "0.15"
+thiserror = "2"
+anyhow = "1"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "std", "clock"] }
+# The zone database, for the day a server-made change is dated in the household's zone.
+chrono-tz = { version = "0.10", default-features = false, features = ["std"] }
+include_dir = "0.7"
+tempfile = "3"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+url = "2"
+validator = { version = "0.20", features = ["derive"] }
+# Pure-Rust inflate and deflate for the budget zip.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# The 0.11 line, which sqlx already builds.
+md-5 = "0.11"
+uuid = { version = "1", features = ["v4"] }
+# Deflate only: a budget zip uses nothing else, and the defaults pull in six more codecs.
+zip = { version = "8", default-features = false, features = ["deflate-flate2"] }
+# Without the defaults: `logger` is a tracing subscriber with its regex engine, and the UI
+# logs through its own; it does not belong in the bundle the server embeds.
+dioxus = { version = "0.7", default-features = false, features = ["launch", "lib", "web", "router"] }
+# Pinned exactly: the wasm-bindgen CLI that post-processes the wasm must match.
+wasm-bindgen = "=0.2.125"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = "0.3"
+# The web UI's backend trait is object safe through it; sea-orm already builds it.
+async-trait = "0.1"
+gloo-timers = { version = "0.3", features = ["futures"] }
+log = "0.4"
+# The browser's fetch for the web UI's API client; no websocket or eventsource half.
+gloo-net = { version = "0.6", default-features = false, features = ["http"] }
+# The browser journeys in tests/e2e: chromedriver over WebDriver and CDP, and process groups.
+thirtyfour = { version = "0.37", default-features = false, features = ["reqwest", "cdp-events"] }
+lopdf = { version = "0.47", default-features = false }
+seccompiler = "0.5"
+rustix = { version = "1.1", features = ["process"] }
+# The SQLite sqlx already links, only to register the search fold as an SQL function.
+libsqlite3-sys = { version = "0.37", default-features = false }
+# Canonical decomposition, so search drops accents as an Actual client's does.
+unicode-normalization = "0.1"
+# Linear-time matching for rule patterns a budget file supplies; Unicode Perl classes only.
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
+# Already in the tree through reqwest; the SimpleFIN client escapes path segments with it.
+percent-encoding = "2"
+# The inbound receipt bucket is read with a small SigV4 signer over sha2.
+hmac = "0.13"
+# The bucket listing is XML; a read-only tree with no DTD entity expansion.
+roxmltree = "0.21"
+# MIME for receipt mail, the settled 0.11 line: safe Rust, and it never fetches or renders.
+mail-parser = { version = "0.11", default-features = false }
+# Trace export, pinned exactly as the sibling projects pin it: API, SDK and the OTLP messages.
+opentelemetry = { version = "=0.33.1", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "=0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-proto = { version = "=0.33.1", default-features = false, features = ["gen-tonic-messages", "trace"] }
+# Already in the tree through axum; the trace exporter names header and body types directly.
+http = "1"
+http-body = "1"
+# Opens the trace exporter's header file without waiting on a FIFO.
+libc = "0.2"
+# Seals bank access URLs at rest: XChaCha20-Poly1305, pure Rust; nonces come from getrandom.
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+# Already in the tree through reqwest; compresses JSON answers and a ui_dir bundle on the way out.
+tower-http = { version = "0.6", default-features = false, features = ["compression-gzip", "compression-br"] }
+# The encoder tower-http compresses with; the embedded bundle is compressed once with it.
+brotli = { version = "9", default-features = false, features = ["std"] }
+# Already in the tree through axum; the listener serves connections with them directly.
+hyper = { version = "1", default-features = false, features = ["server", "http1"] }
+hyper-util = { version = "0.1", default-features = false, features = ["tokio"] }
+# Test only: the official MCP SDK as an independent client of `/mcp`, plain HTTP, no TLS stack.
+rmcp = { version = "=3.8.0", default-features = false, features = ["client", "transport-streamable-http-client-reqwest"] }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+# Reuse compiled dependencies when linking the shipping static server.
+[profile.musl-no-lto]
+inherits = "release"
+lto = "off"
+
+# Small wasm for the UI; panic=abort drops the unwinding machinery.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+lto = true
+codegen-units = 1
+strip = true
+
+# The fixture is delivered only to browser tests inside the CI worker.
+[profile.wasm-fixture]
+inherits = "wasm-release"
+lto = "off"
+codegen-units = 16
+
+# Fast incremental wasm build for local previews and screenshot captures.
+[profile.wasm-preview]
+inherits = "dev"
+opt-level = 1
+debug = false
+debug-assertions = false
+incremental = true

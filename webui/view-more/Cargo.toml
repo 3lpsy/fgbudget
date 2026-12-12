@@ -1,0 +1,18 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-view-more"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-component-icons = { workspace = true }
+fgbudget-webui-hook-resource = { workspace = true }
+fgbudget-webui-provider-backend = { workspace = true }
+fgbudget-webui-sitemap = { workspace = true }
+fgbudget-webui-component-budgets = { workspace = true }
+dioxus = { workspace = true }
+
+[lints]
+workspace = true

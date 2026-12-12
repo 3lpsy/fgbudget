@@ -1,0 +1,34 @@
+[package]
+name = "fgbudget-handlers-transactions"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-mail = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-mail = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-sync-values = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+fgbudget-worker-api = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "fgbudget-assistant-routes"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+futures-util = { workspace = true }
+fgbudget-assistant = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-conversations = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-route-table = { workspace = true }
+fgbudget-tools = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["axum"] }
+async-trait = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

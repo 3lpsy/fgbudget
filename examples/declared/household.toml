@@ -1,0 +1,145 @@
+# One declared budget. Every *.toml file in `declared_dir` is one budget; the server brings
+# itself to them at start. Everything here is invented.
+#
+# The file is where the budget starts and where additions come from. What a person then
+# renames, moves, reorders, hides or deletes in a client is kept: a value here is applied
+# again only when it is changed here, and a deleted row comes back only by
+# `fgbudget-server declared restore --budget household --row <key>`. People and sharing
+# always follow the file.
+
+# Names the budget for good: its file id is derived from the key, so renaming the budget is
+# changing `name`, never `key`.
+key = "household"
+name = "Household"
+
+# User names, as the OpenID provider reports them. The owner and the members must be declared
+# under [[users]] or exist already. Access is only ever added. `owner`, `members` and
+# [[users]] may each be left out here and given in the people file instead
+# (examples/declared-split/ with examples/declared-people.toml).
+owner = "ada"
+members = ["bo"]
+
+# false: an amount is set only while this month's is zero or unset. true: the amounts file
+# wins over what a person typed this month.
+enforce_amounts = false
+
+# Created, enabled, when no user has the name. An existing user is never changed. On a server
+# without an owner the first ADMIN here becomes it.
+[[users]]
+user_name = "ada"
+display_name = "Ada Example"
+role = "ADMIN"
+
+[[users]]
+user_name = "bo"
+display_name = "Bo Example"
+role = "BASIC"
+
+# No balances: an account starts empty and its transactions are its own.
+# type: checking, savings, credit, investment, loan or cash.
+[[accounts]]
+key = "checking"
+name = "Checking"
+type = "checking"
+
+[[accounts]]
+key = "credit-card"
+name = "Credit card"
+type = "credit"
+
+[[accounts]]
+key = "savings"
+name = "Savings"
+type = "savings"
+# A tracking account, outside the budget. A person may change it; so may a later edit here.
+off_budget = true
+
+# Groups and their categories, in the order they are first shown. A row is placed again
+# only when the row declared before it changes.
+[[category_groups]]
+key = "fixed"
+name = "Fixed"
+
+[[category_groups.categories]]
+key = "rent"
+name = "Rent"
+
+[[category_groups.categories]]
+key = "utilities"
+name = "Utilities"
+
+[[category_groups.categories]]
+key = "insurance"
+name = "Insurance"
+
+[[category_groups]]
+key = "food"
+name = "Food"
+
+[[category_groups.categories]]
+key = "groceries"
+name = "Groceries"
+
+[[category_groups.categories]]
+key = "eating-out"
+name = "Eating out"
+
+[[category_groups]]
+key = "living"
+name = "Living"
+
+[[category_groups.categories]]
+key = "transport"
+name = "Transport"
+
+[[category_groups.categories]]
+key = "household-goods"
+name = "Household goods"
+
+[[category_groups]]
+key = "lifestyle"
+name = "Lifestyle"
+
+[[category_groups.categories]]
+key = "hobbies"
+name = "Hobbies"
+
+[[category_groups.categories]]
+key = "subscriptions"
+name = "Subscriptions"
+# Applied when it is written or changed here. Left out, visibility is a person's choice.
+hidden = false
+
+[[category_groups]]
+key = "set-aside"
+name = "Set aside"
+
+[[category_groups.categories]]
+key = "repairs"
+name = "Repairs"
+
+[[category_groups.categories]]
+key = "gifts"
+name = "Gifts"
+
+[[category_groups]]
+key = "savings-goals"
+name = "Savings"
+
+[[category_groups.categories]]
+key = "emergency-fund"
+name = "Emergency fund"
+
+[[category_groups.categories]]
+key = "holiday"
+name = "Holiday"
+
+# A budget has one income group. Declared, it is the budget's existing one, renamed.
+[[category_groups]]
+key = "income"
+name = "Income"
+income = true
+
+[[category_groups.categories]]
+key = "salary"
+name = "Salary"

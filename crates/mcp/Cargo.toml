@@ -1,0 +1,30 @@
+[package]
+name = "fgbudget-mcp"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-mcp-grants = { workspace = true }
+fgbudget-orm = { workspace = true }
+url = { workspace = true }
+serde = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-api-keys = { workspace = true }
+fgbudget-oidc = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-mcp-wire = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-route-table = { workspace = true }
+fgbudget-tools = { workspace = true }
+fgbudget-wire-meta = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

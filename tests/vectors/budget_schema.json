@@ -1,0 +1,1922 @@
+{
+  "source": "actualbudget/actual v26.10.0: migrate() of src/server/migrate/migrations.ts over default-db.sqlite through upstream's better-sqlite3 backend, then updateViews, under node v22.23.1",
+  "notes": "fresh: a new budget. prefs: metadata.json with synced keys present when 1723665565000 runs. legacy: invented spreadsheet cells seeded after 1618975177358 and custom reports seeded after 1720665000000, so the three .js migrations that read data have some. Random uuids are replaced by <uuid> and <page>. sqlite_master is ordered by type, name.",
+  "fresh": {
+    "sqlite_version": "3.53.4",
+    "default_db": {
+      "sqlite_master": [
+        {
+          "type": "index",
+          "name": "sqlite_autoindex___migrations___1",
+          "tbl_name": "__migrations__",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_accounts_1",
+          "tbl_name": "accounts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_banks_1",
+          "tbl_name": "banks",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_categories_1",
+          "tbl_name": "categories",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_category_groups_1",
+          "tbl_name": "category_groups",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_category_groups_2",
+          "tbl_name": "category_groups",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_category_mapping_1",
+          "tbl_name": "category_mapping",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_created_budgets_1",
+          "tbl_name": "created_budgets",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_db_version_1",
+          "tbl_name": "db_version",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_messages_crdt_1",
+          "tbl_name": "messages_crdt",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_pending_transactions_1",
+          "tbl_name": "pending_transactions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_spreadsheet_cells_1",
+          "tbl_name": "spreadsheet_cells",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_transactions_1",
+          "tbl_name": "transactions",
+          "sql": null
+        },
+        {
+          "type": "table",
+          "name": "__migrations__",
+          "tbl_name": "__migrations__",
+          "sql": "CREATE TABLE __migrations__ (id INT PRIMARY KEY NOT NULL)"
+        },
+        {
+          "type": "table",
+          "name": "accounts",
+          "tbl_name": "accounts",
+          "sql": "CREATE TABLE accounts\n   (id TEXT PRIMARY KEY,\n    account_id TEXT,\n    name TEXT,\n    balance_current INTEGER,\n    balance_available INTEGER,\n    balance_limit INTEGER,\n    mask TEXT,\n    official_name TEXT,\n    type TEXT,\n    subtype TEXT,\n    bank TEXT,\n    offbudget INTEGER DEFAULT 0,\n    closed INTEGER DEFAULT 0,\n    tombstone INTEGER DEFAULT 0)"
+        },
+        {
+          "type": "table",
+          "name": "banks",
+          "tbl_name": "banks",
+          "sql": "CREATE TABLE banks\n (id TEXT PRIMARY KEY,\n  bank_id TEXT,\n  name TEXT,\n  tombstone INTEGER DEFAULT 0)"
+        },
+        {
+          "type": "table",
+          "name": "categories",
+          "tbl_name": "categories",
+          "sql": "CREATE TABLE categories\n (id TEXT PRIMARY KEY,\n  name TEXT,\n  is_income INTEGER DEFAULT 0,\n  cat_group TEXT,\n  sort_order REAL,\n  tombstone INTEGER DEFAULT 0)"
+        },
+        {
+          "type": "table",
+          "name": "category_groups",
+          "tbl_name": "category_groups",
+          "sql": "CREATE TABLE category_groups\n   (id TEXT PRIMARY KEY,\n    name TEXT UNIQUE,\n    is_income INTEGER DEFAULT 0,\n    sort_order REAL,\n    tombstone INTEGER DEFAULT 0)"
+        },
+        {
+          "type": "table",
+          "name": "category_mapping",
+          "tbl_name": "category_mapping",
+          "sql": "CREATE TABLE category_mapping\n  (id TEXT PRIMARY KEY,\n   transferId TEXT)"
+        },
+        {
+          "type": "table",
+          "name": "created_budgets",
+          "tbl_name": "created_budgets",
+          "sql": "CREATE TABLE created_budgets (month TEXT PRIMARY KEY)"
+        },
+        {
+          "type": "table",
+          "name": "db_version",
+          "tbl_name": "db_version",
+          "sql": "CREATE TABLE db_version (version TEXT PRIMARY KEY)"
+        },
+        {
+          "type": "table",
+          "name": "messages_clock",
+          "tbl_name": "messages_clock",
+          "sql": "CREATE TABLE messages_clock (id INTEGER PRIMARY KEY, clock TEXT)"
+        },
+        {
+          "type": "table",
+          "name": "messages_crdt",
+          "tbl_name": "messages_crdt",
+          "sql": "CREATE TABLE messages_crdt\n (id INTEGER PRIMARY KEY,\n  timestamp TEXT NOT NULL UNIQUE,\n  dataset TEXT NOT NULL,\n  row TEXT NOT NULL,\n  column TEXT NOT NULL,\n  value BLOB NOT NULL)"
+        },
+        {
+          "type": "table",
+          "name": "pending_transactions",
+          "tbl_name": "pending_transactions",
+          "sql": "CREATE TABLE pending_transactions\n  (id TEXT PRIMARY KEY,\n   acct INTEGER,\n   amount INTEGER,\n   description TEXT,\n   date TEXT,\n   FOREIGN KEY(acct) REFERENCES accounts(id))"
+        },
+        {
+          "type": "table",
+          "name": "spreadsheet_cells",
+          "tbl_name": "spreadsheet_cells",
+          "sql": "CREATE TABLE spreadsheet_cells\n (name TEXT PRIMARY KEY,\n  expr TEXT,\n  cachedValue TEXT)"
+        },
+        {
+          "type": "table",
+          "name": "transactions",
+          "tbl_name": "transactions",
+          "sql": "CREATE TABLE transactions\n  (id TEXT PRIMARY KEY,\n   isParent INTEGER DEFAULT 0,\n   isChild INTEGER DEFAULT 0,\n   acct TEXT,\n   category TEXT,\n   amount INTEGER,\n   description TEXT,\n   notes TEXT,\n   date INTEGER,\n   financial_id TEXT,\n   type TEXT,\n   location TEXT,\n   error TEXT,\n   imported_description TEXT,\n   starting_balance_flag INTEGER DEFAULT 0,\n   transferred_id TEXT,\n   sort_order REAL,\n   tombstone INTEGER DEFAULT 0)"
+        }
+      ],
+      "rows": {
+        "db_version": [
+          {
+            "version": "0.0.1"
+          }
+        ],
+        "category_groups": [
+          {
+            "id": "fc3825fd-b982-4b72-b768-5b30844cf832",
+            "name": "Usual Expenses",
+            "is_income": 0,
+            "sort_order": 16384,
+            "tombstone": 0
+          },
+          {
+            "id": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+            "name": "Income",
+            "is_income": 1,
+            "sort_order": 32768,
+            "tombstone": 0
+          },
+          {
+            "id": "a137772f-cf2f-4089-9432-822d2ddc1466",
+            "name": "Investments and Savings",
+            "is_income": 0,
+            "sort_order": 32768,
+            "tombstone": 0
+          }
+        ],
+        "categories": [
+          {
+            "id": "541836f1-e756-4473-a5d0-6c1d3f06c7fa",
+            "name": "Food",
+            "is_income": 0,
+            "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+            "sort_order": 16384,
+            "tombstone": 0
+          },
+          {
+            "id": "af375fd4-d759-46b3-bffe-74a856151d57",
+            "name": "General",
+            "is_income": 0,
+            "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+            "sort_order": 32768,
+            "tombstone": 0
+          },
+          {
+            "id": "d4b0f075-3343-4408-91ed-fae94f74e5bf",
+            "name": "Bills",
+            "is_income": 0,
+            "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+            "sort_order": 49152,
+            "tombstone": 0
+          },
+          {
+            "id": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6",
+            "name": "Bills (Flexible)",
+            "is_income": 0,
+            "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+            "sort_order": 65536,
+            "tombstone": 0
+          },
+          {
+            "id": "3c1699a5-522a-435e-86dc-93d900a14f0e",
+            "name": "Income",
+            "is_income": 1,
+            "cat_group": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+            "sort_order": 32768,
+            "tombstone": 0
+          },
+          {
+            "id": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2",
+            "name": "Starting Balances",
+            "is_income": 1,
+            "cat_group": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+            "sort_order": 32768,
+            "tombstone": 0
+          },
+          {
+            "id": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61",
+            "name": "Savings",
+            "is_income": 0,
+            "cat_group": "a137772f-cf2f-4089-9432-822d2ddc1466",
+            "sort_order": 32768,
+            "tombstone": 0
+          }
+        ],
+        "category_mapping": [
+          {
+            "id": "541836f1-e756-4473-a5d0-6c1d3f06c7fa",
+            "transferId": "541836f1-e756-4473-a5d0-6c1d3f06c7fa"
+          },
+          {
+            "id": "af375fd4-d759-46b3-bffe-74a856151d57",
+            "transferId": "af375fd4-d759-46b3-bffe-74a856151d57"
+          },
+          {
+            "id": "d4b0f075-3343-4408-91ed-fae94f74e5bf",
+            "transferId": "d4b0f075-3343-4408-91ed-fae94f74e5bf"
+          },
+          {
+            "id": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6",
+            "transferId": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6"
+          },
+          {
+            "id": "3c1699a5-522a-435e-86dc-93d900a14f0e",
+            "transferId": "3c1699a5-522a-435e-86dc-93d900a14f0e"
+          },
+          {
+            "id": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2",
+            "transferId": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2"
+          },
+          {
+            "id": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61",
+            "transferId": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61"
+          }
+        ]
+      }
+    },
+    "applied": [
+      "1548957970627_remove-db-version.sql",
+      "1550601598648_payees.sql",
+      "1555786194328_remove_category_group_unique.sql",
+      "1561751833510_indexes.sql",
+      "1567699552727_budget.sql",
+      "1582384163573_cleared.sql",
+      "1597756566448_rules.sql",
+      "1608652596043_parent_field.sql",
+      "1608652596044_trans_views.sql",
+      "1612625548236_optimize.sql",
+      "1614782639336_trans_views2.sql",
+      "1615745967948_meta.sql",
+      "1616167010796_accounts_order.sql",
+      "1618975177358_schedules.sql",
+      "1632571489012_remove_cache.js",
+      "1679728867040_rules_conditions.sql",
+      "1681115033845_add_schedule_name.sql",
+      "1682974838138_remove_payee_rules.sql",
+      "1685007876842_add_category_hidden.sql",
+      "1686139660866_remove_account_type.sql",
+      "1688749527273_transaction_filters.sql",
+      "1688841238000_add_account_type.sql",
+      "1691233396000_add_schedule_next_date_tombstone.sql",
+      "1694438752000_add_goal_targets.sql",
+      "1697046240000_add_reconciled.sql",
+      "1704572023730_add_account_sync_source.sql",
+      "1704572023731_add_missing_goCardless_sync_source.sql",
+      "1707267033000_reports.sql",
+      "1712784523000_unhide_input_group.sql",
+      "1716359441000_include_current.sql",
+      "1720310586000_link_transfer_schedules.sql",
+      "1720664867241_add_payee_favorite.sql",
+      "1720665000000_goal_context.sql",
+      "1722717601000_reports_move_selected_categories.js",
+      "1722804019000_create_dashboard_table.js",
+      "1723665565000_prefs.js",
+      "1730744182000_fix_dashboard_table.sql",
+      "1736640000000_custom_report_sorting.sql",
+      "1737158400000_add_learn_categories_to_payees.sql",
+      "1738491452000_sorting_rename.sql",
+      "1739139550000_bank_sync_page.sql",
+      "1740506588539_add_last_reconciled_at.sql",
+      "1745425408000_update_budgetType_pref.sql",
+      "1749799110000_add_tags.sql",
+      "1749799110001_tags_tombstone.sql",
+      "1754611200000_add_category_template_settings.sql",
+      "1759260219000_add_trim_interval_report_setting.sql",
+      "1759842823172_add_isGlobal_to_preferences.sql",
+      "1762178745667_rename_csv_skip_lines_pref.sql",
+      "1765518577215_multiple_dashboards.js",
+      "1768872504000_add_payee_locations.sql",
+      "1769000000000_add_custom_upcoming_length.sql",
+      "1778510362740_add_cleanup_groups_and_def.sql",
+      "1780099200000_add_show_trend_lines_report_setting.sql",
+      "1780327681000_add_tags_hidden.sql",
+      "1780606215000_add_bank_sync_status.sql",
+      "1780606215001_add_performance_indexes.sql",
+      "1783004650757_schedule_sort_order.sql",
+      "1787013118115_add_account_groups.sql",
+      "1788468782000_add_messages_pending.js"
+    ],
+    "pragma": {
+      "page_size": 4096,
+      "encoding": "UTF-8",
+      "auto_vacuum": 0,
+      "user_version": 0,
+      "application_id": 0,
+      "journal_mode": "delete"
+    },
+    "sqlite_master": [
+      {
+        "type": "index",
+        "name": "idx_payee_locations_geo_tombstone",
+        "tbl_name": "payee_locations",
+        "sql": "CREATE INDEX idx_payee_locations_geo_tombstone ON payee_locations (tombstone, latitude, longitude)"
+      },
+      {
+        "type": "index",
+        "name": "idx_payee_locations_payee_id",
+        "tbl_name": "payee_locations",
+        "sql": "CREATE INDEX idx_payee_locations_payee_id ON payee_locations (payee_id)"
+      },
+      {
+        "type": "index",
+        "name": "idx_payee_locations_tombstone_payee_created",
+        "tbl_name": "payee_locations",
+        "sql": "CREATE INDEX idx_payee_locations_tombstone_payee_created ON payee_locations (tombstone, payee_id, created_at)"
+      },
+      {
+        "type": "index",
+        "name": "idx_transactions_acct_tombstone",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX idx_transactions_acct_tombstone ON transactions(acct, tombstone)"
+      },
+      {
+        "type": "index",
+        "name": "idx_transactions_schedule",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX idx_transactions_schedule ON transactions(schedule)"
+      },
+      {
+        "type": "index",
+        "name": "messages_crdt_search",
+        "tbl_name": "messages_crdt",
+        "sql": "CREATE INDEX messages_crdt_search ON messages_crdt(dataset, row, column, timestamp)"
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex___meta___1",
+        "tbl_name": "__meta__",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex___migrations___1",
+        "tbl_name": "__migrations__",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_account_groups_1",
+        "tbl_name": "account_groups",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_accounts_1",
+        "tbl_name": "accounts",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_banks_1",
+        "tbl_name": "banks",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_categories_1",
+        "tbl_name": "categories",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_category_groups_1",
+        "tbl_name": "category_groups",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_category_mapping_1",
+        "tbl_name": "category_mapping",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_cleanup_groups_1",
+        "tbl_name": "cleanup_groups",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_created_budgets_1",
+        "tbl_name": "created_budgets",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_custom_reports_1",
+        "tbl_name": "custom_reports",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_dashboard_1",
+        "tbl_name": "dashboard",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_dashboard_pages_1",
+        "tbl_name": "dashboard_pages",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_kvcache_1",
+        "tbl_name": "kvcache",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_messages_crdt_1",
+        "tbl_name": "messages_crdt",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_messages_pending_1",
+        "tbl_name": "messages_pending",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_notes_1",
+        "tbl_name": "notes",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_payee_locations_1",
+        "tbl_name": "payee_locations",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_payee_mapping_1",
+        "tbl_name": "payee_mapping",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_payees_1",
+        "tbl_name": "payees",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_pending_transactions_1",
+        "tbl_name": "pending_transactions",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_preferences_1",
+        "tbl_name": "preferences",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_reflect_budgets_1",
+        "tbl_name": "reflect_budgets",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_rules_1",
+        "tbl_name": "rules",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_schedules_1",
+        "tbl_name": "schedules",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_schedules_json_paths_1",
+        "tbl_name": "schedules_json_paths",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_schedules_next_date_1",
+        "tbl_name": "schedules_next_date",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_tags_1",
+        "tbl_name": "tags",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_tags_2",
+        "tbl_name": "tags",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_transaction_filters_1",
+        "tbl_name": "transaction_filters",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_transactions_1",
+        "tbl_name": "transactions",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_zero_budget_months_1",
+        "tbl_name": "zero_budget_months",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_zero_budgets_1",
+        "tbl_name": "zero_budgets",
+        "sql": null
+      },
+      {
+        "type": "index",
+        "name": "trans_category",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX trans_category ON transactions(category)"
+      },
+      {
+        "type": "index",
+        "name": "trans_category_date",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX trans_category_date ON transactions(category, date)"
+      },
+      {
+        "type": "index",
+        "name": "trans_date",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX trans_date ON transactions(date)"
+      },
+      {
+        "type": "index",
+        "name": "trans_parent_id",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX trans_parent_id ON transactions(parent_id)"
+      },
+      {
+        "type": "index",
+        "name": "trans_sorted",
+        "tbl_name": "transactions",
+        "sql": "CREATE INDEX trans_sorted ON transactions(date desc, starting_balance_flag, sort_order desc, id)"
+      },
+      {
+        "type": "table",
+        "name": "__meta__",
+        "tbl_name": "__meta__",
+        "sql": "CREATE TABLE __meta__ (key TEXT PRIMARY KEY, value TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "__migrations__",
+        "tbl_name": "__migrations__",
+        "sql": "CREATE TABLE __migrations__ (id INT PRIMARY KEY NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "account_groups",
+        "tbl_name": "account_groups",
+        "sql": "CREATE TABLE account_groups\n  (id TEXT PRIMARY KEY,\n   name TEXT,\n   sort_order REAL,\n   tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "accounts",
+        "tbl_name": "accounts",
+        "sql": "CREATE TABLE accounts\n   (id TEXT PRIMARY KEY,\n    account_id TEXT,\n    name TEXT,\n    balance_current INTEGER,\n    balance_available INTEGER,\n    balance_limit INTEGER,\n    mask TEXT,\n    official_name TEXT,\n    subtype TEXT,\n    bank TEXT,\n    offbudget INTEGER DEFAULT 0,\n    closed INTEGER DEFAULT 0,\n    tombstone INTEGER DEFAULT 0, sort_order REAL, type TEXT, account_sync_source TEXT, last_sync text, last_reconciled text, bank_sync_status text, account_group_id TEXT DEFAULT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "banks",
+        "tbl_name": "banks",
+        "sql": "CREATE TABLE banks\n (id TEXT PRIMARY KEY,\n  bank_id TEXT,\n  name TEXT,\n  tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "categories",
+        "tbl_name": "categories",
+        "sql": "CREATE TABLE categories\n (id TEXT PRIMARY KEY,\n  name TEXT,\n  is_income INTEGER DEFAULT 0,\n  cat_group TEXT,\n  sort_order REAL,\n  tombstone INTEGER DEFAULT 0, hidden BOOLEAN NOT NULL DEFAULT 0, goal_def TEXT DEFAULT null, template_settings JSON DEFAULT '{\"source\": \"notes\"}', cleanup_def TEXT DEFAULT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "category_groups",
+        "tbl_name": "category_groups",
+        "sql": "CREATE TABLE category_groups\n   (id TEXT PRIMARY KEY,\n    name TEXT,\n    is_income INTEGER DEFAULT 0,\n    sort_order REAL,\n    tombstone INTEGER DEFAULT 0, hidden BOOLEAN NOT NULL DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "category_mapping",
+        "tbl_name": "category_mapping",
+        "sql": "CREATE TABLE category_mapping\n  (id TEXT PRIMARY KEY,\n   transferId TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "cleanup_groups",
+        "tbl_name": "cleanup_groups",
+        "sql": "CREATE TABLE cleanup_groups\n  (id TEXT PRIMARY KEY,\n   name TEXT NOT NULL,\n   tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "created_budgets",
+        "tbl_name": "created_budgets",
+        "sql": "CREATE TABLE created_budgets (month TEXT PRIMARY KEY)"
+      },
+      {
+        "type": "table",
+        "name": "custom_reports",
+        "tbl_name": "custom_reports",
+        "sql": "CREATE TABLE custom_reports\n  (\n    id TEXT PRIMARY KEY,\n    name TEXT,\n    start_date TEXT,\n    end_date TEXT,\n    date_static INTEGER DEFAULT 0,\n    date_range TEXT,\n    mode TEXT DEFAULT 'total',\n    group_by TEXT DEFAULT 'Category',\n    balance_type TEXT DEFAULT 'Expense',\n    show_empty INTEGER DEFAULT 0,\n    show_offbudget INTEGER DEFAULT 0,\n    show_hidden INTEGER DEFAULT 0,\n    show_uncategorized INTEGER DEFAULT 0,\n    selected_categories TEXT,\n    graph_type TEXT DEFAULT 'BarGraph',\n    conditions TEXT,\n    conditions_op TEXT DEFAULT 'and',\n    metadata TEXT,\n    interval TEXT DEFAULT 'Monthly',\n    color_scheme TEXT,\n    tombstone INTEGER DEFAULT 0\n  , include_current INTEGER DEFAULT 0, sort_by TEXT DEFAULT 'desc', trim_intervals INTEGER DEFAULT 0, show_trend_lines INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "dashboard",
+        "tbl_name": "dashboard",
+        "sql": "CREATE TABLE dashboard\n        (id TEXT PRIMARY KEY,\n         type TEXT,\n         width INTEGER,\n         height INTEGER,\n         x INTEGER,\n         y INTEGER,\n         meta TEXT,\n         tombstone INTEGER DEFAULT 0, dashboard_page_id TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "dashboard_pages",
+        "tbl_name": "dashboard_pages",
+        "sql": "CREATE TABLE dashboard_pages\n        (id TEXT PRIMARY KEY,\n         name TEXT,\n         tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "kvcache",
+        "tbl_name": "kvcache",
+        "sql": "CREATE TABLE kvcache (key TEXT PRIMARY KEY, value TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "kvcache_key",
+        "tbl_name": "kvcache_key",
+        "sql": "CREATE TABLE kvcache_key (id INTEGER PRIMARY KEY, key REAL)"
+      },
+      {
+        "type": "table",
+        "name": "messages_clock",
+        "tbl_name": "messages_clock",
+        "sql": "CREATE TABLE messages_clock (id INTEGER PRIMARY KEY, clock TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "messages_crdt",
+        "tbl_name": "messages_crdt",
+        "sql": "CREATE TABLE messages_crdt\n (id INTEGER PRIMARY KEY,\n  timestamp TEXT NOT NULL UNIQUE,\n  dataset TEXT NOT NULL,\n  row TEXT NOT NULL,\n  column TEXT NOT NULL,\n  value BLOB NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "messages_pending",
+        "tbl_name": "messages_pending",
+        "sql": "CREATE TABLE messages_pending\n    (dataset TEXT NOT NULL,\n     row TEXT NOT NULL,\n     column TEXT NOT NULL,\n     timestamp TEXT NOT NULL,\n     -- Serialized string form, e.g. \"S:hello\" (see `serializeValue`)\n     value TEXT NOT NULL,\n     PRIMARY KEY (dataset, row, column))"
+      },
+      {
+        "type": "table",
+        "name": "notes",
+        "tbl_name": "notes",
+        "sql": "CREATE TABLE notes\n  (id TEXT PRIMARY KEY,\n   note TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "payee_locations",
+        "tbl_name": "payee_locations",
+        "sql": "CREATE TABLE payee_locations (\n      id TEXT PRIMARY KEY,\n      payee_id TEXT,\n      latitude REAL,\n      longitude REAL,\n      created_at INTEGER,\n      tombstone INTEGER DEFAULT 0\n    )"
+      },
+      {
+        "type": "table",
+        "name": "payee_mapping",
+        "tbl_name": "payee_mapping",
+        "sql": "CREATE TABLE payee_mapping\n  (id TEXT PRIMARY KEY,\n   targetId TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "payees",
+        "tbl_name": "payees",
+        "sql": "CREATE TABLE payees\n  (id TEXT PRIMARY KEY,\n   name TEXT,\n   category TEXT,\n   tombstone INTEGER DEFAULT 0,\n   transfer_acct TEXT, favorite INTEGER DEFAULT 0 DEFAULT FALSE, learn_categories BOOLEAN DEFAULT 1)"
+      },
+      {
+        "type": "table",
+        "name": "pending_transactions",
+        "tbl_name": "pending_transactions",
+        "sql": "CREATE TABLE pending_transactions\n  (id TEXT PRIMARY KEY,\n   acct INTEGER,\n   amount INTEGER,\n   description TEXT,\n   date TEXT,\n   FOREIGN KEY(acct) REFERENCES accounts(id))"
+      },
+      {
+        "type": "table",
+        "name": "preferences",
+        "tbl_name": "preferences",
+        "sql": "CREATE TABLE preferences\n       (id TEXT PRIMARY KEY,\n        value TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "reflect_budgets",
+        "tbl_name": "reflect_budgets",
+        "sql": "CREATE TABLE reflect_budgets\n  (id TEXT PRIMARY KEY,\n   month INTEGER,\n   category TEXT,\n   amount INTEGER DEFAULT 0,\n   carryover INTEGER DEFAULT 0, goal INTEGER DEFAULT null, long_goal INTEGER DEFAULT null)"
+      },
+      {
+        "type": "table",
+        "name": "rules",
+        "tbl_name": "rules",
+        "sql": "CREATE TABLE rules\n  (id TEXT PRIMARY KEY,\n   stage TEXT,\n   conditions TEXT,\n   actions TEXT,\n   tombstone INTEGER DEFAULT 0, conditions_op TEXT DEFAULT 'and')"
+      },
+      {
+        "type": "table",
+        "name": "schedules",
+        "tbl_name": "schedules",
+        "sql": "CREATE TABLE schedules\n  (id TEXT PRIMARY KEY,\n   rule TEXT,\n   active INTEGER DEFAULT 0,\n   completed INTEGER DEFAULT 0,\n   posts_transaction INTEGER DEFAULT 0,\n   tombstone INTEGER DEFAULT 0, name TEXT DEFAULT NULL, custom_upcoming_length TEXT DEFAULT NULL, sort_order REAL DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "schedules_json_paths",
+        "tbl_name": "schedules_json_paths",
+        "sql": "CREATE TABLE schedules_json_paths\n  (schedule_id TEXT PRIMARY KEY,\n   payee TEXT,\n   account TEXT,\n   amount TEXT,\n   date TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "schedules_next_date",
+        "tbl_name": "schedules_next_date",
+        "sql": "CREATE TABLE schedules_next_date\n  (id TEXT PRIMARY KEY,\n   schedule_id TEXT,\n   local_next_date INTEGER,\n   local_next_date_ts INTEGER,\n   base_next_date INTEGER,\n   base_next_date_ts INTEGER, tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "sqlite_stat1",
+        "tbl_name": "sqlite_stat1",
+        "sql": "CREATE TABLE sqlite_stat1(tbl,idx,stat)"
+      },
+      {
+        "type": "table",
+        "name": "sqlite_stat4",
+        "tbl_name": "sqlite_stat4",
+        "sql": "CREATE TABLE sqlite_stat4(tbl,idx,neq,nlt,ndlt,sample)"
+      },
+      {
+        "type": "table",
+        "name": "tags",
+        "tbl_name": "tags",
+        "sql": "CREATE TABLE tags(\n  id TEXT PRIMARY KEY,\n  tag TEXT UNIQUE,\n  color TEXT,\n  description TEXT\n, tombstone integer DEFAULT 0, hidden BOOLEAN DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "transaction_filters",
+        "tbl_name": "transaction_filters",
+        "sql": "CREATE TABLE transaction_filters\n  (id TEXT PRIMARY KEY,\n   name TEXT,\n   conditions TEXT,\n   conditions_op TEXT DEFAULT 'and',\n   tombstone INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "transactions",
+        "tbl_name": "transactions",
+        "sql": "CREATE TABLE transactions\n  (id TEXT PRIMARY KEY,\n   isParent INTEGER DEFAULT 0,\n   isChild INTEGER DEFAULT 0,\n   acct TEXT,\n   category TEXT,\n   amount INTEGER,\n   description TEXT,\n   notes TEXT,\n   date INTEGER,\n   financial_id TEXT,\n   type TEXT,\n   location TEXT,\n   error TEXT,\n   imported_description TEXT,\n   starting_balance_flag INTEGER DEFAULT 0,\n   transferred_id TEXT,\n   sort_order REAL,\n   tombstone INTEGER DEFAULT 0, cleared INTEGER DEFAULT 1, pending INTEGER DEFAULT 0, parent_id TEXT, schedule TEXT, reconciled INTEGER DEFAULT 0, raw_synced_data text)"
+      },
+      {
+        "type": "table",
+        "name": "zero_budget_months",
+        "tbl_name": "zero_budget_months",
+        "sql": "CREATE TABLE zero_budget_months\n  (id TEXT PRIMARY KEY,\n   buffered INTEGER DEFAULT 0)"
+      },
+      {
+        "type": "table",
+        "name": "zero_budgets",
+        "tbl_name": "zero_budgets",
+        "sql": "CREATE TABLE zero_budgets\n  (id TEXT PRIMARY KEY,\n   month INTEGER,\n   category TEXT,\n   amount INTEGER DEFAULT 0,\n   carryover INTEGER DEFAULT 0, goal INTEGER DEFAULT null, long_goal INTEGER DEFAULT null)"
+      },
+      {
+        "type": "view",
+        "name": "v_categories",
+        "tbl_name": "v_categories",
+        "sql": "CREATE VIEW v_categories AS SELECT _.id, _.name, _.is_income, _.hidden, _.cat_group AS \"group\", _.goal_def, _.cleanup_def, _.template_settings, _.sort_order, _.tombstone FROM categories _"
+      },
+      {
+        "type": "view",
+        "name": "v_payees",
+        "tbl_name": "v_payees",
+        "sql": "CREATE VIEW v_payees AS SELECT _.id, COALESCE(__accounts.name, _.name) AS name, _.transfer_acct, _.tombstone, _.favorite, _.learn_categories FROM payees _\n          LEFT JOIN accounts __accounts ON (_.transfer_acct = __accounts.id AND __accounts.tombstone = 0)\n          -- We never want to show transfer payees that are pointing to deleted accounts.\n          -- Either this is not a transfer payee, if the account exists\n          WHERE _.transfer_acct IS NULL OR __accounts.id IS NOT NULL"
+      },
+      {
+        "type": "view",
+        "name": "v_schedules",
+        "tbl_name": "v_schedules",
+        "sql": "CREATE VIEW v_schedules AS SELECT _.id, _.name, _.rule, \n            CASE\n              WHEN _nd.local_next_date_ts = _nd.base_next_date_ts THEN _nd.local_next_date\n              ELSE _nd.base_next_date\n            END\n           AS next_date, _.completed, _.posts_transaction, _.custom_upcoming_length, _.tombstone, _.sort_order, pm.targetId AS _payee, json_extract(_rules.conditions, _paths.account || '.value') AS _account, json_extract(_rules.conditions, _paths.amount || '.value') AS _amount, json_extract(_rules.conditions, _paths.amount || '.op') AS _amountOp, json_extract(_rules.conditions, _paths.date || '.value') AS _date, _rules.conditions AS _conditions, _rules.actions AS _actions, EXISTS (\n            SELECT 1\n            FROM json_each(_rules.actions) action\n            WHERE json_extract(action.value, '$.options.splitIndex') > 0\n          ) AS _has_splits FROM schedules _\n        LEFT JOIN schedules_next_date _nd ON _nd.schedule_id = _.id\n        LEFT JOIN schedules_json_paths _paths ON _paths.schedule_id = _.id\n        LEFT JOIN rules _rules ON _rules.id = _.rule\n        LEFT JOIN payee_mapping pm ON pm.id = json_extract(_rules.conditions, _paths.payee || '.value')"
+      },
+      {
+        "type": "view",
+        "name": "v_transactions",
+        "tbl_name": "v_transactions",
+        "sql": "CREATE VIEW v_transactions AS SELECT _.id, _.is_parent, _.is_child, _.parent_id, a.id AS account, c.id AS category, _.amount, p.id AS payee, _.notes, _.date, _.imported_id, _.error, _.imported_payee, _.starting_balance_flag, _.transfer_id, _.sort_order, _.cleared, _.reconciled, _.tombstone, _.schedule, _.raw_synced_data FROM v_transactions_internal_alive _\n          LEFT JOIN payees p ON (p.id = _.payee AND p.tombstone = 0)\n          LEFT JOIN categories c ON (c.id = _.category AND c.tombstone = 0)\n          LEFT JOIN accounts a ON (a.id = _.account AND a.tombstone = 0)\n          ORDER BY _.date desc, _.starting_balance_flag, _.sort_order desc, _.id"
+      },
+      {
+        "type": "view",
+        "name": "v_transactions_internal",
+        "tbl_name": "v_transactions_internal",
+        "sql": "CREATE VIEW v_transactions_internal AS SELECT _.id, _.isParent AS is_parent, _.isChild AS is_child, CASE WHEN _.isChild = 0 THEN NULL ELSE _.parent_id END AS parent_id, _.acct AS account, CASE WHEN _.isParent = 1 THEN NULL ELSE cm.transferId END AS category, IFNULL(_.amount, 0) AS amount, pm.targetId AS payee, _.notes, _.date, _.financial_id AS imported_id, _.error, _.imported_description AS imported_payee, _.starting_balance_flag, _.transferred_id AS transfer_id, _.sort_order, _.cleared, _.reconciled, _.tombstone, _.schedule, _.raw_synced_data FROM transactions _\n          LEFT JOIN category_mapping cm ON cm.id = _.category\n          LEFT JOIN payee_mapping pm ON pm.id = _.description\n          WHERE\n           _.date IS NOT NULL AND\n           _.acct IS NOT NULL AND\n           (_.isChild = 0 OR _.parent_id IS NOT NULL)"
+      },
+      {
+        "type": "view",
+        "name": "v_transactions_internal_alive",
+        "tbl_name": "v_transactions_internal_alive",
+        "sql": "CREATE VIEW v_transactions_internal_alive AS SELECT _.* FROM v_transactions_internal _\n        LEFT JOIN transactions t2 ON (_.is_child = 1 AND t2.id = _.parent_id)\n        WHERE IFNULL(_.tombstone, 0) = 0 AND (_.is_child = 0 OR t2.tombstone = 0)"
+      }
+    ],
+    "row_counts": {
+      "__meta__": 1,
+      "__migrations__": 60,
+      "account_groups": 0,
+      "accounts": 0,
+      "banks": 0,
+      "categories": 7,
+      "category_groups": 3,
+      "category_mapping": 7,
+      "cleanup_groups": 0,
+      "created_budgets": 0,
+      "custom_reports": 0,
+      "dashboard": 12,
+      "dashboard_pages": 1,
+      "kvcache": 0,
+      "kvcache_key": 0,
+      "messages_clock": 0,
+      "messages_crdt": 0,
+      "messages_pending": 0,
+      "notes": 0,
+      "payee_locations": 0,
+      "payee_mapping": 0,
+      "payees": 0,
+      "pending_transactions": 0,
+      "preferences": 0,
+      "reflect_budgets": 0,
+      "rules": 0,
+      "schedules": 0,
+      "schedules_json_paths": 0,
+      "schedules_next_date": 0,
+      "sqlite_stat1": 4,
+      "sqlite_stat4": 31,
+      "tags": 0,
+      "transaction_filters": 0,
+      "transactions": 0,
+      "zero_budget_months": 0,
+      "zero_budgets": 0
+    },
+    "rows": {
+      "__migrations__": [
+        {
+          "id": 1548957970627
+        },
+        {
+          "id": 1550601598648
+        },
+        {
+          "id": 1555786194328
+        },
+        {
+          "id": 1561751833510
+        },
+        {
+          "id": 1567699552727
+        },
+        {
+          "id": 1582384163573
+        },
+        {
+          "id": 1597756566448
+        },
+        {
+          "id": 1608652596043
+        },
+        {
+          "id": 1608652596044
+        },
+        {
+          "id": 1612625548236
+        },
+        {
+          "id": 1614782639336
+        },
+        {
+          "id": 1615745967948
+        },
+        {
+          "id": 1616167010796
+        },
+        {
+          "id": 1618975177358
+        },
+        {
+          "id": 1632571489012
+        },
+        {
+          "id": 1679728867040
+        },
+        {
+          "id": 1681115033845
+        },
+        {
+          "id": 1682974838138
+        },
+        {
+          "id": 1685007876842
+        },
+        {
+          "id": 1686139660866
+        },
+        {
+          "id": 1688749527273
+        },
+        {
+          "id": 1688841238000
+        },
+        {
+          "id": 1691233396000
+        },
+        {
+          "id": 1694438752000
+        },
+        {
+          "id": 1697046240000
+        },
+        {
+          "id": 1704572023730
+        },
+        {
+          "id": 1704572023731
+        },
+        {
+          "id": 1707267033000
+        },
+        {
+          "id": 1712784523000
+        },
+        {
+          "id": 1716359441000
+        },
+        {
+          "id": 1720310586000
+        },
+        {
+          "id": 1720664867241
+        },
+        {
+          "id": 1720665000000
+        },
+        {
+          "id": 1722717601000
+        },
+        {
+          "id": 1722804019000
+        },
+        {
+          "id": 1723665565000
+        },
+        {
+          "id": 1730744182000
+        },
+        {
+          "id": 1736640000000
+        },
+        {
+          "id": 1737158400000
+        },
+        {
+          "id": 1738491452000
+        },
+        {
+          "id": 1739139550000
+        },
+        {
+          "id": 1740506588539
+        },
+        {
+          "id": 1745425408000
+        },
+        {
+          "id": 1749799110000
+        },
+        {
+          "id": 1749799110001
+        },
+        {
+          "id": 1754611200000
+        },
+        {
+          "id": 1759260219000
+        },
+        {
+          "id": 1759842823172
+        },
+        {
+          "id": 1762178745667
+        },
+        {
+          "id": 1765518577215
+        },
+        {
+          "id": 1768872504000
+        },
+        {
+          "id": 1769000000000
+        },
+        {
+          "id": 1778510362740
+        },
+        {
+          "id": 1780099200000
+        },
+        {
+          "id": 1780327681000
+        },
+        {
+          "id": 1780606215000
+        },
+        {
+          "id": 1780606215001
+        },
+        {
+          "id": 1783004650757
+        },
+        {
+          "id": 1787013118115
+        },
+        {
+          "id": 1788468782000
+        }
+      ],
+      "__meta__": [
+        {
+          "key": "view-hash",
+          "value": "87d8f0362e93af2e4cb9a7584b789272"
+        }
+      ],
+      "dashboard": [
+        {
+          "id": "<uuid>",
+          "type": "summary-card",
+          "width": 3,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "meta": "{\"name\":\"Total Income (YTD)\",\"content\":\"{\\\"type\\\":\\\"sum\\\",\\\"fontSize\\\":20}\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-12-31\",\"mode\":\"yearToDate\"},\"conditions\":[{\"field\":\"amount\",\"op\":\"gt\",\"value\":0},{\"field\":\"account\",\"op\":\"onBudget\",\"value\":\"\"},{\"field\":\"transfer\",\"op\":\"is\",\"value\":false}],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "summary-card",
+          "width": 3,
+          "height": 2,
+          "x": 3,
+          "y": 0,
+          "meta": "{\"name\":\"Total Expenses (YTD)\",\"content\":\"{\\\"type\\\":\\\"sum\\\",\\\"fontSize\\\":20}\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-12-31\",\"mode\":\"yearToDate\"},\"conditions\":[{\"field\":\"amount\",\"op\":\"lt\",\"value\":0},{\"field\":\"account\",\"op\":\"onBudget\",\"value\":\"\"},{\"field\":\"transfer\",\"op\":\"is\",\"value\":false}],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "summary-card",
+          "width": 3,
+          "height": 2,
+          "x": 6,
+          "y": 0,
+          "meta": "{\"name\":\"Avg Per Month\",\"content\":\"{\\\"type\\\":\\\"avgPerMonth\\\",\\\"fontSize\\\":20}\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-12-31\",\"mode\":\"yearToDate\"},\"conditions\":[{\"field\":\"amount\",\"op\":\"lt\",\"value\":0},{\"field\":\"account\",\"op\":\"onBudget\",\"value\":\"\"},{\"field\":\"transfer\",\"op\":\"is\",\"value\":false}],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "summary-card",
+          "width": 3,
+          "height": 2,
+          "x": 9,
+          "y": 0,
+          "meta": "{\"name\":\"Avg Per Transaction\",\"content\":\"{\\\"type\\\":\\\"avgPerTransact\\\",\\\"fontSize\\\":20}\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-12-31\",\"mode\":\"yearToDate\"},\"conditions\":[{\"field\":\"amount\",\"op\":\"lt\",\"value\":0},{\"field\":\"account\",\"op\":\"onBudget\",\"value\":\"\"},{\"field\":\"transfer\",\"op\":\"is\",\"value\":false}],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "net-worth-card",
+          "width": 6,
+          "height": 2,
+          "x": 0,
+          "y": 2,
+          "meta": null,
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "cash-flow-card",
+          "width": 6,
+          "height": 2,
+          "x": 6,
+          "y": 2,
+          "meta": null,
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "spending-card",
+          "width": 4,
+          "height": 2,
+          "x": 0,
+          "y": 5,
+          "meta": "{\"name\":\"This Month\",\"mode\":\"single-month\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "spending-card",
+          "width": 4,
+          "height": 2,
+          "x": 4,
+          "y": 5,
+          "meta": "{\"name\":\"Budget Overview\",\"mode\":\"budget\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "spending-card",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 5,
+          "meta": "{\"name\":\"3-Month Average\",\"mode\":\"average\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "calendar-card",
+          "width": 8,
+          "height": 4,
+          "x": 0,
+          "y": 8,
+          "meta": "{\"name\":\"Transaction Calendar\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-03-31\",\"mode\":\"sliding-window\"},\"conditions\":[{\"field\":\"transfer\",\"op\":\"is\",\"value\":false}],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "summary-card",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 8,
+          "meta": "{\"name\":\"Recent Net Worth Change\",\"content\":\"{\\\"type\\\":\\\"sum\\\",\\\"fontSize\\\":32}\",\"timeFrame\":{\"start\":\"2024-01-01\",\"end\":\"2024-03-31\",\"mode\":\"sliding-window\"},\"conditions\":[],\"conditionsOp\":\"and\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "markdown-card",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 10,
+          "meta": "{\"content\":\"## Dashboard Tips\\n\\nYou can add new widgets or edit existing widgets by using the buttons at the top of the page. Choose a widget type and customize it to fit your needs.\\n\\n**Moving cards:** Drag any card by its header to reposition it.\\n\\n**Deleting cards:** Click the three-dot menu on any card and select \\\"Remove\\\".\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        }
+      ],
+      "dashboard_pages": [
+        {
+          "id": "<uuid>",
+          "name": "Main",
+          "tombstone": 0
+        }
+      ],
+      "preferences": [],
+      "category_groups": [
+        {
+          "id": "fc3825fd-b982-4b72-b768-5b30844cf832",
+          "name": "Usual Expenses",
+          "is_income": 0,
+          "sort_order": 16384,
+          "tombstone": 0,
+          "hidden": 0
+        },
+        {
+          "id": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+          "name": "Income",
+          "is_income": 1,
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0
+        },
+        {
+          "id": "a137772f-cf2f-4089-9432-822d2ddc1466",
+          "name": "Investments and Savings",
+          "is_income": 0,
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0
+        }
+      ],
+      "categories": [
+        {
+          "id": "541836f1-e756-4473-a5d0-6c1d3f06c7fa",
+          "name": "Food",
+          "is_income": 0,
+          "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+          "sort_order": 16384,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "af375fd4-d759-46b3-bffe-74a856151d57",
+          "name": "General",
+          "is_income": 0,
+          "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "d4b0f075-3343-4408-91ed-fae94f74e5bf",
+          "name": "Bills",
+          "is_income": 0,
+          "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+          "sort_order": 49152,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6",
+          "name": "Bills (Flexible)",
+          "is_income": 0,
+          "cat_group": "fc3825fd-b982-4b72-b768-5b30844cf832",
+          "sort_order": 65536,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "3c1699a5-522a-435e-86dc-93d900a14f0e",
+          "name": "Income",
+          "is_income": 1,
+          "cat_group": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2",
+          "name": "Starting Balances",
+          "is_income": 1,
+          "cat_group": "2E1F5BDB-209B-43F9-AF2C-3CE28E380C00",
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        },
+        {
+          "id": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61",
+          "name": "Savings",
+          "is_income": 0,
+          "cat_group": "a137772f-cf2f-4089-9432-822d2ddc1466",
+          "sort_order": 32768,
+          "tombstone": 0,
+          "hidden": 0,
+          "goal_def": null,
+          "template_settings": "{\"source\": \"notes\"}",
+          "cleanup_def": null
+        }
+      ],
+      "category_mapping": [
+        {
+          "id": "541836f1-e756-4473-a5d0-6c1d3f06c7fa",
+          "transferId": "541836f1-e756-4473-a5d0-6c1d3f06c7fa"
+        },
+        {
+          "id": "af375fd4-d759-46b3-bffe-74a856151d57",
+          "transferId": "af375fd4-d759-46b3-bffe-74a856151d57"
+        },
+        {
+          "id": "d4b0f075-3343-4408-91ed-fae94f74e5bf",
+          "transferId": "d4b0f075-3343-4408-91ed-fae94f74e5bf"
+        },
+        {
+          "id": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6",
+          "transferId": "29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6"
+        },
+        {
+          "id": "3c1699a5-522a-435e-86dc-93d900a14f0e",
+          "transferId": "3c1699a5-522a-435e-86dc-93d900a14f0e"
+        },
+        {
+          "id": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2",
+          "transferId": "506e8d9d-7ed0-4397-84e4-07a9185dc6b2"
+        },
+        {
+          "id": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61",
+          "transferId": "6bbd8472-25d4-4cee-8a11-5bd9f7e83d61"
+        }
+      ],
+      "sqlite_stat1": [
+        {
+          "tbl": "__migrations__",
+          "idx": "sqlite_autoindex___migrations___1",
+          "stat": "14 1"
+        },
+        {
+          "tbl": "categories",
+          "idx": "sqlite_autoindex_categories_1",
+          "stat": "7 1"
+        },
+        {
+          "tbl": "category_groups",
+          "idx": "sqlite_autoindex_category_groups_1",
+          "stat": "3 1"
+        },
+        {
+          "tbl": "category_mapping",
+          "idx": "sqlite_autoindex_category_mapping_1",
+          "stat": "7 1"
+        }
+      ]
+    },
+    "widgets_share_the_page": true
+  },
+  "prefs": {
+    "metadata": {
+      "id": "prefs",
+      "budgetName": "Prefs Sample",
+      "firstDayOfWeekIdx": 1,
+      "dateFormat": "yyyy-MM-dd",
+      "numberFormat": "comma-dot",
+      "hideFraction": true,
+      "isPrivacyEnabled": false,
+      "budgetType": "envelope",
+      "flags.goalTemplatesEnabled": true,
+      "show-extra-balances-11111111-aaaa-4bbb-8ccc-000000000001": true,
+      "hide-cleared-11111111-aaaa-4bbb-8ccc-000000000001": false,
+      "parse-date-11111111-aaaa-4bbb-8ccc-000000000001-csv": "mm dd yyyy",
+      "csv-mappings-11111111-aaaa-4bbb-8ccc-000000000001": "{\"date\":\"Date\"}",
+      "csv-delimiter-11111111-aaaa-4bbb-8ccc-000000000001": ";",
+      "csv-has-header-11111111-aaaa-4bbb-8ccc-000000000001": true,
+      "ofx-fallback-missing-payee-11111111-aaaa-4bbb-8ccc-000000000001": true,
+      "flip-amount-11111111-aaaa-4bbb-8ccc-000000000001-csv": false,
+      "flags.listValue": [
+        1,
+        null,
+        "a",
+        [
+          2,
+          3
+        ]
+      ],
+      "flags.objectValue": {
+        "a": 1
+      },
+      "flags.nullValue": null,
+      "flags.fraction": 1.5,
+      "flags.negative": -3,
+      "x-flags.notSynced": true,
+      "lastSyncedTimestamp": "2026-01-01T00:00:00.000Z-0000-0123456789ABCDEF",
+      "budgetTypeX": "no",
+      "cloudFileId": "not-synced",
+      "resetClock": true
+    },
+    "preferences": [
+      {
+        "id": "budgetType",
+        "value": "envelope"
+      },
+      {
+        "id": "csv-delimiter-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": ";"
+      },
+      {
+        "id": "csv-has-header-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": "true"
+      },
+      {
+        "id": "csv-mappings-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": "{\"date\":\"Date\"}"
+      },
+      {
+        "id": "dateFormat",
+        "value": "yyyy-MM-dd"
+      },
+      {
+        "id": "firstDayOfWeekIdx",
+        "value": "1"
+      },
+      {
+        "id": "flags.fraction",
+        "value": "1.5"
+      },
+      {
+        "id": "flags.goalTemplatesEnabled",
+        "value": "true"
+      },
+      {
+        "id": "flags.listValue",
+        "value": "1,,a,2,3"
+      },
+      {
+        "id": "flags.negative",
+        "value": "-3"
+      },
+      {
+        "id": "flags.nullValue",
+        "value": "null"
+      },
+      {
+        "id": "flags.objectValue",
+        "value": "[object Object]"
+      },
+      {
+        "id": "flip-amount-11111111-aaaa-4bbb-8ccc-000000000001-csv",
+        "value": "false"
+      },
+      {
+        "id": "hide-cleared-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": "false"
+      },
+      {
+        "id": "hideFraction",
+        "value": "true"
+      },
+      {
+        "id": "isPrivacyEnabled",
+        "value": "false"
+      },
+      {
+        "id": "numberFormat",
+        "value": "comma-dot"
+      },
+      {
+        "id": "ofx-fallback-missing-payee-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": "true"
+      },
+      {
+        "id": "parse-date-11111111-aaaa-4bbb-8ccc-000000000001-csv",
+        "value": "mm dd yyyy"
+      },
+      {
+        "id": "show-extra-balances-11111111-aaaa-4bbb-8ccc-000000000001",
+        "value": "true"
+      }
+    ]
+  },
+  "legacy": {
+    "spreadsheet_cells": [
+      {
+        "name": "budget202601!budget-cat-food",
+        "expr": "=5000",
+        "cachedValue": null
+      },
+      {
+        "name": "budget202601!carryover-cat-food",
+        "expr": null,
+        "cachedValue": "true"
+      },
+      {
+        "name": "budget202601!budget-cat-rent",
+        "expr": null,
+        "cachedValue": "120000"
+      },
+      {
+        "name": "budget202601!carryover-cat-rent",
+        "expr": "false",
+        "cachedValue": null
+      },
+      {
+        "name": "budget202602!budget-cat-food",
+        "expr": "12abc",
+        "cachedValue": "7"
+      },
+      {
+        "name": "budget202602!budget-cat-misc",
+        "expr": "abc",
+        "cachedValue": "9"
+      },
+      {
+        "name": "budget202602!budget-cat-none",
+        "expr": null,
+        "cachedValue": null
+      },
+      {
+        "name": "budget202601!budget-",
+        "expr": "1",
+        "cachedValue": null
+      },
+      {
+        "name": "budget-report202601!budget-cat-food",
+        "expr": "  -42.9",
+        "cachedValue": null
+      },
+      {
+        "name": "budget-report202601!carryover-cat-food",
+        "expr": "true",
+        "cachedValue": null
+      },
+      {
+        "name": "budgetX202601!budget-cat-food",
+        "expr": "1",
+        "cachedValue": null
+      },
+      {
+        "name": "budget202601!buffered",
+        "expr": null,
+        "cachedValue": "2500"
+      },
+      {
+        "name": "budget202602!buffered",
+        "expr": "x",
+        "cachedValue": null
+      },
+      {
+        "name": "budget-report202601!buffered",
+        "expr": "5",
+        "cachedValue": null
+      },
+      {
+        "name": "notes!cat-food",
+        "expr": "\"weekly shop\"",
+        "cachedValue": null
+      },
+      {
+        "name": "notes!cat-rent",
+        "expr": null,
+        "cachedValue": "\"due on the first\""
+      },
+      {
+        "name": "notes!cat-empty",
+        "expr": "\"\"",
+        "cachedValue": null
+      },
+      {
+        "name": "notes!cat-bad",
+        "expr": "not json",
+        "cachedValue": null
+      },
+      {
+        "name": "notes!cat-null",
+        "expr": "null",
+        "cachedValue": null
+      },
+      {
+        "name": "notes!a!b",
+        "expr": "\"split name\"",
+        "cachedValue": null
+      },
+      {
+        "name": "budget202601!sum-amount-cat-food",
+        "expr": "-100",
+        "cachedValue": null
+      }
+    ],
+    "seed_cells_after": 1618975177358,
+    "seed_reports_after": 1720665000000,
+    "custom_reports_seed": [
+      {
+        "id": "r-all",
+        "name": "Zeta all",
+        "tombstone": 0,
+        "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"},{\"id\":\"af375fd4-d759-46b3-bffe-74a856151d57\"},{\"id\":\"d4b0f075-3343-4408-91ed-fae94f74e5bf\"},{\"id\":\"29ec2c58-8cd3-42fe-9187-7b5dfe0f70a6\"},{\"id\":\"3c1699a5-522a-435e-86dc-93d900a14f0e\"},{\"id\":\"506e8d9d-7ed0-4397-84e4-07a9185dc6b2\"},{\"id\":\"6bbd8472-25d4-4cee-8a11-5bd9f7e83d61\"}]",
+        "conditions": null
+      },
+      {
+        "id": "r-some",
+        "name": "alpha some",
+        "tombstone": 0,
+        "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\",\"name\":\"Food\"},{\"id\":\"af375fd4-d759-46b3-bffe-74a856151d57\"}]",
+        "conditions": null
+      },
+      {
+        "id": "r-conds",
+        "name": "Beta conds",
+        "tombstone": 0,
+        "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"}]",
+        "conditions": "[{\"op\":\"gt\",\"field\":\"amount\",\"value\":100,\"options\":{\"inflow\":true}}]"
+      },
+      {
+        "id": "r-hascat",
+        "name": "gamma hascat",
+        "tombstone": 0,
+        "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"}]",
+        "conditions": "[{\"field\":\"category\",\"op\":\"is\",\"value\":\"x\"}]"
+      },
+      {
+        "id": "r-null",
+        "name": "Delta null",
+        "tombstone": 0,
+        "selected_categories": null,
+        "conditions": "[{\"field\":\"notes\",\"op\":\"contains\",\"value\":\"a\"}]"
+      },
+      {
+        "id": "r-dead",
+        "name": "Epsilon dead",
+        "tombstone": 1,
+        "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"}]",
+        "conditions": null
+      },
+      {
+        "id": "r-empty",
+        "name": "eta empty",
+        "tombstone": 0,
+        "selected_categories": "[]",
+        "conditions": null
+      }
+    ],
+    "rows": {
+      "zero_budgets": [
+        {
+          "id": "2026-01-cat-food",
+          "month": 202601,
+          "category": "cat-food",
+          "amount": 0,
+          "carryover": 1,
+          "goal": null,
+          "long_goal": null
+        },
+        {
+          "id": "2026-01-cat-rent",
+          "month": 202601,
+          "category": "cat-rent",
+          "amount": 120000,
+          "carryover": 0,
+          "goal": null,
+          "long_goal": null
+        },
+        {
+          "id": "2026-02-cat-food",
+          "month": 202602,
+          "category": "cat-food",
+          "amount": 12,
+          "carryover": 0,
+          "goal": null,
+          "long_goal": null
+        },
+        {
+          "id": "2026-02-cat-misc",
+          "month": 202602,
+          "category": "cat-misc",
+          "amount": 0,
+          "carryover": 0,
+          "goal": null,
+          "long_goal": null
+        },
+        {
+          "id": "2026-02-cat-none",
+          "month": 202602,
+          "category": "cat-none",
+          "amount": 0,
+          "carryover": 0,
+          "goal": null,
+          "long_goal": null
+        }
+      ],
+      "reflect_budgets": [
+        {
+          "id": "2026-01-cat-food",
+          "month": 202601,
+          "category": "cat-food",
+          "amount": -42,
+          "carryover": 1,
+          "goal": null,
+          "long_goal": null
+        }
+      ],
+      "zero_budget_months": [
+        {
+          "id": "2026-01",
+          "buffered": 2500
+        },
+        {
+          "id": "2026-02",
+          "buffered": 0
+        }
+      ],
+      "notes": [
+        {
+          "id": "a",
+          "note": "split name"
+        },
+        {
+          "id": "cat-food",
+          "note": "weekly shop"
+        },
+        {
+          "id": "cat-rent",
+          "note": "due on the first"
+        }
+      ],
+      "custom_reports": [
+        {
+          "id": "r-all",
+          "selected_categories": null,
+          "conditions": null
+        },
+        {
+          "id": "r-conds",
+          "selected_categories": null,
+          "conditions": "[{\"op\":\"gt\",\"field\":\"amount\",\"value\":100,\"options\":{\"inflow\":true}},{\"field\":\"category\",\"op\":\"oneOf\",\"value\":[\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"],\"type\":\"id\"}]"
+        },
+        {
+          "id": "r-dead",
+          "selected_categories": "[{\"id\":\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\"}]",
+          "conditions": null
+        },
+        {
+          "id": "r-empty",
+          "selected_categories": null,
+          "conditions": "[{\"field\":\"category\",\"op\":\"oneOf\",\"value\":[],\"type\":\"id\"}]"
+        },
+        {
+          "id": "r-hascat",
+          "selected_categories": null,
+          "conditions": "[{\"field\":\"category\",\"op\":\"is\",\"value\":\"x\"}]"
+        },
+        {
+          "id": "r-null",
+          "selected_categories": null,
+          "conditions": "[{\"field\":\"notes\",\"op\":\"contains\",\"value\":\"a\"}]"
+        },
+        {
+          "id": "r-some",
+          "selected_categories": null,
+          "conditions": "[{\"field\":\"category\",\"op\":\"oneOf\",\"value\":[\"541836f1-e756-4473-a5d0-6c1d3f06c7fa\",\"af375fd4-d759-46b3-bffe-74a856151d57\"],\"type\":\"id\"}]"
+        }
+      ],
+      "dashboard": [
+        {
+          "id": "<uuid>",
+          "type": "net-worth-card",
+          "width": 8,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "meta": null,
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "cash-flow-card",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 0,
+          "meta": null,
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "spending-card",
+          "width": 4,
+          "height": 2,
+          "x": 0,
+          "y": 2,
+          "meta": null,
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 0,
+          "y": 2,
+          "meta": "{\"id\":\"r-some\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 4,
+          "y": 2,
+          "meta": "{\"id\":\"r-conds\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 2,
+          "meta": "{\"id\":\"r-null\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 0,
+          "y": 4,
+          "meta": "{\"id\":\"r-empty\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 4,
+          "y": 4,
+          "meta": "{\"id\":\"r-hascat\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        },
+        {
+          "id": "<uuid>",
+          "type": "custom-report",
+          "width": 4,
+          "height": 2,
+          "x": 8,
+          "y": 4,
+          "meta": "{\"id\":\"r-all\"}",
+          "tombstone": 0,
+          "dashboard_page_id": "<page>"
+        }
+      ],
+      "dashboard_pages": [
+        {
+          "id": "<uuid>",
+          "name": "Main",
+          "tombstone": 0
+        }
+      ]
+    }
+  }
+}

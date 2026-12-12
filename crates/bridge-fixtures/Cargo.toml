@@ -1,0 +1,29 @@
+[package]
+name = "fgbudget-bridge-fixtures"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-file = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-migrations = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-writes = { workspace = true }
+axum = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+percent-encoding = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true

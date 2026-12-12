@@ -1,0 +1,14 @@
+[package]
+name = "fgbudget-recurring-rates"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+num-bigint = { workspace = true }
+num-integer = { workspace = true }
+serde = { workspace = true }
+
+[lints]
+workspace = true

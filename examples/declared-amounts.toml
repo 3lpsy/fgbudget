@@ -1,0 +1,19 @@
+# The amounts file (`declared_amounts_file`): one table per budget key, category key = this
+# month's budgeted amount in minor units (120000 is 1200.00). It is kept apart from the
+# budgets so the structure can live in Git while the amounts come from a secret store.
+# Everything here is invented.
+
+[household]
+rent = 120000
+utilities = 15000
+insurance = 10000
+groceries = 50000
+eating-out = 10000
+transport = 12000
+household-goods = 5000
+hobbies = 6000
+subscriptions = 3000
+repairs = 5000
+gifts = 4000
+emergency-fund = 20000
+holiday = 10000

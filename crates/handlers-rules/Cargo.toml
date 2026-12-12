@@ -1,0 +1,29 @@
+[package]
+name = "fgbudget-handlers-rules"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-schedules = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-recurring = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-recurring = { workspace = true }
+fgbudget-rules = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+validator = { workspace = true }
+
+[lints]
+workspace = true

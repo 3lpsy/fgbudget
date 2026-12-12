@@ -1,0 +1,22 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-view-activity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fgbudget-webui-component-icons = { workspace = true }
+fgbudget-webui-component-kit = { workspace = true }
+fgbudget-webui-hook-resource = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-provider-backend = { workspace = true }
+dioxus = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+fgbudget-webui-model-fixture = { workspace = true }
+
+[lints]
+workspace = true

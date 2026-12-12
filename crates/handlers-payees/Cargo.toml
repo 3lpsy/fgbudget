@@ -1,0 +1,20 @@
+[package]
+name = "fgbudget-handlers-payees"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-rules = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-text-fold = { workspace = true }
+fgbudget-wire = { workspace = true }
+fgbudget-wire-meta = { workspace = true, features = ["db", "axum"] }
+
+[lints]
+workspace = true

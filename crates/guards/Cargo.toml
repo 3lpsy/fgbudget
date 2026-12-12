@@ -1,0 +1,22 @@
+[package]
+name = "fgbudget-guards"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-auth = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+sea-orm = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+fgbudget-migrations = { workspace = true }
+chrono = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+# The people file (`declared_people_file`): one table per budget key with the budget's `owner`,
+# `members` and `[[<key>.users]]`. It is kept apart from the budgets so the structure can live
+# in Git while the names come from a secret store. A field is given here or in the budget's
+# own file, never in both, and every budget needs an owner from one of them.
+# No name from this file is written to a log or an error: a person is shown as their place
+# here, such as <cabin.users[0].user_name>. Everything here is invented.
+
+[cabin]
+# User names, exactly as the OpenID provider reports them; an email-shaped one is fine. Leave
+# an absent person out: an empty string in `members` is refused.
+owner = "cy"
+members = ["dee"]
+
+# Created, enabled, when no user has the name. An existing user is never changed. On a server
+# without an owner the first ADMIN becomes it.
+[[cabin.users]]
+user_name = "cy"
+display_name = "Cy Example"
+role = "ADMIN"
+
+[[cabin.users]]
+user_name = "dee"
+display_name = "Dee Example"
+role = "BASIC"

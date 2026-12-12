@@ -1,0 +1,54 @@
+[package]
+name = "fgbudget-worker"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-activity = { workspace = true }
+fgbudget-backup = { workspace = true }
+fgbudget-bank-sync = { workspace = true }
+fgbudget-bank-sync-api = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-declared = { workspace = true }
+fgbudget-import = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-mail-intake = { workspace = true }
+fgbudget-mail-read = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-receipts = { workspace = true }
+fgbudget-recurring-upkeep = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-reference-jobs = { workspace = true }
+fgbudget-simplefin = { workspace = true }
+fgbudget-tls-trust = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-worker-api = { workspace = true }
+fgbudget-writes = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+getrandom = { workspace = true }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-recurring = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-migrations = { workspace = true }
+fgbudget-simplefin = { workspace = true, features = ["loopback-http"] }
+sea-orm = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

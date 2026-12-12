@@ -1,0 +1,20 @@
+/target
+.env
+# Built web UI bundle (just cargo-ui-build); the server embeds it at compile time.
+/dist/*
+!/dist/.gitkeep
+# The same UI on its in-memory fixture (just cargo-ui-build-fixture), for the browser journeys.
+/dist-fixture/
+# Fast incremental fixture bundle (just cargo-ui-build-preview), for local previews and screenshots.
+/dist-preview/
+# The default data directory, and any database beside it.
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+/config.toml
+
+# Local screenshot and mock renders (forge-ci uishot).
+design/.renders/
+design/**/*.png

@@ -1,0 +1,29 @@
+[package]
+name = "fgbudget-wire-meta"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-utils = { workspace = true }
+serde = { workspace = true }
+validator = { workspace = true }
+
+# Native graph only; the wasm web UI enables neither feature.
+sea-orm = { workspace = true, optional = true }
+axum = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[features]
+default = []
+# From<DbErr> for ApiError.
+db = ["dep:sea-orm", "dep:tracing"]
+# IntoResponse for ApiError.
+axum = ["dep:axum", "dep:tracing"]
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+{
+  "name": "fgbudget-compat-actual-math",
+  "private": true,
+  "description": "Pins the upstream client that generates tests/vectors/actual_math.json",
+  "dependencies": {
+    "@actual-app/api": "26.10.0"
+  }
+}

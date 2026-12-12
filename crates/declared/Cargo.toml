@@ -1,0 +1,36 @@
+[package]
+name = "fgbudget-declared"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-actual-orm = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-pseudo-category = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+hex = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-migrations = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

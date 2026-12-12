@@ -1,0 +1,27 @@
+# The browser entry point; the wasm binary ci/webui/build.sh packages.
+[package]
+name = "fgbudget-webui-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# The bundle runs on the invented household in memory instead of the server: the journeys'
+# and the screenshots' build. Never the bundle the server embeds.
+fixture = ["dep:fgbudget-webui-model-fixture"]
+
+[dependencies]
+fgbudget-webui-apiclient = { workspace = true }
+fgbudget-webui-logging = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+fgbudget-webui-model-fixture = { workspace = true, optional = true }
+fgbudget-webui-provider-backend = { workspace = true }
+fgbudget-webui-routes = { workspace = true }
+dioxus = { workspace = true }
+# Named so the pinned version, which the wasm-bindgen CLI must match, is this build's.
+wasm-bindgen = { workspace = true }
+web-sys = { workspace = true, features = ["Location", "Window"] }
+
+[lints]
+workspace = true

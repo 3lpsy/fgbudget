@@ -1,0 +1,37 @@
+[package]
+name = "fgbudget-tools"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+uuid = { workspace = true }
+fgbudget-activity-log = { workspace = true }
+fgbudget-actual-math = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-categories = { workspace = true }
+fgbudget-handlers-mail = { workspace = true }
+fgbudget-handlers-payees = { workspace = true }
+fgbudget-handlers-proposals = { workspace = true }
+fgbudget-handlers-recurring = { workspace = true }
+fgbudget-handlers-reference = { workspace = true }
+fgbudget-handlers-rules = { workspace = true }
+fgbudget-handlers-transactions = { workspace = true }
+fgbudget-proposals = { workspace = true }
+fgbudget-utils = { workspace = true }
+fgbudget-wire = { workspace = true, features = ["tool-schemas"] }
+schemars = { workspace = true }
+fgbudget-wire-meta = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+validator = { workspace = true }
+
+[lints]
+workspace = true

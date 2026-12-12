@@ -1,0 +1,30 @@
+[package]
+name = "fgbudget-actual-file"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-migrations = { workspace = true }
+fgbudget-actual-orm = { workspace = true }
+fgbudget-hlc = { workspace = true }
+fgbudget-sqlite = { workspace = true }
+fgbudget-text-fold = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-merkle = { workspace = true }
+# Names the inflate backend zip reads and writes with.
+flate2 = { workspace = true }
+md-5 = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

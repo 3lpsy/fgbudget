@@ -1,0 +1,28 @@
+[package]
+name = "fgbudget-backup"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-open-budgets = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-migrations = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-utils = { workspace = true }
+chrono = { workspace = true }
+sea-orm = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-actual-file = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

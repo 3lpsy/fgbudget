@@ -1,0 +1,38 @@
+# The web UI's HTTP client against the real server: a workspace member outside the default
+# members, depending on both sides so neither crate tree depends on the other.
+[package]
+name = "fgbudget-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+fgbudget-bridge-fixtures = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-log-store = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-server = { workspace = true }
+fgbudget-webui-apiclient = { workspace = true }
+fgbudget-webui-model = { workspace = true }
+async-trait = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+reqwest = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+rmcp = { workspace = true }
+# The loopback bank the bridge tests connect speaks plain HTTP; only test builds allow that.
+fgbudget-simplefin = { workspace = true, features = ["loopback-http"] }
+
+[lints]
+workspace = true

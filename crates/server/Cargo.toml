@@ -1,0 +1,69 @@
+[package]
+name = "fgbudget-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# The shipping packager appends the verified production web bundle after compilation.
+standalone-trailer = []
+
+[[bin]]
+name = "fgbudget-server"
+path = "src/main.rs"
+
+[dependencies]
+fgbudget-mcp-grants = { workspace = true }
+fgbudget-reference-pdf = { workspace = true }
+fgbudget-activity = { workspace = true }
+fgbudget-activity-log = { workspace = true }
+fgbudget-assistant = { workspace = true }
+fgbudget-conversations = { workspace = true }
+fgbudget-handlers = { workspace = true }
+fgbudget-handlers-mail = { workspace = true }
+fgbudget-handlers-proposals = { workspace = true }
+fgbudget-api-keys = { workspace = true }
+fgbudget-auth = { workspace = true }
+fgbudget-backup = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-config = { workspace = true }
+fgbudget-extractors = { workspace = true }
+fgbudget-declared = { workspace = true }
+fgbudget-logging = { workspace = true }
+fgbudget-log-store = { workspace = true }
+fgbudget-listener = { workspace = true }
+fgbudget-migrations = { workspace = true }
+fgbudget-notices = { workspace = true }
+fgbudget-oidc = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-router = { workspace = true }
+fgbudget-sqlite = { workspace = true }
+fgbudget-telemetry = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-worker = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-writes = { workspace = true }
+anyhow = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+include_dir = { workspace = true }
+brotli = { workspace = true }
+flate2 = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-actual-file = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-sync-proto = { workspace = true }
+tempfile = { workspace = true }
+tower = { workspace = true }
+
+[lints]
+workspace = true

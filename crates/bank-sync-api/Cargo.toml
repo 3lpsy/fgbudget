@@ -1,0 +1,21 @@
+[package]
+name = "fgbudget-bank-sync-api"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-sealed = { workspace = true }
+fgbudget-writes = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,35 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the monitoring loader
+        run: node --test webui/logging/tests/*.test.mjs
+      - name: Test the server, web UI and API contracts
+        # Keep the browser harness's JSON feature flags out of the server build.
+        run: cargo test --locked --workspace --exclude fgbudget-e2e
+      - name: Install the web tools
+        run: |
+          rustup target add wasm32-unknown-unknown
+          version=$(awk '/^name = "wasm-bindgen"$/ {found=1} found && /^version = / {gsub(/"/, "", $3); print $3; exit}' Cargo.lock)
+          cargo install --locked wasm-bindgen-cli --version "=$version"
+      - name: Build the web UI
+        env:
+          npm_config_registry: https://registry.npmjs.org/
+        run: bash ci/webui/build.sh
+      - name: Build the server with the embedded UI
+        run: cargo build --locked --release -p fgbudget-server

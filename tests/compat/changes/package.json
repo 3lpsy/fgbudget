@@ -1,0 +1,8 @@
+{
+  "name": "fgbudget-compat-changes",
+  "private": true,
+  "description": "Pins the upstream client that generates tests/vectors/changes.json and queries.json",
+  "dependencies": {
+    "@actual-app/api": "26.10.0"
+  }
+}

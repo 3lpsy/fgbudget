@@ -1,0 +1,43 @@
+[package]
+name = "fgbudget-bank-sync"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-bank-sync-api = { workspace = true }
+fgbudget-sealed = { workspace = true }
+fgbudget-actual-queries = { workspace = true }
+fgbudget-actual-schedules = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-changes = { workspace = true }
+fgbudget-file-store = { workspace = true }
+fgbudget-import = { workspace = true }
+fgbudget-merge = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-rules = { workspace = true }
+fgbudget-simplefin = { workspace = true }
+fgbudget-sync-core = { workspace = true }
+fgbudget-trace-context = { workspace = true }
+fgbudget-writes = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+hex = { workspace = true }
+reqwest = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+fgbudget-recurring = { workspace = true }
+fgbudget-simplefin = { workspace = true, features = ["loopback-http"] }
+fgbudget-bridge-fixtures = { workspace = true }
+
+[lints]
+workspace = true

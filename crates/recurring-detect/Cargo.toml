@@ -1,0 +1,13 @@
+[package]
+name = "fgbudget-recurring-detect"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+serde = { workspace = true }
+
+[lints]
+workspace = true

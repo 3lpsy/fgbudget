@@ -1,0 +1,24 @@
+[package]
+name = "fgbudget-reference-jobs"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fgbudget-actual-queries = { workspace = true }
+fgbudget-categorizer = { workspace = true }
+fgbudget-inbox = { workspace = true }
+fgbudget-open-budgets = { workspace = true }
+fgbudget-orm = { workspace = true }
+fgbudget-queries = { workspace = true }
+fgbudget-receipts = { workspace = true }
+fgbudget-reference = { workspace = true }
+fgbudget-writes = { workspace = true }
+chrono = { workspace = true }
+regex = { workspace = true }
+sea-orm = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

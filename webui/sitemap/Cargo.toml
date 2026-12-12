@@ -1,0 +1,11 @@
+# Dual-target: wasm for the web client, host build so its tests run.
+[package]
+name = "fgbudget-webui-sitemap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+
+[lints]
+workspace = true

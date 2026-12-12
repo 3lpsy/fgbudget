@@ -1,0 +1,33 @@
+# A declared budget whose people are private: `owner`, `members` and `[[users]]` are left out
+# here and given in the people file, examples/declared-people.toml, under this budget's key.
+# examples/declared/household.toml shows every field, people included. Everything here is
+# invented.
+
+key = "cabin"
+name = "Cabin"
+
+[[accounts]]
+key = "shared"
+name = "Shared account"
+type = "checking"
+
+[[category_groups]]
+key = "upkeep"
+name = "Upkeep"
+
+[[category_groups.categories]]
+key = "firewood"
+name = "Firewood"
+
+[[category_groups.categories]]
+key = "repairs"
+name = "Repairs"
+
+[[category_groups]]
+key = "income"
+name = "Income"
+income = true
+
+[[category_groups.categories]]
+key = "contributions"
+name = "Contributions"
